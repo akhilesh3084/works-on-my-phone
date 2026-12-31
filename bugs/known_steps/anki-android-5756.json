@@ -105,6 +105,14 @@
   ]
  },
  {
+  "do": "double tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
   "do": "tap",
   "where": [
    {

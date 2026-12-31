@@ -48,7 +48,7 @@ OK = {"do": "tap", "where": [{"text": "OK"}]}
 FIRST_STEPS = {"markor-1698": [NEXT] * 5 + [DONE], "markor-264": [OK]}
 
 TARGET_ACTIONS = {"click": "tap", "long_click": "hold", "set_text": "type", "send_keys": "type", "swipe": "swipe"}
-PHONE_ACTIONS = {"press": "press", "set_orientation": "turn", "swipe_ext": "swipe", "shell": "shell"}
+PHONE_ACTIONS = {"press": "press", "set_orientation": "turn"}
 
 
 def read_table(text: str) -> list[dict]:
@@ -69,13 +69,16 @@ def read_table(text: str) -> list[dict]:
 def steps_from_script(code: str) -> tuple[list[dict], list[str]]:
     """Turn a uiautomator2 script into plain steps. Also returns the lines that could not be turned."""
     main = next(node for node in ast.parse(code).body if isinstance(node, ast.If))
-    steps, unknown = [], []
+    steps, unknown, centre = [], [], None
     for node in main.body:
         call = node.value if isinstance(node, ast.Assign | ast.Expr) else None
         if not isinstance(call, ast.Call):
             continue
         source = ast.unparse(call)
-        step = _step(call)
+        if source.endswith(".center()"):  # x, y = d(...).center() and then d.double_click(x, y)
+            centre = _where(call.func.value)
+            continue
+        step = {"do": "double tap", "where": centre} if source.startswith("d.double_click") else _step(call)
         if step:
             steps.append(step)
         elif not re.match(r"(print|wait|time\.sleep|u2\.connect|d\.app_start|d\.app_current|d\.service)\b", source):
@@ -93,6 +96,12 @@ def _step(call: ast.Call) -> dict | None:
     if where and name in TARGET_ACTIONS:
         step = {"do": TARGET_ACTIONS[name], "where": where}
         return step | ({"text": values[0]} if values and name != "click" else {})
+    if ast.unparse(on) == "d(scrollable=True).scroll" and name == "to":
+        return {"do": "scroll to", "text": values[0]}
+    if ast.unparse(on) == "d" and name in ("swipe", "drag"):
+        return {"do": "swipe", "from": values[:2], "to": values[2:4]}
+    if ast.unparse(on) == "d" and name == "swipe_ext" and values[0] == "up":
+        return {"do": "swipe", "from": [0.5, 0.7], "to": [0.5, 0.3]}
     if ast.unparse(on) == "d" and name in PHONE_ACTIONS and values:
         return {"do": PHONE_ACTIONS[name], "text": values[0]}
     return None

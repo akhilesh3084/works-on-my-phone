@@ -45,8 +45,6 @@ def _perform(phone: Phone, step: dict) -> None:
         ui.swipe(*step["from"], *step["to"], 0.3)
     elif do == "scroll to":
         ui(scrollable=True).scroll.to(text=text)
-    elif do == "scroll to end":
-        ui(scrollable=True).scroll.toEnd()
     else:
         element = _find(ui, step["where"])
         if not element.wait(timeout=5) and not _scroll_to(ui, step["where"]):
@@ -63,6 +61,8 @@ def _scroll_to(ui, where: list[dict]) -> bool:
 def _use(element, do: str, text: str | None) -> None:
     if do == "tap":
         element.click()
+    elif do == "double tap":
+        element.ui.double_click(*element.center(), duration=0.1)
     elif do == "hold":
         element.long_click(duration=1.0)  # shorter ones count as a tap on a slow phone
     elif do == "type":

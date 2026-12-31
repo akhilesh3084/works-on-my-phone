@@ -35,6 +35,10 @@
   ]
  },
  {
+  "do": "scroll to",
+  "text": "Bury"
+ },
+ {
   "do": "tap",
   "where": [
    {
