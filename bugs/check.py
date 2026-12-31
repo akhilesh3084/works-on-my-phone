@@ -79,7 +79,8 @@ def _use(ui, element, do: str, text: str | None) -> None:
     elif do == "double tap":
         ui.double_click(*element.center(), duration=0.1)
     elif do == "hold":
-        element.long_click(duration=1.0)  # shorter ones count as a tap on a slow phone
+        element = element.get() if "xpath" in type(element).__name__.lower() else element
+        ui.long_click(*element.center(), 1.0)  # shorter ones count as a tap on a slow phone
     elif do == "type":
         element.set_text(text)
     elif do == "swipe":
