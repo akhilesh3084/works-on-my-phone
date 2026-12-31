@@ -3,6 +3,30 @@
   "do": "tap",
   "where": [
    {
+    "text": "NEXT"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "NEXT"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "GET STARTED"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
     "description": "More options"
    }
   ]

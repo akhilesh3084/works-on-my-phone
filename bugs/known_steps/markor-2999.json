@@ -35,14 +35,6 @@
   "do": "tap",
   "where": [
    {
-    "resourceId": "x:id/next"
-   }
-  ]
- },
- {
-  "do": "tap",
-  "where": [
-   {
     "text": "DONE"
    }
   ]
@@ -51,7 +43,7 @@
   "do": "tap",
   "where": [
    {
-    "xpath": "Close"
+    "xpath": "Got it"
    }
   ]
  },

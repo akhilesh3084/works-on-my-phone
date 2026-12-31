@@ -3,6 +3,30 @@
   "do": "tap",
   "where": [
    {
+    "text": "NEXT"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "NEXT"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "GET STARTED"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
     "resourceId": "org.totschnig.myexpenses.debug:id/MANAGE_TEMPLATES_COMMAND"
    }
   ]
