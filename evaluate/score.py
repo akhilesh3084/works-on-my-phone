@@ -4,7 +4,9 @@ A way finds a bug when at least 2 of its 3 tries find it. To compare two ways we
 they disagree. If both were equally good, each disagreement would be a coin flip, so we calculate how often
 coins would fall this unevenly (the sign test).
 
-    python -m evaluate.score runs        reads every score.json and writes evaluate/results.json
+    python -m evaluate.score runs        reads every score.json, writes evaluate/results.json and the README's table
+
+The practice bugs and the newer bugs are added up separately, so they never make the final numbers look better.
 """
 
 import json
@@ -12,7 +14,12 @@ import sys
 from math import comb
 from pathlib import Path
 
+from bugs.fetch import all_bugs
+
 RESULTS = Path(__file__).parent / "results.json"
+README = Path(__file__).parents[1] / "README.md"
+MARKS = ("<!-- results start -->\n", "<!-- results end -->")  # the README's table is written between these
+SETS = {"final": "Real bugs, locked before the test", "newer": "Reported after 18 December 2026"}
 WAYS = ("random", "simple", "full")
 ENOUGH = 2  # of 3 tries
 
@@ -54,13 +61,32 @@ def chance_of_luck(more: int, fewer: int) -> float:
     return min(1.0, 2 * sum(comb(flips, k) for k in range(max(more, fewer), flips + 1)) / 2**flips)
 
 
+def readme_table(results: dict) -> str:
+    """The numbers for the README, so that they always come from the results file."""
+    lines = ["| | Bugs | This tool | AI without the search | Random tapping |", "|---|---|---|---|---|"]
+    for name, words in SETS.items():
+        if name in results:
+            numbers, found = results[name]["bugs"], results[name]["found"]
+            lines.append(f"| {words} | {numbers} | **{found['full']}** | {found['simple']} | {found['random']} |")
+    return "\n".join(lines) + "\n"
+
+
 def main(folder: str) -> None:
     tries = [json.loads(file.read_text("utf-8")) for file in sorted(Path(folder).rglob("score.json"))]
-    result = add_up(tries)
-    RESULTS.write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
-    print(json.dumps({key: value for key, value in result.items() if key != "table"}, indent=1))
-    for bug, ways in result["table"].items():
-        print(f"{bug:28}", *(f"{way} {sum(t['right'] for t in ways[way])}/{len(ways[way])} " for way in WAYS))
+    sets = {bug["id"]: bug["set"] for bug in all_bugs()}
+    results = {}
+    for name in ("final", "newer", "practice"):
+        if part := [one for one in tries if sets[one["bug"]] == name]:
+            results[name] = add_up(part)
+    RESULTS.write_text(json.dumps(results, indent=1) + "\n", "utf-8", newline="\n")
+    before, _, rest = README.read_text("utf-8").partition(MARKS[0])
+    README.write_text(
+        before + MARKS[0] + readme_table(results) + MARKS[1] + rest.partition(MARKS[1])[2], "utf-8", newline="\n"
+    )
+    for name, result in results.items():
+        print(name, json.dumps({key: value for key, value in result.items() if key != "table"}, indent=1))
+        for bug, ways in result["table"].items():
+            print(f"{bug:28}", *(f"{way} {sum(t['right'] for t in ways[way])}/{len(ways[way])} " for way in WAYS))
 
 
 if __name__ == "__main__":

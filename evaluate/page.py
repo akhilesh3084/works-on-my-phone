@@ -22,8 +22,9 @@ HEIGHT = 720  # photos are made smaller, so the page loads fast on a phone
 def main(folder: str) -> None:
     results = json.loads(RESULTS.read_text("utf-8"))
     shutil.rmtree(SITE / "photos", ignore_errors=True)
-    bugs = [_bug(bug, results["table"][bug["id"]], Path(folder)) for bug in all_bugs() if bug["id"] in results["table"]]
-    summary = {key: value for key, value in results.items() if key != "table"}
+    table = {bug_id: tries for part in results.values() for bug_id, tries in part["table"].items()}
+    bugs = [_bug(bug, table[bug["id"]], Path(folder)) for bug in all_bugs() if bug["id"] in table]
+    summary = {key: value for key, value in results["final"].items() if key != "table"}
     data = {"summary": summary, "bugs": bugs}
     (SITE / "data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
 

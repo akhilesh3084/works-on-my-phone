@@ -116,16 +116,6 @@
   "do": "tap",
   "where": [
    {
-    "description": "",
-    "resourceId": "",
-    "className": "android.widget.ImageButton"
-   }
-  ]
- },
- {
-  "do": "tap",
-  "where": [
-   {
     "text": "Filtered Deck 1"
    }
   ]

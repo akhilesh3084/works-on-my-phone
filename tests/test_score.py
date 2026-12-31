@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from bugs.fetch import all_bugs
-from evaluate.score import add_up, chance_of_luck
+from evaluate.score import add_up, chance_of_luck, readme_table
 
 
 def tries(bug: str, way: str, *right: bool) -> list[dict]:
@@ -19,6 +19,11 @@ def test_a_bug_counts_only_when_two_of_three_tries_find_it():
 def test_an_answer_with_another_crash_is_a_wrong_answer():
     one = {"bug": "a", "way": "full", "try": 1, "right": False, "answered": True}
     assert add_up([one])["wrong_answers"]["full"] == 1
+
+
+def test_the_readme_shows_the_numbers_of_the_results_file():
+    table = readme_table({"final": add_up(tries("a", "full", True, True, True) + tries("b", "full", False, False))})
+    assert "| 2 | **1** | 0 | 0 |" in table
 
 
 def test_chance_of_luck():
