@@ -12,6 +12,7 @@ ANYWHERE = {
     "back": "Press the phone's back button",
     "turn": "Turn the phone sideways, or back upright if it is already sideways",
     "leave and return": "Leave the app with the home button, then come back to it",
+    "restart": "Close the app completely, then open it again",
     "enter": "Press enter on the keyboard",
     "menu": "Press the phone's menu button",
     "volume up": "Press the volume up button",

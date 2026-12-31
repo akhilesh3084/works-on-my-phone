@@ -18,9 +18,10 @@ ODD_TEXTS = ("", "&'\"<%\\", "a" * 300)
 
 
 def variations(path: Path) -> Iterator[Path]:
-    """The path with a disturbance after every step, then with other texts, then with a double tap."""
+    """The path with a disturbance after every step, then with a restart, other texts, or a double tap at the end."""
     for disturbance in (TURN_AND_BACK, LEAVE):
         yield tuple(action for step in path for action in (step, *disturbance))
+    yield (*path, Action("restart"))
     if any(action.do == "type" for action in path):
         for text in ODD_TEXTS:
             yield tuple(replace(a, text=text) if a.do == "type" else a for a in path)

@@ -110,6 +110,9 @@ class Phone:
             self._set_sideways(not self._sideways)
         elif action.do == "open":
             self.open_app()
+        elif action.do == "restart":
+            self.adb.shell(f"am force-stop {self.package}")
+            self.open_app()
         elif action.do == "leave and return":
             self.ui.press("home")
             time.sleep(0.8)
