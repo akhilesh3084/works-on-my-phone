@@ -35,6 +35,14 @@
   "do": "tap",
   "where": [
    {
+    "text": "PRIMARY STORAGE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
     "xpath": "Download"
    }
   ]
@@ -43,7 +51,7 @@
   "do": "tap",
   "where": [
    {
-    "xpath": "Paste"
+    "xpath": "PASTE HERE"
    }
   ]
  }

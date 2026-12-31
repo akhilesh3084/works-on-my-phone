@@ -53,7 +53,7 @@ def _perform(phone: Phone, step: dict) -> None:
     else:
         element = _find(ui, step["where"])
         if not element.wait(timeout=5) and not _scroll_to(ui, step["where"]):
-            there = [element.label or element.name for element in phone.look().elements]
+            there = [f"{one.kind} {one.label or one.name}" for one in phone.look().elements]
             raise PhoneError(f"not on the screen: {step['where']}, only {there}")
         _use(ui, element, do, text)
 

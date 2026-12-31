@@ -70,7 +70,7 @@
   "do": "type",
   "where": [
    {
-    "className": "android.widget.EditText"
+    "resourceId": "x:id/search_src_text"
    }
   ],
   "text": "-1"
