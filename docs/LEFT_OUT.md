@@ -7,6 +7,7 @@ A bug can only be used when its known steps crash our own virtual phone in at le
 |---|---|
 | amazefilemanager-1232, amazefilemanager-1558 | Need a real SD card. Our phone has none |
 | amazefilemanager-2736 | Needs split screen, and has no known steps |
+| amazefilemanager-3207 | The known steps work, but the app does not crash on this phone |
 | amazefilemanager-3304 | The crash is in Android's certificate installer, not in the app |
 | amazefilemanager-3333 | Needs a file of more than 500 MB |
 | anki-android-4200 | Needs the developer setting "Don't keep activities" |
@@ -15,6 +16,7 @@ A bug can only be used when its known steps crash our own virtual phone in at le
 | openlauncher-67 | Needs "Do not disturb" switched on first. The app is also a home screen, which the tool treats as "outside the app" |
 | osmeditor4android-637, osmeditor4android-729 | Need map data from the internet |
 | sunflower-239 | Needs two fingers at the same moment |
+| geohashdroid-73 (practice) | Needs the internet |
 | phonograph-112 (practice) | Starts from a shortcut on the home screen, outside the app |
 
 ## Reported after 18 December 2026 (Android 13)

@@ -4,9 +4,12 @@ import re
 from pathlib import Path
 
 import pytest
+from adbutils import AdbError
+from PIL import Image
 
 from works_on_my_phone.phone import adb
 from works_on_my_phone.phone.adb import Adb, NotAVirtualPhone
+from works_on_my_phone.phone.device import Phone
 
 CODE = Path(adb.__file__).parents[1]
 
@@ -36,3 +39,18 @@ def test_nothing_else_in_the_code_calls_adb():
     for file in CODE.rglob("*.py"):
         if file.name != "adb.py":
             assert not re.search(r"""["']adb["']|adb_path\(""", file.read_text("utf-8")), f"{file.name} must use Adb"
+
+
+def test_apps_that_forbid_photos_give_a_black_photo(tmp_path):
+    class NoPhotos:
+        def screenshot(self):
+            raise AdbError("No display found")
+
+        def window_size(self):
+            return 720, 1280
+
+    phone = Phone.__new__(Phone)
+    phone.ui = NoPhotos()
+    phone.photo(tmp_path / "step-1.jpg")
+    with Image.open(tmp_path / "step-1.jpg") as photo:
+        assert photo.size == (720, 1280)

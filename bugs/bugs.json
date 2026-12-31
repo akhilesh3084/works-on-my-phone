@@ -543,5 +543,85 @@
   "report_sha256": "765069be2fa76e3d5581d67977dda2759b39a79c752fd1841ab6dddcbf8dc25a",
   "app_file": "https://github.com/FossifyOrg/Documents/releases/download/1.2.2/documents-30-foss-release.apk",
   "app_sha256": "448b5a6fb5a7b5814519174844b1c054d48ce200e9c3e4ae2dc3294ab0eabe5c"
+ },
+ {
+  "id": "suntimes-1007",
+  "app": "suntimes",
+  "report": "https://github.com/forrestguice/SuntimesWidget/issues/1007",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "2e873ebb972811848eb417933da91f9638c1eaef216b23be0e0ac7a81382a65e",
+  "app_file": "https://f-droid.org/repo/com.forrestguice.suntimeswidget_136.apk",
+  "app_sha256": "e740195eb74ff087e258660e0dab4430cb4fe5e4895c86c0c0a305e7e6073a69"
+ },
+ {
+  "id": "suntimes-1005",
+  "app": "suntimes",
+  "report": "https://github.com/forrestguice/SuntimesWidget/issues/1005",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "fd46135ece959eddb0165097eff96f28f47cc186948dbaa4794d8f5230687b60",
+  "app_file": "https://f-droid.org/repo/com.forrestguice.suntimeswidget_136.apk",
+  "app_sha256": "e740195eb74ff087e258660e0dab4430cb4fe5e4895c86c0c0a305e7e6073a69"
+ },
+ {
+  "id": "androbd-381",
+  "app": "androbd",
+  "report": "https://github.com/fr3ts0n/AndrOBD/issues/381",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "ebf4dfe6ca870f5318ac40dd49ab6a21a00a124559cdc81586705f26fe6e1f2b",
+  "app_file": "https://f-droid.org/repo/com.fr3ts0n.ecu.gui.androbd_20710.apk",
+  "app_sha256": "71d3cecd69b644da81682d95fd0030caad4ce90227859236486250d885f2d67e"
+ },
+ {
+  "id": "sweetlime-60",
+  "app": "sweetlime",
+  "report": "https://github.com/plateaukao/sweetlime/issues/60",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "0663256cc383934d40290e02dbabc09c08079732287f553d6e3adc174bc8c210",
+  "app_file": "https://github.com/plateaukao/sweetlime/releases/download/v7.6.0/app-release.apk",
+  "app_sha256": "b8c7055e39a4ceb355dd6354f08994935258ef705ada1b71d28532fc7bb94956"
+ },
+ {
+  "id": "justgoup-113",
+  "app": "justgoup",
+  "report": "https://github.com/ymarneth/JustGoUp/issues/113",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "4c77e7ad7b9b74b3db63b9e8fb96d73b1abe660aa8b200552ec054c07b9cfef9",
+  "app_file": "https://github.com/ymarneth/JustGoUp/releases/download/0.1.53/justgoup-release-0.1.53.apk",
+  "app_sha256": "489796a05bbbed919372035d736d19eb1a5633bf0fc016ee0e9223bac54a8434"
+ },
+ {
+  "id": "audiobookshelf-2184",
+  "app": "audiobookshelf",
+  "report": "https://github.com/advplyr/audiobookshelf-app/issues/2184",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "d149474d388fbad4cf20381f9291063afb6361d13548fcc0ec9c4cc2b6df5f1d",
+  "app_file": "https://github.com/advplyr/audiobookshelf-app/releases/download/v0.14.2-beta/app-release.apk",
+  "app_sha256": "eb19d37c060a40e32329f7e51e4d5c9c1c269432c14cae68575a09d822b163d1"
+ },
+ {
+  "id": "astracrypt-97",
+  "app": "astracrypt",
+  "report": "https://github.com/gromif/AstraCrypt/issues/97",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "da68bf59388603b3322799f835bdef67670180213d37c2638ba452f68446088a",
+  "app_file": "https://github.com/gromif/AstraCrypt/releases/download/v2.4.0/astracrypt-2.4.0.apk",
+  "app_sha256": "c9ac30613bb83854c3b05045f817a219810f8af9975c51a476e9326ca8d9cc1c"
+ },
+ {
+  "id": "android-luks-6",
+  "app": "android-luks",
+  "report": "https://github.com/full-disclosure/android-luks/issues/6",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "618fc6bd1838890452eb1db432bc7f82bd6c7ceb07cd2f775de81647b5d309b0",
+  "app_file": "https://github.com/full-disclosure/android-luks/releases/download/v.1.1/android_luks_v1.1.apk",
+  "app_sha256": "b6cb3e9a43f78f46501a0ae9bbf416a95e7c214d9b7bd90a53515d15c0f14381"
  }
 ]

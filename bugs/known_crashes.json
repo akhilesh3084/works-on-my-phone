@@ -1,4 +1,17 @@
 {
+ "activitydiary-118": {
+  "crash": {
+   "error": "java.lang.IllegalArgumentException",
+   "message": "position (0) too small",
+   "places": [
+    "de.rampro.activitydiary.ui.generic.DetailRecyclerViewAdapter.getDiaryImageIdAt",
+    "de.rampro.activitydiary.ui.history.HistoryRecyclerViewAdapter$2.onClick"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
  "activitydiary-285": {
   "crash": {
    "error": "java.lang.NumberFormatException",
@@ -9,10 +22,25 @@
    ],
    "text": ""
   },
-  "crashed": 2,
+  "crashed": 3,
+  "of": 3
+ },
+ "amazefilemanager-1232": {
+  "crashed": 0,
   "of": 3,
   "problems": [
-   "not on the screen: [{'className': 'android.widget.CheckedTextView', 'text': 'Network'}]"
+   "not on the screen: [{'className': 'android.widget.TextView', 'text': 'OPEN'}], only ['button icon', 'button icon', 'button ', 'button icon', 'button icon', 'button divider1', 'button Navigate up', 'button Paste', 'button Search', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'button Music', 'button generic icon', 'button properties', 'button ']",
+   "not on the screen: [{'className': 'android.widget.TextView', 'text': 'OPEN'}], only ['button icon', 'button icon', 'button ', 'button icon', 'button icon', 'button divider1', 'button Navigate up', 'button Paste', 'button Search', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'button Music', 'button generic icon', 'button properties', 'button ']",
+   "not on the screen: [{'className': 'android.widget.TextView', 'text': 'OPEN'}], only ['button icon', 'button icon', 'button ', 'button icon', 'button icon', 'button divider1', 'button Navigate up', 'button Paste', 'button Search', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'button Music', 'button generic icon', 'button properties', 'button ']"
+  ]
+ },
+ "amazefilemanager-1558": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'className': 'android.widget.ListView', 'resourceId': 'com.amaze.filemanager:id/menu_drawer'}, {'index': '2'}], only ['button Pictures', 'switch Pictures', 'button Quick access', 'switch Quick access', 'button Recent files', 'switch Recent files', 'button Navigate up', 'button Paste', 'button Search', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'button ",
+   "not on the screen: [{'className': 'android.widget.ListView', 'resourceId': 'com.amaze.filemanager:id/menu_drawer'}, {'index': '2'}], only ['button Pictures', 'switch Pictures', 'button Quick access', 'switch Quick access', 'button Recent files', 'switch Recent files', 'button Navigate up', 'button Paste', 'button Search', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'button ",
+   "not on the screen: [{'className': 'android.widget.ListView', 'resourceId': 'com.amaze.filemanager:id/menu_drawer'}, {'index': '2'}], only ['button Pictures', 'switch Pictures', 'button Quick access', 'switch Quick access', 'button Recent files', 'switch Recent files', 'button Navigate up', 'button Paste', 'button Search', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'button "
   ]
  },
  "amazefilemanager-1796": {
@@ -44,6 +72,135 @@
   "crashed": 3,
   "of": 3
  },
+ "amazefilemanager-2647": {
+  "crash": {
+   "error": "java.lang.NoSuchMethodException",
+   "message": "<init> [class java.io.InputStream]",
+   "places": [
+    "com.amaze.filemanager.filesystem.compressed.extractcontents.helpers.AbstractCompressedTarArchiveExtractor.<init>",
+    "com.amaze.filemanager.filesystem.compressed.extractcontents.helpers.GzipExtractor.<init>",
+    "com.amaze.filemanager.filesystem.compressed.CompressedHelper.getExtractorInstance",
+    "com.amaze.filemanager.asynchronous.services.ExtractService$DoWork.doInBackground",
+    "com.amaze.filemanager.asynchronous.services.ExtractService$DoWork.doInBackground"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "amazefilemanager-2736": {
+  "crashed": 0,
+  "of": 3
+ },
+ "amazefilemanager-3207": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['button Navigate up', 'button Search', 'button Home', 'button More options', 'pages pager', 'button data', 'button generic icon', 'button properties', 'button fabs menu', 'button sd main fab']",
+   "no crash, on the screen: ['button Navigate up', 'button Search', 'button Home', 'button More options', 'pages pager', 'button data', 'button generic icon', 'button properties', 'button fabs menu', 'button sd main fab']",
+   "no crash, on the screen: ['button Navigate up', 'button Search', 'button Home', 'button More options', 'pages pager', 'button data', 'button generic icon', 'button properties', 'button fabs menu', 'button sd main fab']"
+  ]
+ },
+ "amazefilemanager-3304": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['scroll area contentPanel', 'scroll area resolver_list', 'button Edit access point', 'button Amaze', 'button Amaze Database Reader', 'button Amaze Text Editor', 'button ']",
+   "no crash, on the screen: ['scroll area contentPanel', 'scroll area resolver_list', 'button Edit access point', 'button Amaze', 'button Amaze Database Reader', 'button Amaze Text Editor', 'button ']",
+   "no crash, on the screen: ['scroll area contentPanel', 'scroll area resolver_list', 'button Edit access point', 'button Amaze', 'button Amaze Database Reader', 'button Amaze Text Editor', 'button ']"
+  ]
+ },
+ "amazefilemanager-3333": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'resourceId': 'com.amaze.filemanager:id/design_menu_item_text', 'text': 'Download'}], only ['button Quick access', 'switch Quick access', 'button Recent files', 'switch Recent files', 'button Images', 'switch Images', 'button Videos', 'switch Videos', 'button Navigate up', 'button Search', 'button Home', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'butt",
+   "not on the screen: [{'resourceId': 'com.amaze.filemanager:id/design_menu_item_text', 'text': 'Download'}], only ['button Quick access', 'switch Quick access', 'button Recent files', 'switch Recent files', 'button Images', 'switch Images', 'button Videos', 'switch Videos', 'button Navigate up', 'button Search', 'button Home', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'butt",
+   "not on the screen: [{'resourceId': 'com.amaze.filemanager:id/design_menu_item_text', 'text': 'Download'}], only ['button Quick access', 'switch Quick access', 'button Recent files', 'switch Recent files', 'button Images', 'switch Images', 'button Videos', 'switch Videos', 'button Navigate up', 'button Search', 'button Home', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'butt"
+  ]
+ },
+ "anki-android-10545": {
+  "crashed": 0,
+  "of": 3
+ },
+ "anki-android-10687": {
+  "crash": {
+   "error": "java.lang.NullPointerException",
+   "message": "Parameter specified as non-null is null: method kotlin.jvm.internal.Intrinsics.checkNotNullParameter, parameter defaultValue",
+   "places": [
+    "com.ichi2.ui.SeekBarPreference.onSetInitialValue",
+    "com.ichi2.anki.DeckOptions.onCreate"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-11586": {
+  "crash": {
+   "error": "java.lang.UnsupportedOperationException",
+   "message": "This should no longer be called. onCreateActionView(MenuItem) should be used",
+   "places": [
+    "com.ichi2.anki.ActionProviderCompat.onCreateActionView"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-4200": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['button Navigate up', 'button Mark note', 'button More options', 'scroll area ', 'button SHOW ANSWER']",
+   "no crash, on the screen: ['button Navigate up', 'button Mark note', 'button More options', 'scroll area ', 'button SHOW ANSWER']",
+   "no crash, on the screen: ['button Navigate up', 'button Mark note', 'button More options', 'scroll area ', 'button SHOW ANSWER']"
+  ]
+ },
+ "anki-android-4451": {
+  "crash": {
+   "error": "java.lang.ClassCastException",
+   "message": "android.support.design.widget.CoordinatorLayout$LayoutParams cannot be cast to android.widget.RelativeLayout$LayoutParams",
+   "places": [
+    "com.ichi2.anki.AbstractFlashcardViewer.initLayout",
+    "com.ichi2.anki.AbstractFlashcardViewer.onCollectionLoaded",
+    "com.ichi2.anki.Reviewer.onCollectionLoaded",
+    "com.ichi2.anki.AnkiActivity.onLoadFinished",
+    "com.ichi2.anki.AnkiActivity.onLoadFinished"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-4707": {
+  "crash": {
+   "error": "android.os.FileUriExposedException",
+   "message": "file:///storage/emulated/0/Pictures/img_20261231131419565957612.jpg exposed beyond app through ClipData.Item.getUri()",
+   "places": [
+    "com.ichi2.anki.AnkiActivity.startActivityForResult",
+    "com.ichi2.anki.multimediacard.fields.BasicImageFieldController$2.onClick"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-4977": {
+  "crash": {
+   "error": "java.lang.NullPointerException",
+   "message": "Attempt to invoke virtual method 'boolean android.support.v7.widget.SearchView.isIconified()' on a null object reference",
+   "places": [
+    "com.ichi2.anki.CardBrowser$20.onPostExecute",
+    "com.ichi2.async.DeckTask$TaskListener.onPostExecute",
+    "com.ichi2.async.DeckTask.onPostExecute",
+    "com.ichi2.async.DeckTask.onPostExecute"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
  "anki-android-5638": {
   "crash": {
    "error": "java.lang.ArrayIndexOutOfBoundsException",
@@ -54,6 +211,106 @@
     "com.ichi2.libanki.Utils.stripHTMLMedia",
     "com.ichi2.libanki.Utils.fieldChecksum",
     "com.ichi2.libanki.Note.dupeOrEmpty"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-5756": {
+  "crash": {
+   "error": "java.lang.RuntimeException",
+   "message": "",
+   "places": [
+    "com.ichi2.anki.AbstractFlashcardViewer.restoreCollectionPreferences",
+    "com.ichi2.anki.AbstractFlashcardViewer.onCollectionLoaded",
+    "com.ichi2.anki.Reviewer.onCollectionLoaded",
+    "com.ichi2.anki.AnkiActivity.startLoadingCollection",
+    "com.ichi2.anki.Reviewer.onCreate"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-6145": {
+  "crash": {
+   "error": "java.lang.NullPointerException",
+   "message": "Attempt to read from field 'java.lang.Object android.util.Pair.first' on a null object reference",
+   "places": [
+    "com.ichi2.libanki.Note._fieldOrd",
+    "com.ichi2.libanki.Note.setItem",
+    "com.ichi2.libanki.AnkiPackageExporter._addDummyCollection",
+    "com.ichi2.libanki.AnkiPackageExporter.exportVerbatim",
+    "com.ichi2.libanki.AnkiPackageExporter.exportInto"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-8460": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'resourceId': 'com.ichi2.anki:id/card_sfld'}], only ['switch All decks', 'switch Default']",
+   "not on the screen: [{'resourceId': 'com.ichi2.anki:id/card_sfld'}], only ['switch All decks', 'switch Default']",
+   "not on the screen: [{'resourceId': 'com.ichi2.anki:id/card_sfld'}], only ['switch All decks', 'switch Default']"
+  ]
+ },
+ "anki-android-8972": {
+  "crash": {
+   "error": "java.lang.IllegalStateException",
+   "message": "Fragment DeckSelectionDialog{a948907} (fb89ffd1-439f-42a0-9bf1-5f63934b321a) not attached to an activity.",
+   "places": [
+    "com.ichi2.anki.dialogs.DeckSelectionDialog.requireAnkiActivity",
+    "com.ichi2.anki.dialogs.DeckSelectionDialog.lambda$showDeckDialog$3",
+    "com.ichi2.anki.dialogs.DeckSelectionDialog.c",
+    "com.ichi2.anki.dialogs.r0.accept",
+    "com.ichi2.anki.dialogs.CreateDeckDialog.createNewDeck"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-8973": {
+  "crash": {
+   "error": "java.lang.IllegalStateException",
+   "message": "Fragment TagsDialog{8985a8} (2c0ec8ad-adc2-4aba-a0ef-5d88107ddb8e) not attached to a context.",
+   "places": [
+    "com.ichi2.anki.dialogs.tags.TagsDialog.addTag",
+    "com.ichi2.anki.dialogs.tags.TagsDialog.lambda$null$3",
+    "com.ichi2.anki.dialogs.tags.TagsDialog.c",
+    "com.ichi2.anki.dialogs.tags.d.onInput",
+    "com.afollestad.materialdialogs.MaterialDialog.onClick"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-9164": {
+  "crash": {
+   "error": "java.lang.NullPointerException",
+   "message": "Attempt to invoke virtual method 'int java.lang.Enum.ordinal()' on a null object reference",
+   "places": [
+    "com.ichi2.anki.AbstractFlashcardViewer.executeCommand",
+    "com.ichi2.anki.AbstractFlashcardViewer.dispatchKeyEvent"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-9914": {
+  "crash": {
+   "error": "java.lang.NullPointerException",
+   "message": "Attempt to invoke virtual method 'java.lang.Object android.widget.AdapterView.getSelectedItem()' on a null object reference",
+   "places": [
+    "com.ichi2.anki.dialogs.DeckSelectionDialog$DecksArrayAdapter.onBindViewHolder",
+    "com.ichi2.anki.dialogs.DeckSelectionDialog$DecksArrayAdapter.onBindViewHolder",
+    "com.afollestad.materialdialogs.internal.MDRootLayout.onMeasure"
    ],
    "text": ""
   },
@@ -72,10 +329,100 @@
   "crashed": 3,
   "of": 3
  },
+ "cash-on-track-3": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'className': 'android.widget.EditText', 'instance': '1'}], only ['text box Cash', 'button Enter', 'button Localized description']",
+   "not on the screen: [{'className': 'android.widget.EditText', 'instance': '1'}], only ['text box Cash', 'button Enter', 'button Localized description']",
+   "not on the screen: [{'className': 'android.widget.EditText', 'instance': '1'}], only ['text box Cash', 'button Enter', 'button Localized description']"
+  ]
+ },
+ "catima-3484": {
+  "crash": {
+   "error": "android.database.sqlite.SQLiteException",
+   "message": "malformed MATCH expression: [-1*] (code 1 SQLITE_ERROR)",
+   "places": [
+    "protect.card_locker.BaseCursorAdapter.getItemCount",
+    "protect.card_locker.MainActivity.updateLoyaltyCardList"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "episteme-664": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "cannot be installed: on-my-phone/downloads/episteme-664/app.apk failed: /home/runner/work/works-on-my-phone/works-on-my-phone/downloads/episteme-664/app.apk: 1 file pushed, 0 skipped. 109.8 MB/s (33281254 bytes in 0.289s)"
+  ]
+ },
+ "exif-eraser-152": {
+  "crash": {
+   "error": "java.lang.IllegalArgumentException",
+   "message": "Navigation action/destination com.none.tom.exiferaser:id/main_to_delete_camera_images cannot be found from the current destination vp(com.none.tom.exiferaser:id/fragment_delete_camera_images)",
+   "places": [
+    "e.h",
+    "no0.c",
+    "zg0.k",
+    "cz0.c",
+    "bz0.q"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "floatingtimer-71": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['scroll area ', 'text box Countdown', 'text box Countdown', 'text box Countdown', 'switch circle', 'switch rectangle', 'switch Shape:', 'switch Shape:', 'switch transparent background', 'switch Vibration', 'button Default (None)', 'button change color', 'button add to saved', 'button Create', 'button Settings', 'button Stopwatch']",
+   "no crash, on the screen: ['scroll area ', 'text box Countdown', 'text box Countdown', 'text box Countdown', 'switch circle', 'switch rectangle', 'switch Shape:', 'switch Shape:', 'switch transparent background', 'switch Vibration', 'button Default (Cesium)', 'button change color', 'button add to saved', 'button Create', 'button Settings', 'button Stopwatch']",
+   "no crash, on the screen: ['scroll area ', 'text box Countdown', 'text box Countdown', 'text box Countdown', 'switch circle', 'switch rectangle', 'switch Shape:', 'switch Shape:', 'switch transparent background', 'switch Vibration', 'button Default (Cesium)', 'button change color', 'button add to saved', 'button Create', 'button Settings', 'button Stopwatch']"
+  ]
+ },
+ "fossify-documents-163": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['scroll area ', 'button List view', 'button Show roots', 'button New folder', 'button More options', 'text box title', 'button SAVE']",
+   "no crash, on the screen: ['scroll area ', 'button List view', 'button Show roots', 'button New folder', 'button More options', 'text box title', 'button SAVE']",
+   "no crash, on the screen: ['scroll area ', 'button List view', 'button Show roots', 'button New folder', 'button More options', 'text box title', 'button SAVE']"
+  ]
+ },
+ "geohashdroid-73": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['button Google Map', 'button Google Map', \"button You're not connected to the internet.\", 'button Close', 'button Lat', 'button Close', 'button Find Closest', 'switch Globalhash!', 'button USE THIS', 'button DATE', 'button More options']",
+   "no crash, on the screen: ['button Google Map', 'button Google Map', \"button You're not connected to the internet.\", 'button Close', 'button Lat', 'button Close', 'button Find Closest', 'switch Globalhash!', 'button USE THIS', 'button DATE', 'button More options']",
+   "no crash, on the screen: ['button Google Map', 'button Google Map', \"button You're not connected to the internet.\", 'button Close', 'button Lat', 'button Close', 'button Find Closest', 'switch Globalhash!', 'button USE THIS', 'button DATE', 'button More options']"
+  ]
+ },
+ "keepassdroid-562": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['scroll area ', 'button List view', 'button Show roots', 'button New folder', 'button More options', 'text box title', 'button SAVE']",
+   "no crash, on the screen: ['scroll area ', 'button List view', 'button Show roots', 'button New folder', 'button More options', 'text box title', 'button SAVE']",
+   "no crash, on the screen: ['scroll area ', 'button List view', 'button Show roots', 'button New folder', 'button More options', 'text box title', 'button SAVE']"
+  ]
+ },
+ "leanfiles-11": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['button 0', 'button Download', 'button New tab', 'button Alarms', 'button Up one folder', 'button 0', 'button Menu', 'button Search', 'button Sort', 'button View mode', 'button New folder', 'button Close tab']",
+   "no crash, on the screen: ['button 0', 'button Download', 'button New tab', 'button Alarms', 'button Up one folder', 'button 0', 'button Menu', 'button Search', 'button Sort', 'button View mode', 'button New folder', 'button Close tab']",
+   "no crash, on the screen: ['button 0', 'button Download', 'button New tab', 'button Alarms', 'button Up one folder', 'button 0', 'button Menu', 'button Search', 'button Sort', 'button View mode', 'button New folder', 'button Close tab']"
+  ]
+ },
  "markor-1698": {
   "crash": {
    "error": "java.lang.IllegalArgumentException",
-   "message": "Receiver not registered: android.support.v7.app.AppCompatDelegateImpl$AutoNightModeManager$1@c81a66c",
+   "message": "Receiver not registered: android.support.v7.app.AppCompatDelegateImpl$AutoNightModeManager$1@d828029",
    "places": [
     "net.gsantner.markor.ui.fsearch.FileSearchDialog.lambda$buildDialog$4",
     "net.gsantner.markor.ui.fsearch.-$$Lambda$FileSearchDialog$QdNsNf3MsfetF2pNhEm0NEf-K-I.onClick"
@@ -98,5 +445,155 @@
   },
   "crashed": 3,
   "of": 3
+ },
+ "markor-2999": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'xpath': 'Table'}], only ['button QuickNote', 'button View Mode', 'button Search', 'button More options', 'pages main__view_pager_container', 'scroll area ', 'button document  fragment  edit  editor holder', 'text box document fragment edit highlighting editor', 'pages document__fragment__edit__text_actions_bar__scrolling_parent', 'button Rotate', 'button Ordered list', 'button Unordered list', 'button Special Key', 'button Date and time', 'button Bold', 'button Inline code', 'button Heading 3', 'button Horizontal line', 'button Files', 'button To-Do', 'button More']",
+   "not on the screen: [{'xpath': 'Table'}], only ['button QuickNote', 'button View Mode', 'button Search', 'button More options', 'pages main__view_pager_container', 'scroll area ', 'button document  fragment  edit  editor holder', 'text box document fragment edit highlighting editor', 'pages document__fragment__edit__text_actions_bar__scrolling_parent', 'button Rotate', 'button Ordered list', 'button Unordered list', 'button Special Key', 'button Date and time', 'button Bold', 'button Inline code', 'button Heading 3', 'button Horizontal line', 'button Files', 'button To-Do', 'button More']",
+   "not on the screen: [{'xpath': 'Table'}], only ['button QuickNote', 'button View Mode', 'button Search', 'button More options', 'pages main__view_pager_container', 'scroll area ', 'button document  fragment  edit  editor holder', 'text box document fragment edit highlighting editor', 'pages document__fragment__edit__text_actions_bar__scrolling_parent', 'button Rotate', 'button Ordered list', 'button Unordered list', 'button Special Key', 'button Date and time', 'button Bold', 'button Inline code', 'button Heading 3', 'button Horizontal line', 'button Files', 'button To-Do', 'button More']"
+  ]
+ },
+ "markor-3000": {
+  "crash": {
+   "error": "java.lang.NullPointerException",
+   "message": "Attempt to get length of null array",
+   "places": [
+    "other.writeily.model.WrMarkorSingleton.deleteFile",
+    "other.writeily.model.WrMarkorSingleton.deleteFile",
+    "other.writeily.model.WrMarkorSingleton.deleteSelectedItems",
+    "net.gsantner.opoc.web.GsNetworkUtils$$ExternalSyntheticLambda0.run"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "myexpenses-744": {
+  "crash": {
+   "error": "java.io.NotSerializableException",
+   "message": "org.totschnig.myexpenses.viewmodel.data.PlanInstance",
+   "places": [
+    "java.io.ObjectOutputStream.writeObject0",
+    "java.io.ObjectOutputStream.writeObject",
+    "java.util.HashSet.writeObject",
+    "java.lang.reflect.Method.invoke",
+    "java.io.ObjectStreamClass.invokeWriteObject"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "myexpenses-825": {
+  "crash": {
+   "error": "java.lang.IllegalStateException",
+   "message": "Cannot move main category if it has children",
+   "places": [
+    "org.totschnig.myexpenses.model.Category.move",
+    "org.totschnig.myexpenses.task.GenericTask.doInBackground"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "omni-notes-745": {
+  "crash": {
+   "error": "java.lang.NoSuchMethodError",
+   "message": "No virtual method fitCenter()Lcom/bumptech/glide/request/RequestOptions; in class Lcom/bumptech/glide/request/RequestOptions; or its super classes (declaration of 'com.bumptech.glide.request.RequestOptions' appears in /data/app/it.feio.android.omninotes.alpha-1/base.apk:classes2.dex)",
+   "places": [
+    "it.feio.android.simplegallery.GalleryPagerFragment.onCreateView"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "openlauncher-67": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['button ', 'button ']",
+   "no crash, on the screen: ['button ', 'button ']",
+   "no crash, on the screen: ['button ', 'button ']"
+  ]
+ },
+ "osmeditor4android-637": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'resourceId': 'de.blau.android:id/menu_config'}], only ['button OKAY']",
+   "not on the screen: [{'resourceId': 'de.blau.android:id/menu_config'}], only ['button OKAY']",
+   "not on the screen: [{'resourceId': 'de.blau.android:id/menu_config'}], only ['button OKAY']"
+  ]
+ },
+ "osmeditor4android-729": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'resourceId': 'de.blau.android:id/map_view'}], only ['button OKAY']",
+   "not on the screen: [{'resourceId': 'de.blau.android:id/map_view'}], only ['button OKAY']",
+   "not on the screen: [{'resourceId': 'de.blau.android:id/map_view'}], only ['button OKAY']"
+  ]
+ },
+ "phonograph-112": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['button Navigate up', 'button Search', 'button More options', 'pages tabs', 'button SONGS', 'button ALBUMS', 'button ARTISTS', 'button PLAYLISTS', 'pages pager', 'button SHUFFLE ALL', 'button Big Enough', 'button menu', 'button \u5b09\u620f', 'button menu', 'button Add to favorites', 'button ', 'button Add to favorites', 'button Big Enough', 'button mini player play pause button']",
+   "no crash, on the screen: ['button Navigate up', 'button Search', 'button More options', 'pages tabs', 'button SONGS', 'button ALBUMS', 'button ARTISTS', 'button PLAYLISTS', 'pages pager', 'button SHUFFLE ALL', 'button Big Enough', 'button menu', 'button \u5b09\u620f', 'button menu', 'button Add to favorites', 'button ', 'button Add to favorites', 'button \u5b09\u620f', 'button mini player play pause button']",
+   "no crash, on the screen: ['button Navigate up', 'button Search', 'button More options', 'pages tabs', 'button SONGS', 'button ALBUMS', 'button ARTISTS', 'button PLAYLISTS', 'pages pager', 'button SHUFFLE ALL', 'button Big Enough', 'button menu', 'button \u5b09\u620f', 'button menu', 'button Add to favorites', 'button ', 'button Add to favorites', 'button \u5b09\u620f', 'button mini player play pause button']"
+  ]
+ },
+ "scarlet-notes-114": {
+  "crash": {
+   "error": "java.lang.Exception",
+   "message": "Invalid Search Mode",
+   "places": [
+    "com.maubis.scarlet.base.support.SearchConfigKt.getNotesForMode",
+    "com.maubis.scarlet.base.support.SearchConfigKt.filterSearchWithoutFolder",
+    "com.maubis.scarlet.base.support.SearchConfigKt.unifiedSearchSynchronous",
+    "com.maubis.scarlet.base.MainActivity$unifiedSearchSynchronous$$inlined$map$lambda$1.invokeSuspend"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "sunflower-239": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['button Navigate up', 'button Filter by grow zone', 'scroll area plant_list', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant']",
+   "no crash, on the screen: ['button Navigate up', 'button Filter by grow zone', 'scroll area plant_list', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant']",
+   "no crash, on the screen: ['button Navigate up', 'button Filter by grow zone', 'scroll area plant_list', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant']"
+  ]
+ },
+ "wadbs-72": {
+  "crash": {
+   "error": "java.lang.NoSuchFieldException",
+   "message": "CREATOR",
+   "places": [
+    "f.i.onCreate",
+    "M0.d.onCreate",
+    "M0.b.onCreate",
+    "com.smoothie.wirelessDebuggingSwitch.SettingsActivity.E",
+    "com.smoothie.wirelessDebuggingSwitch.SettingsActivity.onCreate"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "zenith-153": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'xpath': 'Schedules'}], only ['button Websites', 'scroll area ', 'button ', 'button ', 'button ', 'button ', 'switch Add Shield', 'button Home', 'button Settings', 'button Select', 'button Screen info', 'button User Profile']",
+   "not on the screen: [{'xpath': 'Schedules'}], only ['button Websites', 'scroll area ', 'button ', 'button ', 'button ', 'button ', 'switch Add Shield', 'button Home', 'button Settings', 'button Select', 'button Screen info', 'button User Profile']",
+   "not on the screen: [{'xpath': 'Schedules'}], only ['button Websites', 'scroll area ', 'button ', 'button ', 'button ', 'button ', 'switch Add Shield', 'button Home', 'button Settings', 'button Select', 'button Screen info', 'button User Profile']"
+  ]
  }
 }

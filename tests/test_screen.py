@@ -97,3 +97,8 @@ def test_a_closed_app_can_only_be_opened_again():
 def test_an_action_survives_saving():
     for action, _ in possible_actions(screen(node("Save"), node("x").replace("TextView", "EditText"))):
         assert Action.from_json(action.to_json()) == action
+
+
+def test_a_drop_down_list_is_tapped_not_scrolled():
+    choice = node(inside=node("System default", clickable="false"), scrollable="true").replace("TextView", "Spinner", 1)
+    assert words(screen(choice))[0] == 'Tap "System default" (top centre)'

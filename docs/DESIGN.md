@@ -48,6 +48,9 @@ The tool goes back when something in the heap is worth at least 0.3 more than th
   - The crash reader now notices apps that show their own error page, and crashes caught by the library ACRA.
   - "Press enter" now does what the text box asks for, such as starting a search.
   - Apps that ask for the "all files" permission get it, like every other permission.
+  - The phone is now really offline. On Android 7.1 the command for this was refused, and nothing noticed it. The tool now checks, and stops if the phone still has a connection.
+  - Drop-down lists can be tapped. Before, they were only seen as something to scroll.
+  - Apps that forbid photos of their screen no longer stop the tool.
 - No prompt, search rule or number was changed because of a final bug.
 - A few apps have most of the bugs. The results page shows every bug with its app.
 

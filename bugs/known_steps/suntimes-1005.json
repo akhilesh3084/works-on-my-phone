@@ -1,0 +1,122 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/spin_theme"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Dark Theme"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Open navigation"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Settings"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Widgets"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/action_themes"
+   }
+  ]
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "User Interface"
+   }
+  ]
+ }
+]

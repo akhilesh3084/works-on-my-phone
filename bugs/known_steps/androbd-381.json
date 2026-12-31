@@ -1,0 +1,26 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "textContains": "0x7E8"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Reset last pre-selections"
+   }
+  ]
+ }
+]

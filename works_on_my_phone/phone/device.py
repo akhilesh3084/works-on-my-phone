@@ -5,6 +5,8 @@ import time
 from pathlib import Path
 
 import uiautomator2
+from adbutils import AdbError
+from PIL import Image
 
 from works_on_my_phone.crash.log import Crash, read_crashes
 from works_on_my_phone.phone.actions import Action, find
@@ -217,4 +219,9 @@ class Phone:
         return self.adb.shell("logcat -b main -b system -b crash -d -v threadtime ActivityManager:I '*:E'")
 
     def photo(self, file: Path) -> None:
-        self.ui.screenshot().convert("RGB").save(file, quality=70)
+        """Save a photo of the screen. Some apps forbid it, as banks do, and then the photo is black."""
+        try:
+            photo = self.ui.screenshot().convert("RGB")
+        except (AdbError, uiautomator2.exceptions.BaseException):
+            photo = Image.new("RGB", self.ui.window_size())
+        photo.save(file, quality=70)

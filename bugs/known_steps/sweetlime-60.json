@@ -1,0 +1,51 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Open navigation drawer"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "管理關聯字庫"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "新增"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "net.toload.main.hd:id/edtManageRelatedWord"
+   }
+  ],
+  "text": " "
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "儲存"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "確認"
+   }
+  ]
+ }
+]

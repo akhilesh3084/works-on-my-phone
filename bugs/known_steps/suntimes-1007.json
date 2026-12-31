@@ -1,0 +1,91 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/info_time_lightmap_layout"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.forrestguice.suntimeswidget:id/info_shadow_layout"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Object Height"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText"
+   }
+  ],
+  "text": "9999999999999999999999999999999999999999"
+ }
+]

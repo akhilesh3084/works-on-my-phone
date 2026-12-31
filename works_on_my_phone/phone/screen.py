@@ -99,7 +99,8 @@ def _kind(node) -> str:
         return ""
     if _is_text_box(node):
         return "text box"
-    if _yes(node, "scrollable"):
+    is_drop_down = node.get("class", "").endswith("Spinner")  # says that it scrolls, but people tap it
+    if _yes(node, "scrollable") and not is_drop_down:
         return "pages" if re.search(r"ViewPager|HorizontalScroll", node.get("class", "")) else "scroll area"
     if _yes(node, "clickable") or _yes(node, "long-clickable") or _yes(node, "checkable"):
         return "switch" if _yes(node, "checkable") else "button"
