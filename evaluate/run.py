@@ -20,6 +20,7 @@ from works_on_my_phone.brain.gemini import Gemini
 from works_on_my_phone.brain.saved import SavedAnswers
 from works_on_my_phone.crash.log import Crash
 from works_on_my_phone.crash.match import same_crash
+from works_on_my_phone.phone.adb import PhoneError
 from works_on_my_phone.phone.device import Phone
 from works_on_my_phone.report.photos import take_photos
 from works_on_my_phone.report.result import Result
@@ -68,10 +69,15 @@ def _random_try(phone: Phone, known: Crash, seed: str) -> Result:
 
 
 def main(phone_id: str, bug_id: str, ways: str, tries: str, share: str = "1") -> None:
-    phone = Phone(phone_id)
+    phone, failed = Phone(phone_id), []
     for number in tries.split(","):
         for way in ways.split(","):
-            print(one_try(phone, bug(bug_id), way, int(number), float(share)), flush=True)
+            try:
+                print(one_try(phone, bug(bug_id), way, int(number), float(share)), flush=True)
+            except PhoneError as problem:  # a broken phone says nothing about the way, so this try has to run again
+                failed.append(f"{way} {number}: {problem}")
+    if failed:
+        sys.exit("These tries did not finish, run them again:\n" + "\n".join(failed))
 
 
 if __name__ == "__main__":

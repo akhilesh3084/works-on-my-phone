@@ -26,6 +26,7 @@ PROGRESS = 0.2  # each finished step makes a place more valuable
 WANDERING = 0.05  # each action since the last finished step makes it less valuable
 GOING_BACK = 0.3  # starting again costs time, so the other option must be this much better
 WORTH_KEEPING = 0.03  # options below this probability are forgotten
+HICCUPS = 5  # give up when the phone fails this often in one try
 EXTRA_STEP = "All steps are done, but it has not crashed yet. Try nearby things until it crashes as the user says."
 
 
@@ -93,7 +94,7 @@ class Explorer:
             except PhoneError as problem:  # phones freeze sometimes, and a clean start helps
                 self.log(f"  phone problem: {problem}")
                 hiccups += 1
-                if hiccups == 5:
+                if hiccups == HICCUPS:
                     raise
                 place, crash = None, None
             if crash:

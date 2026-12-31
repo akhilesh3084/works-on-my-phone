@@ -6,6 +6,7 @@ from tests.fake_phone import EMPTY, EXPORT, LICENCES, TURNED, FakePhone, WordCho
 from works_on_my_phone.crash.match import same_crash
 from works_on_my_phone.crash.shorten import keep_last_disturbance, shorten
 from works_on_my_phone.phone.actions import Action
+from works_on_my_phone.phone.adb import PhoneError
 from works_on_my_phone.search.explorer import Budget, Explorer
 from works_on_my_phone.search.idea import Idea
 from works_on_my_phone.search.random_taps import tap_randomly
@@ -76,6 +77,20 @@ def test_stops_when_the_choices_run_out():
 def test_random_taps_find_an_easy_crash():
     found = tap_randomly(FakePhone(), lambda c: c == EXPORT, Budget(seconds=2), random.Random(1))
     assert found[1] == EXPORT
+
+
+def test_random_taps_go_on_when_the_phone_freezes_for_a_moment():
+    phone = FakePhone()
+    look, calls = phone.look, iter(range(1_000_000))
+
+    def look_or_freeze():
+        if next(calls) == 2:
+            raise PhoneError("frozen")
+        return look()
+
+    phone.look = look_or_freeze
+    assert tap_randomly(phone, lambda c: c == EXPORT, Budget(seconds=2), random.Random(1))
+    assert phone.clean_starts > 2  # one when it was made, one for the search, and one after the freeze
 
 
 def test_shortening_keeps_only_what_the_crash_needs():

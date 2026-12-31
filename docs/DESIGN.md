@@ -6,7 +6,7 @@ People report crashes without the steps that cause them. In a [study of 180 repo
 An AI can read the report. It cannot know a detail that nobody wrote down, such as "the phone was turned while the dialog was open". So this tool is a **search** that uses an AI as its sense of direction.
 
 ## The loop
-1. **Plan.** One AI call turns the report into up to three ideas: a checklist of steps, and texts to type. If the bug needs a login or the internet, the tool says so and stops.
+1. **Plan.** One AI call turns the report into up to three ideas: a checklist of steps, and texts to type. If the bug seems to need a login or the internet, the answer says so. The tool still tries, because the AI can be wrong about this.
 2. **Start clean.** The app's data and the phone's files are wiped, and the app is opened.
 3. **Look.** Android describes the screen as a tree. We turn it into a list of possible actions.
 4. **Choose.** One AI call answers: "is this step done?" and "which action fits next?". Every action gets a probability.

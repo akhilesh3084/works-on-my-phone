@@ -30,7 +30,8 @@ def solve(
     for number, idea in enumerate(plan.ideas, 1):
         log(f"idea {number}: " + " > ".join(idea.steps))
 
-    budget = Budget(waited=lambda: gemini.waited)
+    before = gemini.waited
+    budget = Budget(waited=lambda: gemini.waited - before)
     explorer = Explorer(phone, AIChooser(gemini), Judge(gemini, complaint).fits, budget, full, full, note)
     found = explorer.find(complaint, list(plan.ideas if full else plan.ideas[:1]))
     result.choices = explorer.asked
