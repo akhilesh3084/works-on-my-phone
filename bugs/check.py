@@ -43,6 +43,8 @@ def _perform(phone: Phone, step: dict) -> None:
     ui, do, text = phone.ui, step["do"], step.get("text")
     if do == "turn":
         ui.set_orientation(text)
+    elif do == "press" and text == "enter":
+        phone.do(Action("enter"))
     elif do == "press":
         ui.press(text)
     elif do in ("open", "restart"):

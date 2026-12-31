@@ -59,7 +59,7 @@
   "do": "tap",
   "where": [
    {
-    "description": "Navigate up"
+    "xpath": "drawer open"
    }
   ]
  },

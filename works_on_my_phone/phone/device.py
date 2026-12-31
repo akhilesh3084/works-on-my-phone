@@ -31,6 +31,7 @@ class Phone:
         self.files = files or {}  # files the app needs before it opens: place on the phone -> file
         self.package = ""
         self._permissions: list[str] = []
+        self._all_files = False  # does the app ask for the special permission that file managers need?
         self._first_screen: str | None = None
         self._sideways = False
         home = self.adb.shell("cmd package resolve-activity --brief -c android.intent.category.HOME")
@@ -56,8 +57,9 @@ class Phone:
         """Work with an app that is already installed."""
         self.package = package
         # Wiping an app also takes its permissions away, so remember which ones to give back.
-        runtime = self.adb.shell(f"dumpsys package {package}").partition("runtime permissions:")[2]
-        self._permissions = sorted(set(re.findall(r"([\w.]+): granted=", runtime)))
+        about = self.adb.shell(f"dumpsys package {package}")
+        self._permissions = sorted(set(re.findall(r"([\w.]+): granted=", about.partition("runtime permissions:")[2])))
+        self._all_files = "android.permission.MANAGE_EXTERNAL_STORAGE" in about
         self._first_screen = self._find_first_screen()
 
     def _find_first_screen(self) -> str | None:
@@ -78,6 +80,8 @@ class Phone:
         """Put the phone back to how it was before the first try, then open the app."""
         grants = "; ".join(f"pm grant {self.package} {name}" for name in self._permissions)
         self.adb.shell(f"am force-stop {self.package}; pm clear {self.package}; {grants}", timeout=60)
+        if self._all_files:
+            self.adb.shell(f"appops set {self.package} MANAGE_EXTERNAL_STORAGE allow")
         self.adb.shell(f"{WIPE}; mkdir -p {FOLDERS}")
         for place, file in self.files.items():
             self.adb.run("push", str(file), place, timeout=120)
@@ -128,7 +132,10 @@ class Phone:
         time.sleep(0.3)
 
     def _do(self, action: Action, screen: Screen | None) -> None:
-        if action.do in BUTTONS:
+        if action.do == "enter" and self.ui(focused=True, className="android.widget.EditText").exists:
+            self.ui.send_action()  # what the big key does depends on the text box: search, next, or a new line
+            self.ui.set_input_ime(False)
+        elif action.do in BUTTONS:
             self.ui.press(BUTTONS[action.do])
         elif action.do == "turn":
             self._set_sideways(not self._sideways)
@@ -190,7 +197,10 @@ class Phone:
 
     def crash(self) -> Crash | None:
         """The first crash of our app since the last clean start, if there is one."""
-        return next(iter(read_crashes(self.log(), self.package)), None)
+        if not read_crashes(self.log(), self.package):
+            return None
+        time.sleep(0.5)  # the phone may still be writing it down
+        return read_crashes(self.log(), self.package)[0]
 
     def log(self) -> str:
         """What Android and the apps wrote down since the last clean start: all errors, and which apps started."""

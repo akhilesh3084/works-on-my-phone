@@ -25,6 +25,7 @@ _NOT_APP_CODE = re.compile(
 _LOG_LINE = re.compile(r"[\d-]+ [\d:.]+ +(\d+) +\d+ ([VDIWEF]) (.*?) *: (.*)")
 _STARTED = re.compile(r"Start proc (\d+):(([\w.]+)[^/\s]*)")  # an app can have more processes: com.example.notes:sync
 _STOPPED = re.compile(r"Killing (\d+):")
+_CRASHED = re.compile(r"FATAL EXCEPTION|ACRA caught a ")  # written by Android, or by ACRA, a crash library in many apps
 _DIED = re.compile(r"Process ([\w.]+)\S* \(pid (\d+)\) has died")
 
 
@@ -89,9 +90,9 @@ def _put_together(causes: list[tuple[str, str, list[str]]], kept: list[str]) -> 
 def read_crashes(log: str, package: str) -> list[Crash]:
     """Every crash of this app in the phone's log.
 
-    Normally Android writes FATAL EXCEPTION. Some apps catch their own crashes to show a nicer page,
-    and then Android writes nothing. For those we look for a process that printed an error and then died,
-    or that was replaced by a new one although nobody stopped it. Then the new one shows the nicer page.
+    Normally Android writes FATAL EXCEPTION, or the crash library ACRA writes that it caught one. Other apps catch
+    their own crashes to show a nicer page, and then nothing says so. For those we look for a process that printed
+    an error and then died, or that was replaced by a new one although nobody stopped it.
     """
     crashes: list[Crash] = []
     ours: set[str] = set()  # process numbers that belong to the app
@@ -120,17 +121,17 @@ def read_crashes(log: str, package: str) -> list[Crash]:
     for pid, lines in errors.items():
         if pid in replaced:
             crashes += _reason(lines, first=True)
-        # A process can still be alive after a crash, because Android is showing "the app has stopped".
-        elif any(tag == "AndroidRuntime" and message.startswith("FATAL EXCEPTION") for tag, message in lines):
+        # A process can still be alive after a crash, because the phone is showing "the app has stopped".
+        elif any(_CRASHED.match(message) for _, message in lines):
             crashes += _reason(lines)
     return crashes
 
 
 def _reason(lines: list[tuple[str, str]], first: bool = False) -> list[Crash]:
     """The last error a process printed before it died, or the first one it printed."""
-    fatal = [i for i, (_, message) in enumerate(lines) if message.startswith("FATAL EXCEPTION")]
+    fatal = [i for i, (_, message) in enumerate(lines) if _CRASHED.match(message)]
     if fatal:
-        lines = [line for line in lines[fatal[0] :] if line[0] == "AndroidRuntime"]
+        lines = [line for line in lines[fatal[0] :] if line[0] == lines[fatal[0]][0]]
         return [crash] if (crash := read_trace("\n".join(message for _, message in lines))) else []
     starts = [
         i

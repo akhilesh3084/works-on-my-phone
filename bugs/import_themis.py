@@ -45,8 +45,21 @@ START_FILES = {
 # Some scripts expect a bigger screen, flashcards that already exist, or that somebody already went through the
 # app's welcome pages. I corrected the steps of these bugs by hand, so importing again leaves them alone.
 CORRECTED = [
+    "activitydiary-118",
+    "amazefilemanager-2647",
+    "amazefilemanager-3304",
+    "anki-android-10687",
+    "anki-android-11586",
+    "anki-android-5756",
+    "anki-android-8973",
+    "anki-android-9164",
+    "anki-android-9914",
     "markor-1698",
     "markor-264",
+    "myexpenses-744",
+    "myexpenses-825",
+    "omni-notes-745",
+    "scarlet-notes-114",
 ]
 
 TARGET_ACTIONS = {"click": "tap", "long_click": "hold", "set_text": "type", "send_keys": "type", "swipe": "swipe"}

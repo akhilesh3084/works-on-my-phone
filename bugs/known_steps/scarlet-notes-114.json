@@ -152,8 +152,7 @@
   "do": "tap",
   "where": [
    {
-    "resourceId": "com.bijoysingh.quicknote:id/lithoPreBottomToolbar",
-    "index": "1"
+    "xpath": "//*[@resource-id=\"com.bijoysingh.quicknote:id/lithoPreBottomToolbar\"]/android.view.ViewGroup/android.view.ViewGroup[1]"
    }
   ]
  }

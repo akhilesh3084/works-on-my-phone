@@ -1,0 +1,22 @@
+# Bugs that were left out
+
+A bug can only be used when its known steps crash our own virtual phone in at least 2 of 3 tries. If I cannot repeat it with the right steps, no tool can find it here. These did not make it.
+
+## From Themis (Android 7.1, no internet, no login)
+| Bug | Reason |
+|---|---|
+| amazefilemanager-1232, amazefilemanager-1558 | Need a real SD card. Our phone has none |
+| amazefilemanager-3304 | The crash is in Android's certificate installer, not in the app |
+| amazefilemanager-3333 | Needs a file of more than 500 MB |
+| anki-android-4200 | Needs the developer setting "Don't keep activities" |
+| anki-android-8460 | Needs a long list of flashcards |
+| anki-android-10545 | Needs the phone in another language |
+| openlauncher-67 | Needs "Do not disturb" switched on first. The app is also a home screen, which the tool treats as "outside the app" |
+| osmeditor4android-637, osmeditor4android-729 | Need map data from the internet |
+| sunflower-239 | Needs two fingers at the same moment |
+| phonograph-112 (practice) | Starts from a shortcut on the home screen, outside the app |
+
+## Reported after 18 December 2026 (Android 13)
+| Bug | Reason |
+|---|---|
+| episteme-664 | The app file only runs on ARM phones |

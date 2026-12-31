@@ -56,8 +56,13 @@ def test_a_normal_crash_is_found_even_while_the_app_is_still_on_the_screen():
     assert [c.short for c in read_crashes(log, "com.example.notes")] == ["NullPointerException in EditScreen.open"]
 
 
-def test_an_app_that_catches_its_own_crash_is_noticed_when_it_dies():
+def test_a_crash_that_the_library_acra_caught_is_noticed_at_once():
     log = STARTED + phone_log("4279", "ACRA", "ACRA caught a RuntimeException for com.example.notes\n" + TRACE)
+    assert [c.short for c in read_crashes(log, "com.example.notes")] == ["NullPointerException in EditScreen.open"]
+
+
+def test_an_app_that_catches_its_own_crash_is_noticed_when_it_dies():
+    log = STARTED + phone_log("4279", "Notes", "Something went wrong\n" + TRACE)
     assert read_crashes(log, "com.example.notes") == []  # an error alone is not a crash
     assert len(read_crashes(log + DIED, "com.example.notes")) == 1
 
