@@ -1,0 +1,28 @@
+"""Removes the steps that a crash does not need.
+
+The search wanders, so its path can hold 20 actions when 4 are enough. We leave out a part, perform the rest
+from a clean start, and keep the shorter path only if the same crash comes back. Big parts first, then single steps.
+"""
+
+from works_on_my_phone.crash.log import Crash
+from works_on_my_phone.phone.device import Phone
+from works_on_my_phone.search.replay import Path, crashes_again
+
+
+def shorten(phone: Phone, path: Path, crash: Crash, tries: int = 25) -> Path:
+    size = max(1, len(path) // 2)
+    while True:
+        start = 0
+        while start < len(path) - 1:  # the last action causes the crash, so it always stays
+            end = min(start + size, len(path) - 1)
+            shorter = path[:start] + path[end:]
+            if tries == 0:
+                return path
+            tries -= 1
+            if crashes_again(phone, shorter, crash):
+                path = shorter
+            else:
+                start = end
+        if size == 1:
+            return path
+        size //= 2
