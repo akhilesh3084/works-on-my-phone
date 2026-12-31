@@ -10,6 +10,10 @@ from works_on_my_phone.search.replay import Path, crashes_again
 
 
 def shorten(phone: Phone, path: Path, crash: Crash, tries: int = 25) -> Path:
+    # Variations disturb the app after every step, but usually only the last disturbance matters.
+    calmer = keep_last_disturbance(path)
+    if calmer != path and crashes_again(phone, calmer, crash):
+        path = calmer
     size = max(1, len(path) // 2)
     while True:
         start = 0
@@ -26,3 +30,12 @@ def shorten(phone: Phone, path: Path, crash: Crash, tries: int = 25) -> Path:
         if size == 1:
             return path
         size //= 2
+
+
+def keep_last_disturbance(path: Path) -> Path:
+    """Remove actions like turning the phone, except the last group of them."""
+    end = max((i for i, action in enumerate(path) if action.on is None), default=-1)
+    start = end
+    while start >= 0 and path[start].on is None:
+        start -= 1
+    return tuple(action for i, action in enumerate(path) if action.on is not None or start < i <= end)

@@ -1,0 +1,24 @@
+# This project uses its own action. Label an issue "find-steps" and the answer appears as a reply.
+# The app it tests is a real one with a known bug, see bugs/bugs.json.
+name: find steps
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  find-steps:
+    if: github.event.label.name == 'find-steps'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -c "from bugs.fetch import app_file, bug; app_file(bug('markor-1698'))"
+      - uses: ./
+        with:
+          app: downloads/markor-1698/app.apk
+          gemini-key: ${{ secrets.GEMINI_API_KEY }}

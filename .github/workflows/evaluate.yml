@@ -1,0 +1,78 @@
+# Runs the comparison: random tapping, the simple AI, and the full tool, on real bugs.
+name: evaluate
+
+on:
+  workflow_dispatch:
+    inputs:
+      bugs:
+        description: practice, final, newer, or bug IDs with spaces between them
+        default: practice
+      ways:
+        description: random, simple, full, with commas between them
+        default: simple,full
+      tries:
+        description: Which tries to run
+        default: "1,2,3"
+      phones:
+        description: How many phones at the same time. The AI ways share one free limit, so use 3 or fewer there.
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      bugs: ${{ steps.list.outputs.bugs }}
+      share: ${{ steps.list.outputs.share }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - id: list
+        env:
+          WANTED: ${{ inputs.bugs }}
+          PHONES: ${{ inputs.phones }}
+        run: |
+          python -m evaluate.choose "$WANTED" >> "$GITHUB_OUTPUT"
+          python -c "import os; print('share=' + str(round(1 / int(os.environ['PHONES']), 3)))" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJson(inputs.phones) }}
+      matrix:
+        bug: ${{ fromJson(needs.list.outputs.bugs) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - uses: actions/cache@v5
+        with:
+          path: runs/answers
+          key: answers-${{ matrix.bug }}-${{ github.run_id }}
+          restore-keys: answers-${{ matrix.bug }}-
+      - uses: ./.github/actions/start
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUTF8: "1"
+        with:
+          run: python -m evaluate.run emulator-5554 ${{ matrix.bug }} ${{ inputs.ways }} ${{ inputs.tries }} ${{ needs.list.outputs.share }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: runs-${{ matrix.bug }}-${{ github.run_id }}
+          path: |
+            runs/random
+            runs/simple
+            runs/full

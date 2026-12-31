@@ -119,9 +119,11 @@ class Phone:
         time.sleep(0.3)
 
     def _use_element(self, action: Action, screen: Screen) -> None:
-        element = find(screen, action)
-        if element is None:
-            raise NotOnScreen(f"Not on the screen: {action.words()}")
+        element, deadline = find(screen, action), time.monotonic() + 2
+        while element is None:  # some lists need a moment to load
+            if time.monotonic() > deadline:
+                raise NotOnScreen(f"Not on the screen: {action.words()}")
+            element = find(self.look(), action)
         x, y = element.middle
         if action.do == "tap":
             self.ui.click(x, y)

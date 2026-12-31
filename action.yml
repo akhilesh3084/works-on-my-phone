@@ -1,0 +1,72 @@
+name: Works On My Phone
+description: Finds the exact steps behind a crash report, on a virtual Android phone, and replies to the report.
+branding:
+  icon: smartphone
+  color: red
+
+inputs:
+  app:
+    description: The app file (.apk) to test. Build or download it in an earlier step.
+    required: true
+  gemini-key:
+    description: A free Gemini key from https://aistudio.google.com/apikey, saved as a secret.
+    required: true
+  issue:
+    description: The number of the issue that holds the crash report.
+    default: ${{ github.event.issue.number }}
+  token:
+    description: Used to read the issue and to reply. The job needs the permission "issues write".
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.13"
+
+    - shell: bash
+      env:
+        CODE: ${{ github.action_path }}
+      run: pip install --quiet "$CODE"
+
+    # A stranger wrote this text. It goes straight into a file and is never part of a command.
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        GH_REPO: ${{ github.repository }}
+        ISSUE: ${{ inputs.issue }}
+      run: |
+        gh issue view "$ISSUE" --json title,body --jq '.title + "\n" + .body' > "$RUNNER_TEMP/report.txt"
+
+    # Virtual phones are far too slow without this permission.
+    - shell: bash
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+
+    - uses: reactivecircus/android-emulator-runner@v2
+      env:
+        GEMINI_API_KEY: ${{ inputs.gemini-key }}
+        APP: ${{ inputs.app }}
+      with:
+        api-level: 25
+        arch: x86_64
+        profile: Galaxy Nexus
+        ram-size: 2048M
+        emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+        # Not finding the crash is an answer too, so it does not stop the job.
+        script: works-on-my-phone find "$APP" "$RUNNER_TEMP/report.txt" --out "$RUNNER_TEMP/answer" || true
+
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        GH_REPO: ${{ github.repository }}
+        ISSUE: ${{ inputs.issue }}
+      run: gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/answer/reply.md"
+
+    - uses: actions/upload-artifact@v5
+      with:
+        name: answer
+        path: ${{ runner.temp }}/answer

@@ -4,7 +4,7 @@ import random
 
 from tests.fake_phone import EMPTY, EXPORT, LICENCES, TURNED, FakePhone, WordChooser
 from works_on_my_phone.crash.match import same_crash
-from works_on_my_phone.crash.shorten import shorten
+from works_on_my_phone.crash.shorten import keep_last_disturbance, shorten
 from works_on_my_phone.phone.actions import Action
 from works_on_my_phone.search.explorer import Budget, Explorer
 from works_on_my_phone.search.idea import Idea
@@ -87,6 +87,13 @@ def test_shortening_keeps_only_what_the_crash_needs():
 def test_shortening_keeps_the_detail_that_matters():
     path = (tap("Add note"), Action("back"), tap("Search"), Action("turn"), Action("turn"), tap("Find"))
     assert shorten(FakePhone(), path, TURNED) == (tap("Search"), Action("turn"), tap("Find"))
+
+
+def test_only_the_last_disturbance_is_kept():
+    turn = Action("turn")
+    path = (tap("Search"), turn, turn, tap("Words"), turn, turn, tap("Find"))
+    assert keep_last_disturbance(path) == (tap("Search"), tap("Words"), turn, turn, tap("Find"))
+    assert keep_last_disturbance((tap("Search"),)) == (tap("Search"),)
 
 
 def test_a_path_that_crashes_differently_is_not_a_repeat():
