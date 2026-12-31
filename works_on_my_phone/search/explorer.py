@@ -37,8 +37,11 @@ class Budget:
     waited: Callable[[], float] = lambda: 0.0  # time spent waiting for the free AI limit does not count
     _began: float = field(default_factory=time.monotonic)
 
+    def used(self) -> float:
+        return time.monotonic() - self._began - self.waited()
+
     def is_empty(self) -> bool:
-        return self.choices <= 0 or time.monotonic() - self._began - self.waited() > self.seconds
+        return self.choices <= 0 or self.used() > self.seconds
 
 
 @dataclass(frozen=True)

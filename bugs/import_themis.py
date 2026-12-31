@@ -13,7 +13,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from bugs.fetch import THEMIS, download, save
+from bugs.fetch import THEMIS, download, download_report, report_sha256, save
 from works_on_my_phone.crash.log import read_trace
 
 STEPS = Path(__file__).parent / "known_steps"
@@ -129,6 +129,7 @@ def main() -> None:
         steps, unknown = steps_from_script(download(script).decode("utf-8", errors="ignore")) if script else ([], [])
         steps = FIRST_STEPS.get(bug["id"], []) + steps
         (STEPS / f"{bug['id']}.json").write_text(json.dumps(steps, indent=1, ensure_ascii=False) + "\n", "utf-8")
+        bug["report_sha256"] = report_sha256(download_report(bug["report"]))
         bug["set"] = "practice" if bug["id"] in PRACTICE else "final"
         bug |= {"app_file": app_file, "app_sha256": sha256(download(app_file)), "themis_crash": crash.short}
         if bug["id"] in START_FILES:

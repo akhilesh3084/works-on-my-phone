@@ -1,11 +1,12 @@
 """Our list of bugs, and the files they need.
 
-App files are not part of this project. They are downloaded once, always from the same place, and checked:
-if a file is not exactly the one we tested with, we stop.
+App files and bug reports are not part of this project, because other people made them. They are downloaded
+from the same place every time and checked: if one is not exactly what we tested with, we stop.
 """
 
 import hashlib
 import json
+import os
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -37,6 +38,32 @@ def start_files(bug: dict) -> dict[str, Path]:
         place: fetch(file["from"], file["sha256"], DOWNLOADS / bug["id"] / place.split("/")[-1])
         for place, file in bug.get("files", {}).items()
     }
+
+
+def report_text(bug: dict) -> tuple[str, str]:
+    """Title and text of the bug report, exactly as we tested it. Later comments are left out."""
+    file = DOWNLOADS / bug["id"] / "report.json"
+    if not file.exists():
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(json.dumps(download_report(bug["report"])), "utf-8")
+    report = json.loads(file.read_text("utf-8"))
+    if report_sha256(report) != bug["report_sha256"]:
+        raise ValueError(f"Somebody changed this bug report since we tested it: {bug['report']}")
+    return report["title"], report["body"]
+
+
+def report_sha256(report: dict) -> str:
+    return hashlib.sha256(json.dumps([report["title"], report["body"]]).encode()).hexdigest()
+
+
+def download_report(link: str) -> dict:
+    owner, project, _, number = link.removeprefix("https://github.com/").split("/")
+    request = urllib.request.Request(f"https://api.github.com/repos/{owner}/{project}/issues/{number}")
+    if token := os.environ.get("GITHUB_TOKEN"):  # GitHub allows more downloads with it
+        request.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        issue = json.load(answer)
+    return {"title": issue["title"], "body": (issue["body"] or "").replace("\r\n", "\n")}
 
 
 def fetch(address: str, sha256: str, to: Path) -> Path:
