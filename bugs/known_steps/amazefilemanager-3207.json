@@ -19,12 +19,7 @@
   "text": "data"
  },
  {
-  "do": "tap",
-  "where": [
-   {
-    "className": "android.widget.FrameLayout",
-    "resourceId": "com.google.android.inputmethod.latin:id/key_pos_ime_action"
-   }
-  ]
+  "do": "press",
+  "text": "enter"
  }
 ]

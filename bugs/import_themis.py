@@ -50,6 +50,7 @@ FIRST_STEPS = {"markor-1698": [NEXT] * 5 + [DONE], "markor-264": [OK]}
 
 TARGET_ACTIONS = {"click": "tap", "long_click": "hold", "set_text": "type", "send_keys": "type", "swipe": "swipe"}
 PHONE_ACTIONS = {"press": "press", "set_orientation": "turn"}
+KEYBOARD_ENTER = "com.google.android.inputmethod.latin:id/key_pos_ime_action"  # not every keyboard has this name
 
 
 def read_table(text: str) -> list[dict]:
@@ -107,6 +108,8 @@ def _step(call: ast.Call) -> dict | None:
     values = [arg.value for arg in call.args if isinstance(arg, ast.Constant)]
     values += [k.value.value for k in call.keywords if k.arg == "text" and isinstance(k.value, ast.Constant)]
     where = _where(on)
+    if where and where[0].get("resourceId") == KEYBOARD_ENTER:
+        return {"do": "press", "text": "enter"}
     if where and name in TARGET_ACTIONS:
         step = {"do": TARGET_ACTIONS[name], "where": where}
         return step | ({"text": values[0]} if values and name != "click" else {})

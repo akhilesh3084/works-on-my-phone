@@ -14,6 +14,9 @@ from works_on_my_phone.phone.screen import HOME, Screen, read_screen
 # What the storage of a used phone looks like: the normal folders, and folders that other apps left behind.
 FOLDERS = "Alarms DCIM Download Movies Music Notifications Pictures Podcasts Ringtones"
 FOLDERS += " Android Android/data Android/data/com.android.browser Android/data/com.android.music"
+# Newer phones do not allow deleting the folder Android itself, so only what the apps put inside it goes.
+WIPE = "cd /sdcard || exit 1; rm -rf Android/*/*; "
+WIPE += 'for f in * .[!.]*; do [ "$f" = Android ] || rm -rf "$f" || exit 1; done'
 BUTTONS = {"back": "back", "enter": "enter", "menu": "menu", "volume up": "volume_up", "volume down": "volume_down"}
 
 
@@ -75,7 +78,7 @@ class Phone:
         """Put the phone back to how it was before the first try, then open the app."""
         grants = "; ".join(f"pm grant {self.package} {name}" for name in self._permissions)
         self.adb.shell(f"am force-stop {self.package}; pm clear {self.package}; {grants}", timeout=60)
-        self.adb.shell(f"rm -rf /sdcard/* /sdcard/.[!.]*; cd /sdcard && mkdir {FOLDERS}")
+        self.adb.shell(f"{WIPE}; mkdir -p {FOLDERS}")
         for place, file in self.files.items():
             self.adb.run("push", str(file), place, timeout=120)
             self.adb.shell(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://{place}")
