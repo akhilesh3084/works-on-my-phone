@@ -55,7 +55,7 @@ def _perform(phone: Phone, step: dict) -> None:
 def _scroll_to(ui, where: list[dict]) -> bool:
     """The scripts were made on a bigger screen, so here some things are further down."""
     lists = ui(scrollable=True)
-    return "xpath" not in where[0] and lists.exists and lists.scroll.to(**where[0])
+    return "xpath" not in where[0] and lists.exists and lists.scroll.to(**_look(where[0]))
 
 
 def _use(element, do: str, text: str | None) -> None:
@@ -75,11 +75,17 @@ def _find(ui, where: list[dict]):
     """[{"text": "A"}, {"index": 1}] means the second child inside the element that says A."""
     if "xpath" in where[0]:
         return ui.xpath(where[0]["xpath"])
-    first, *inside = [{key: int(v) if key in ("index", "instance") else v for key, v in w.items()} for w in where]
-    element = ui(**first)
-    for look in inside:
-        element = element.child(**look)
+    element = ui(**_look(where[0]))
+    for inside in where[1:]:
+        element = element.child(**_look(inside))
     return element
+
+
+def _look(where: dict) -> dict:
+    look = {key: int(value) if key in ("index", "instance") else value for key, value in where.items()}
+    if name := look.pop("resourceId", None):  # test versions of apps can have a longer package name
+        look["resourceIdMatches"] = f".*:id/{name.split('/')[-1]}"
+    return look
 
 
 def check(phone: Phone, bug: dict, tries: int = 3) -> dict:

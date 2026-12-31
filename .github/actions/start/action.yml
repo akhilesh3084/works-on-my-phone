@@ -1,10 +1,13 @@
 name: Start a virtual phone
-description: Starts an Android 7.1 phone on a GitHub machine and runs a command while it is on.
+description: Starts an Android phone on a GitHub machine and runs a command while it is on.
 
 inputs:
   run:
     description: The command to run. The phone is called emulator-5554.
     required: true
+  android:
+    description: The Android version as a number. 25 is Android 7.1, 33 is Android 13.
+    default: "25"
 
 runs:
   using: composite
@@ -17,7 +20,8 @@ runs:
         sudo udevadm trigger --name-match=kvm
     - uses: reactivecircus/android-emulator-runner@v2
       with:
-        api-level: 25
+        api-level: ${{ inputs.android }}
+        target: google_apis
         arch: x86_64
         profile: Galaxy Nexus
         ram-size: 2048M

@@ -38,7 +38,8 @@ START_FILES = {
     "phonograph-112": {
         "/sdcard/Music/music1.mp3": "Phonograph/music1.mp3",
         "/sdcard/Music/music2.mp3": "Phonograph/music2.mp3",
-    }
+    },
+    "amazefilemanager-2647": {"/sdcard/Download/archive.tar.gz": "bugs/files/archive.tar.gz"},
 }
 
 # Some scripts expect that somebody already went through the app's welcome pages.
@@ -66,9 +67,22 @@ def read_table(text: str) -> list[dict]:
     return bugs
 
 
+class _FillIn(ast.NodeTransformer):
+    """Replace names like FILE_NAME with the text they stand for."""
+
+    def __init__(self, tree: ast.Module):
+        set_once = [node for node in tree.body if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant)]
+        self.texts = {node.targets[0].id: node.value for node in set_once}
+        self.tree = self.visit(tree)
+
+    def visit_Name(self, node: ast.Name) -> ast.expr:
+        return self.texts.get(node.id, node) if isinstance(node.ctx, ast.Load) else node
+
+
 def steps_from_script(code: str) -> tuple[list[dict], list[str]]:
     """Turn a uiautomator2 script into plain steps. Also returns the lines that could not be turned."""
-    main = next(node for node in ast.parse(code).body if isinstance(node, ast.If))
+    tree = _FillIn(ast.parse(code)).tree
+    main = next(node for node in tree.body if isinstance(node, ast.If))
     steps, unknown, centre = [], [], None
     for node in main.body:
         call = node.value if isinstance(node, ast.Assign | ast.Expr) else None

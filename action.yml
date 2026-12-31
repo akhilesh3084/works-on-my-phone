@@ -11,6 +11,9 @@ inputs:
   gemini-key:
     description: A free Gemini key from https://aistudio.google.com/apikey, saved as a secret.
     required: true
+  android:
+    description: The Android version of the phone as a number. 25 is Android 7.1, 33 is Android 13.
+    default: "33"
   issue:
     description: The number of the issue that holds the crash report.
     default: ${{ github.event.issue.number }}
@@ -51,7 +54,8 @@ runs:
         GEMINI_API_KEY: ${{ inputs.gemini-key }}
         APP: ${{ inputs.app }}
       with:
-        api-level: 25
+        api-level: ${{ inputs.android }}
+        target: google_apis
         arch: x86_64
         profile: Galaxy Nexus
         ram-size: 2048M

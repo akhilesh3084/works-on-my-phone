@@ -21,4 +21,5 @@ jobs:
       - uses: ./
         with:
           app: downloads/markor-1698/app.apk
+          android: "25"
           gemini-key: ${{ secrets.GEMINI_API_KEY }}

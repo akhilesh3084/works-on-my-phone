@@ -24,7 +24,8 @@
     "className": "android.widget.EditText",
     "resourceId": "com.amaze.filemanager:id/singleedittext_input"
    }
-  ]
+  ],
+  "text": "www.google.com"
  },
  {
   "do": "tap",
@@ -51,7 +52,8 @@
     "className": "android.widget.EditText",
     "resourceId": "com.amaze.filemanager:id/search_edit_text"
    }
-  ]
+  ],
+  "text": "www.google.com"
  },
  {
   "do": "tap",

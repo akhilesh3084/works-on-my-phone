@@ -270,7 +270,13 @@
   "set": "final",
   "app_file": "AmazeFileManager/AmazeFileManager-3.6.1-#2647.apk",
   "app_sha256": "6cf3a79bdf9f304bfb750462f4885f2d7f084a4b67acc66ef68990fd8c416a04",
-  "themis_crash": "NoSuchMethodException in AbstractCompressedTarArchiveExtractor.<init>"
+  "themis_crash": "NoSuchMethodException in AbstractCompressedTarArchiveExtractor.<init>",
+  "files": {
+   "/sdcard/Download/archive.tar.gz": {
+    "from": "bugs/files/archive.tar.gz",
+    "sha256": "868362c35a385a994faff9dd0106d3ed79c27c92cfec5aad23feac5a3ce3a463"
+   }
+  }
  },
  {
   "id": "amazefilemanager-3333",

@@ -76,7 +76,9 @@ def fetch(address: str, sha256: str, to: Path) -> Path:
 
 
 def download(address: str) -> bytes:
-    """Get a file from the internet. Short addresses are inside the Themis project."""
+    """Get a file from the internet, or from our own small files. Short addresses are inside the Themis project."""
+    if address.startswith("bugs/files/"):
+        return (Path(__file__).parents[1] / address).read_bytes()
     url = address if address.startswith("https:") else THEMIS + urllib.parse.quote(address)
     with urllib.request.urlopen(url, timeout=100) as answer:
         return answer.read()

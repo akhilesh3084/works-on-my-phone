@@ -61,7 +61,8 @@
   "do": "hold",
   "where": [
    {
-    "resourceId": "com.ichi2.anki:id/card_sfld"
+    "resourceId": "com.ichi2.anki:id/card_sfld",
+    "text": "end"
    }
   ]
  }

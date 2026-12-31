@@ -20,7 +20,8 @@
   "do": "hold",
   "where": [
    {
-    "resourceId": "com.amaze.filemanager:id/firstline"
+    "resourceId": "com.amaze.filemanager:id/firstline",
+    "text": "android-studio-2020.3.1.22-windows.zip"
    }
   ]
  },
@@ -28,7 +29,8 @@
   "do": "tap",
   "where": [
    {
-    "resourceId": "com.amaze.filemanager:id/firstline"
+    "resourceId": "com.amaze.filemanager:id/firstline",
+    "text": "gz.tar.gz"
    }
   ]
  },
