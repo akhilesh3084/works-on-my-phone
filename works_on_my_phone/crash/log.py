@@ -1,0 +1,121 @@
+"""Reads crashes out of text: the phone's log, or a bug report that somebody wrote.
+
+A crash is printed as an error, followed by the places in the code that led to it, nearest first:
+
+    java.lang.RuntimeException: Unable to start screen
+        at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:2659)
+    Caused by: java.lang.NullPointerException: name is null
+        at com.example.notes.EditScreen.onCreate(EditScreen.java:41)
+
+The last "Caused by" is the real reason, so that is the part we keep and compare.
+"""
+
+import re
+from dataclasses import asdict, dataclass
+
+_ERROR = re.compile(r"(Caused by: )?\b((?:[A-Za-z_][\w$]*\.)+[\w$]*(?:Exception|Error|Throwable))(?::\s*(.*))?$")
+_PLACE = re.compile(r"\bat ((?:[\w$\-]+\.)+[\w$<>\-]+)\([^()]*\)")
+
+# Code that belongs to Android, Java or Kotlin, not to the app.
+_NOT_APP_CODE = re.compile(
+    r"(android|androidx|java|javax|kotlin|kotlinx|dalvik|libcore|sun|com\.android|com\.google\.android)\."
+)
+
+# One line of the phone's log: date, time, process number, thread number, level, tag, message.
+_LOG_LINE = re.compile(r"[\d-]+ [\d:.]+ +(\d+) +\d+ ([VDIWEF]) (.*?) *: (.*)")
+_STARTED = re.compile(r"Start proc (\d+):([\w.]+)")
+_DIED = re.compile(r"Process ([\w.]+)\S* \(pid (\d+)\) has died")
+
+
+@dataclass(frozen=True)
+class Crash:
+    error: str  # the real reason, such as java.lang.NullPointerException
+    message: str
+    places: tuple[str, ...]  # where in the code, nearest first, such as com.example.notes.EditScreen.onCreate
+    text: str  # the whole crash record, for people
+
+    @property
+    def app_places(self) -> tuple[str, ...]:
+        """Only the places in the app's own code and the libraries it brought along."""
+        return tuple(place for place in self.places if not _NOT_APP_CODE.match(place))
+
+    @property
+    def short(self) -> str:
+        """One line for people: 'NullPointerException in EditScreen.onCreate'."""
+        where = (self.app_places or self.places or ("an unknown place",))[0]
+        return f"{self.error.split('.')[-1]} in {'.'.join(where.split('.')[-2:])}"
+
+    def to_json(self) -> dict:
+        return asdict(self) | {"places": list(self.places)}
+
+    @staticmethod
+    def from_json(data: dict) -> "Crash":
+        return Crash(data["error"], data["message"], tuple(data["places"]), data["text"])
+
+
+def read_trace(text: str) -> Crash | None:
+    """The first crash printed in a piece of text, whatever a log tool put in front of each line."""
+    causes: list[tuple[str, str, list[str]]] = []  # each error with its message and places
+    kept: list[str] = []
+    for line in text.splitlines():
+        if place := _PLACE.search(line):
+            if causes:
+                causes[-1][2].append(place[1])
+                kept.append(f"    {place[0]}")
+        elif error := _ERROR.search(line):
+            if not causes or error[1]:
+                causes.append((error[2], error[3] or "", []))
+                kept.append(error[0])
+            elif causes[-1][2]:
+                break  # the next crash starts here
+    if not causes:
+        return None
+    error_name, message, places = causes[-1]
+    # Some reasons hold only Android's own code, so add the places of the outer errors after them.
+    places += [place for _, _, outer in reversed(causes[:-1]) for place in outer]
+    return Crash(error_name, message, tuple(places), "\n".join(kept))
+
+
+def read_crashes(log: str, package: str) -> list[Crash]:
+    """Every crash of this app in the phone's log.
+
+    Normally Android writes FATAL EXCEPTION. Some apps catch their own crashes to show a nicer page,
+    and then Android writes nothing. For those we look for a process that printed an error and then died.
+    """
+    crashes: list[Crash] = []
+    ours: set[str] = set()  # process numbers that belong to the app
+    errors: dict[str, list[tuple[str, str]]] = {}  # process number -> error lines as (tag, message)
+    for line in log.splitlines():
+        match = _LOG_LINE.match(line)
+        if not match:
+            continue
+        pid, level, tag, message = match.groups()
+        if tag == "ActivityManager" and (started := _STARTED.match(message)) and started[2] == package:
+            ours.add(started[1])
+        elif tag == "ActivityManager" and (died := _DIED.match(message)) and died[1] == package:
+            crashes += _reason(errors.pop(died[2], []))
+        elif level in "EF" and pid in ours:
+            errors.setdefault(pid, []).append((tag, message))
+    for lines in errors.values():  # still alive, because Android is showing "the app has stopped"
+        if any(tag == "AndroidRuntime" and message.startswith("FATAL EXCEPTION") for tag, message in lines):
+            crashes += _reason(lines)
+    return crashes
+
+
+def _reason(lines: list[tuple[str, str]]) -> list[Crash]:
+    """The last error a process printed before it died."""
+    fatal = [i for i, (_, message) in enumerate(lines) if message.startswith("FATAL EXCEPTION")]
+    if fatal:
+        lines = [line for line in lines[fatal[0] :] if line[0] == "AndroidRuntime"]
+        return [crash] if (crash := read_trace("\n".join(message for _, message in lines))) else []
+    starts = [
+        i
+        for i, (tag, message) in enumerate(lines)
+        if _ERROR.search(message) and not message.startswith("Caused by") and (i == 0 or not _PLACE.search(message))
+    ]
+    for start in reversed(starts):
+        tag = lines[start][0]
+        crash = read_trace("\n".join(message for other, message in lines[start:] if other == tag))
+        if crash and crash.places:
+            return [crash]
+    return []

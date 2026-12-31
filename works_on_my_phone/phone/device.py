@@ -1,0 +1,169 @@
+"""One virtual phone with one app on it: start clean, look, act, and check for a crash."""
+
+import re
+import time
+from pathlib import Path
+
+import uiautomator2
+
+from works_on_my_phone.crash.log import Crash, read_crashes
+from works_on_my_phone.phone.actions import Action, find
+from works_on_my_phone.phone.adb import Adb, PhoneError
+from works_on_my_phone.phone.screen import HOME, Screen, read_screen
+
+# What the storage of a used phone looks like: the normal folders, and folders that other apps left behind.
+FOLDERS = "Alarms DCIM Download Movies Music Notifications Pictures Podcasts Ringtones"
+FOLDERS += " Android Android/data Android/data/com.android.browser Android/data/com.android.music"
+BUTTONS = {"back": "back", "enter": "enter", "menu": "menu", "volume up": "volume_up", "volume down": "volume_down"}
+
+
+class NotOnScreen(PhoneError):
+    """The element we wanted to use is not there."""
+
+
+class Phone:
+    def __init__(self, phone_id: str, files: dict[str, Path] | None = None):
+        self.adb = Adb(phone_id)  # refuses real phones
+        self.ui = uiautomator2.connect(phone_id)
+        self.files = files or {}  # files the app needs before it opens: place on the phone -> file
+        self.package = ""
+        self._permissions: list[str] = []
+        self._first_screen: str | None = None
+        self._sideways = False
+        home = self.adb.shell("cmd package resolve-activity --brief -c android.intent.category.HOME")
+        self._home = home.splitlines()[-1].split("/")[0]
+        for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+            self.adb.shell(f"settings put global {scale} 0")
+        self.adb.shell("svc power stayon true; svc wifi disable; svc data disable")
+        self.ui.screen_on()
+
+    def install(self, app_file: Path) -> str:
+        """Install the app and return its package name, the app's unique ID on the phone."""
+        # Every install gets a new folder, so the changed line is our app, even if an older copy was there.
+        before = set(self.adb.shell("pm list packages -3 -f").splitlines())
+        self.adb.run("install", "-r", "-g", str(app_file), timeout=180)
+        new = set(self.adb.shell("pm list packages -3 -f").splitlines()) - before
+        if len(new) != 1:
+            raise PhoneError("Could not tell which app was installed.")
+        self.use(new.pop().rpartition("=")[2])
+        return self.package
+
+    def use(self, package: str) -> None:
+        """Work with an app that is already installed."""
+        self.package = package
+        # Wiping an app also takes its permissions away, so remember which ones to give back.
+        runtime = self.adb.shell(f"dumpsys package {package}").partition("runtime permissions:")[2]
+        self._permissions = sorted(set(re.findall(r"([\w.]+): granted=", runtime)))
+        self._first_screen = self._find_first_screen()
+
+    def _find_first_screen(self) -> str | None:
+        """What the app's icon opens. Test versions of apps can have a second icon, for a tool called LeakCanary."""
+        found = self.adb.shell(
+            f"cmd package query-activities --brief -a android.intent.action.MAIN"
+            f" -c android.intent.category.LAUNCHER {self.package}"
+        )
+        icons = re.findall(rf"{re.escape(self.package)}/([\w.$]+)", found)
+        return next((icon for icon in icons if "leakcanary" not in icon), None)
+
+    def remove(self) -> None:
+        if self.package:
+            self.adb.run("uninstall", self.package, timeout=60)
+            self.package = ""
+
+    def start_clean(self) -> None:
+        """Put the phone back to how it was before the first try, then open the app."""
+        grants = "; ".join(f"pm grant {self.package} {name}" for name in self._permissions)
+        self.adb.shell(f"am force-stop {self.package}; pm clear {self.package}; {grants}", timeout=60)
+        self.adb.shell(f"rm -rf /sdcard/* /sdcard/.[!.]*; cd /sdcard && mkdir {FOLDERS}")
+        for place, file in self.files.items():
+            self.adb.run("push", str(file), place, timeout=120)
+            self.adb.shell(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://{place}")
+        self._set_sideways(False)
+        self.adb.shell("logcat -b main -b system -b crash -c")
+        self.open_app()
+
+    def open_app(self) -> None:
+        self.ui.app_start(self.package, self._first_screen)
+        for _ in range(20):
+            if self.ui.app_current()["package"] == self.package or self.crash():
+                return
+            time.sleep(0.25)
+
+    def look(self, patience: float = 3) -> Screen:
+        """Read the screen once it has stopped changing."""
+        last, deadline = None, time.monotonic() + patience
+        while True:
+            now = self.ui.app_current()
+            if now["package"] == self._home:
+                return Screen(HOME, "", (), (), (0, 0))
+            screen = read_screen(self.ui.dump_hierarchy(), now["activity"])
+            if last and last.id == screen.id or time.monotonic() > deadline:
+                return screen
+            last = screen
+            time.sleep(0.2)
+
+    def do(self, action: Action, screen: Screen | None = None) -> None:
+        """Perform one action. Raises NotOnScreen if its element is missing."""
+        if action.do in BUTTONS:
+            self.ui.press(BUTTONS[action.do])
+        elif action.do == "turn":
+            self._set_sideways(not self._sideways)
+        elif action.do == "open":
+            self.open_app()
+        elif action.do == "leave and return":
+            self.ui.press("home")
+            time.sleep(0.8)
+            self.open_app()
+        else:
+            self._use_element(action, screen or self.look())
+        time.sleep(0.3)
+
+    def _use_element(self, action: Action, screen: Screen) -> None:
+        element = find(screen, action)
+        if element is None:
+            raise NotOnScreen(f"Not on the screen: {action.words()}")
+        x, y = element.middle
+        if action.do == "tap":
+            self.ui.click(x, y)
+        elif action.do == "tap twice":
+            self.adb.shell(f"input tap {x} {y} & input tap {x} {y}")
+        elif action.do == "hold":
+            self.ui.long_click(x, y, 1.0)
+        elif action.do == "type":
+            self._type(x, y, action.text)
+        else:
+            self._drag(action.do, element.box)
+
+    def _drag(self, how: str, box: tuple[int, int, int, int]) -> None:
+        """Scrolling down means the finger moves up, and the same idea holds for pages side by side."""
+        left, top, right, bottom = box
+        x, y = (left + right) // 2, (top + bottom) // 2
+        a_bit_x, a_bit_y = (right - left) // 3, (bottom - top) // 3
+        ends = {
+            "scroll down": (x, y + a_bit_y, x, y - a_bit_y),
+            "scroll up": (x, y - a_bit_y, x, y + a_bit_y),
+            "next page": (x + a_bit_x, y, x - a_bit_x, y),
+            "previous page": (x - a_bit_x, y, x + a_bit_x, y),
+        }
+        self.ui.swipe(*ends[how], 0.2)
+
+    def _type(self, x: int, y: int, text: str) -> None:
+        """Put the text straight into the box. Going through the on-screen keyboard would be slow and shaky."""
+        self.ui.click(x, y)
+        time.sleep(0.3)
+        box = self.ui(focused=True)
+        if not box.exists:
+            raise NotOnScreen("The text box did not open for typing")
+        box.set_text(text)
+
+    def _set_sideways(self, sideways: bool) -> None:
+        self.ui.set_orientation("left" if sideways else "natural")
+        self._sideways = sideways
+
+    def crash(self) -> Crash | None:
+        """The first crash of our app since the last clean start, if there is one."""
+        log = self.adb.shell("logcat -b main -b system -b crash -d -v threadtime ActivityManager:I '*:E'")
+        return next(iter(read_crashes(log, self.package)), None)
+
+    def photo(self, file: Path) -> None:
+        self.ui.screenshot().convert("RGB").save(file, quality=70)
