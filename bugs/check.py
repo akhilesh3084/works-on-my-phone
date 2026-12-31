@@ -87,7 +87,10 @@ def check(phone: Phone, bug: dict, tries: int = 3) -> dict:
     steps = json.loads((STEPS / f"{bug['id']}.json").read_text("utf-8"))
     crashes, problems = [], []
     phone.files = start_files(bug)
-    phone.install(app_file(bug))
+    try:
+        phone.install(app_file(bug))
+    except PhoneError as error:
+        return {"crashed": 0, "of": tries, "problems": [f"cannot be installed: {str(error)[-200:]}"]}
     try:
         for _ in range(tries if steps else 0):
             try:
