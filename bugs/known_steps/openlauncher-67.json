@@ -1,0 +1,21 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "SKIP"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.benny.openlauncher:id/minBar"
+   },
+   {
+    "index": "6"
+   }
+  ]
+ }
+]

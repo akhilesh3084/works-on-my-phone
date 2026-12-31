@@ -1,0 +1,67 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "OK"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//android.widget.ListView/android.widget.LinearLayout[1]/android.widget.RelativeLayout[1]"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "net.gsantner.markor:id/create_folder_dialog__folder_name"
+   }
+  ],
+  "text": "test"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/button1"
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "text": "test"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//android.widget.ListView/android.widget.LinearLayout[2]"
+   }
+  ]
+ }
+]

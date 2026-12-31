@@ -1,0 +1,18 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Settings"
+   }
+  ]
+ }
+]

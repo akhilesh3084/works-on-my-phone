@@ -1,0 +1,87 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Open drawer"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/design_menu_item_text",
+    "text": "Settings"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/title",
+    "text": "Reviewing"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/title",
+    "text": "App bar buttons"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/title",
+    "text": "Bury"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/text1",
+    "text": "Always show"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"com.ichi2.anki:id/files\"]/android.widget.RelativeLayout[1]/android.widget.LinearLayout[1]"
+   }
+  ]
+ }
+]

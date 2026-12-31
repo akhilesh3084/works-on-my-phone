@@ -1,0 +1,77 @@
+[
+ {
+  "do": "hold",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "Alarms"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/cpy"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ListView",
+    "resourceId": "com.amaze.filemanager:id/menu_drawer"
+   },
+   {
+    "index": "2"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/paste"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "OPEN"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "SDCARD"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.Button",
+    "text": "SELECT"
+   }
+  ]
+ }
+]

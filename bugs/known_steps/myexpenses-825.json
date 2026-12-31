@@ -1,0 +1,86 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//android.widget.ListView/android.widget.LinearLayout[10]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/title",
+    "text": "Categories"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/SETUP_CATEGORIES_DEFAULT_COMMAND"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/SEARCH_COMMAND"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/search_src_text"
+   }
+  ],
+  "text": "car"
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/label",
+    "text": "Car"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"org.totschnig.myexpenses.debug:id/toolbar\"]/androidx.appcompat.widget.LinearLayoutCompat[2]/android.widget.ImageView[1]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//android.widget.ListView/android.widget.LinearLayout[3]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/text1",
+    "text": "Care"
+   }
+  ]
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "resourceId": "com.amaze.filemanager:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "resourceId": "com.amaze.filemanager:id/menu_new_file"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "resourceId": "com.amaze.filemanager:id/singleedittext_input"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/md_buttonDefaultPositive"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/search"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "resourceId": "com.amaze.filemanager:id/search_edit_text"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.FrameLayout",
+    "resourceId": "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.FrameLayout",
+    "resourceId": "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/firstline"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/md_title",
+    "text": "Other"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.Button",
+    "resourceId": "android:id/button_once"
+   }
+  ]
+ }
+]

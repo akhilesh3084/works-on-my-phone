@@ -1,0 +1,83 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "Sleeping"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "resourceId": "de.rampro.activitydiary.debug:id/fab_attach_picture"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageView",
+    "resourceId": "com.android.camera2:id/shutter_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "resourceId": "com.android.camera2:id/done_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "Cinema"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "description": "Open Navigation"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.CheckedTextView",
+    "text": "Diary"
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "className": "android.widget.ImageView",
+    "resourceId": "de.rampro.activitydiary.debug:id/picture"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.Button",
+    "text": "OK"
+   }
+  ]
+ }
+]

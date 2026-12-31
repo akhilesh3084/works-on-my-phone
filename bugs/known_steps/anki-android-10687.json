@@ -1,0 +1,19 @@
+[
+ {
+  "do": "hold",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"com.ichi2.anki:id/files\"]/android.widget.RelativeLayout[1]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/md_title",
+    "text": "Deck options"
+   }
+  ]
+ }
+]

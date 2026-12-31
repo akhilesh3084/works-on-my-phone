@@ -1,0 +1,102 @@
+{
+ "activitydiary-285": {
+  "crash": {
+   "error": "java.lang.NumberFormatException",
+   "message": "For input string: \"\"",
+   "places": [
+    "de.rampro.activitydiary.ui.settings.SettingsActivity.updateLocationAge",
+    "de.rampro.activitydiary.ui.settings.SettingsActivity.onSharedPreferenceChanged"
+   ],
+   "text": ""
+  },
+  "crashed": 2,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'className': 'android.widget.CheckedTextView', 'text': 'Network'}]"
+  ]
+ },
+ "amazefilemanager-1796": {
+  "crash": {
+   "error": "java.lang.IndexOutOfBoundsException",
+   "message": "Index: 0, Size: 0",
+   "places": [
+    "com.amaze.filemanager.asynchronous.asynctasks.DeleteTask.onPostExecute",
+    "com.amaze.filemanager.asynchronous.asynctasks.DeleteTask.onPostExecute"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "amazefilemanager-1837": {
+  "crash": {
+   "error": "java.lang.IndexOutOfBoundsException",
+   "message": "Index: 3, Size: 3",
+   "places": [
+    "com.amaze.filemanager.adapters.glide.RecyclerPreloadModelProvider.getPreloadItems",
+    "com.bumptech.glide.ListPreloader.preload",
+    "com.bumptech.glide.ListPreloader.preload",
+    "com.bumptech.glide.ListPreloader.onScroll",
+    "com.bumptech.glide.integration.recyclerview.RecyclerToListViewScrollListener.onScrolled"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "anki-android-5638": {
+  "crash": {
+   "error": "java.lang.ArrayIndexOutOfBoundsException",
+   "message": "Array index out of range: 1",
+   "places": [
+    "com.ichi2.libanki.Utils.entsToTxt",
+    "com.ichi2.libanki.Utils.stripHTML",
+    "com.ichi2.libanki.Utils.stripHTMLMedia",
+    "com.ichi2.libanki.Utils.fieldChecksum",
+    "com.ichi2.libanki.Note.dupeOrEmpty"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "aphotomanager-116": {
+  "crash": {
+   "error": "java.lang.ClassNotFoundException",
+   "message": "Didn't find class \"de.k3b.android.widgets.EditTextPreferenceWithSummary\" on path: DexPathList[[zip file \"/data/app/de.k3b.android.androFotoFinder-1/base.apk\"],nativeLibraryDirectories=[/data/app/de.k3b.android.androFotoFinder-1/lib/x86_64, /system/lib64, /vendor/lib64]]",
+   "places": [
+    "de.k3b.android.androFotoFinder.SettingsActivity.onCreate"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "markor-1698": {
+  "crash": {
+   "error": "java.lang.IllegalArgumentException",
+   "message": "Receiver not registered: android.support.v7.app.AppCompatDelegateImpl$AutoNightModeManager$1@c81a66c",
+   "places": [
+    "net.gsantner.markor.ui.fsearch.FileSearchDialog.lambda$buildDialog$4",
+    "net.gsantner.markor.ui.fsearch.-$$Lambda$FileSearchDialog$QdNsNf3MsfetF2pNhEm0NEf-K-I.onClick"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "markor-264": {
+  "crash": {
+   "error": "java.lang.NullPointerException",
+   "message": "Attempt to invoke virtual method 'boolean java.lang.String.startsWith(java.lang.String)' on a null object reference",
+   "places": [
+    "net.gsantner.opoc.util.FileUtils.isTextFile",
+    "net.gsantner.markor.ui.FileInfoDialog.setUpDialog",
+    "net.gsantner.markor.ui.FileInfoDialog.onCreateDialog"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ }
+}

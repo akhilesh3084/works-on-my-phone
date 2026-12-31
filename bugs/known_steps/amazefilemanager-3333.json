@@ -1,0 +1,67 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/design_menu_item_text",
+    "text": "Download"
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/firstline"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/firstline"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"com.amaze.filemanager:id/listView\"]/android.widget.RelativeLayout[4]/android.widget.ImageButton[1]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//android.widget.ListView/android.widget.LinearLayout[8]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/notification_service_progressBar_small"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/delete_button"
+   }
+  ]
+ }
+]

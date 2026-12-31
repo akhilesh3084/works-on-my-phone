@@ -1,0 +1,55 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/fab_main"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_note_action"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/note_deck_spinner"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/deck_picker_dialog_action_add_deck"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/action_edit"
+   }
+  ],
+  "text": "test"
+ },
+ {
+  "do": "press",
+  "text": "home"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/md_buttonDefaultPositive"
+   }
+  ]
+ }
+]

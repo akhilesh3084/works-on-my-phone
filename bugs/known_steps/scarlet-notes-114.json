@@ -1,0 +1,153 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.bijoysingh.quicknote:id/lithoBottomToolbar"
+   },
+   {
+    "index": "0"
+   },
+   {
+    "index": "1"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "text": "Add Notebook"
+   }
+  ],
+  "text": "myBook"
+ },
+ {
+  "do": "press",
+  "text": "enter"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "myBook"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.bijoysingh.quicknote:id/lithoBottomToolbar",
+    "index": "2"
+   },
+   {
+    "index": "0"
+   },
+   {
+    "index": "3"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "text": "Add Heading…"
+   }
+  ],
+  "text": "Note1"
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.bijoysingh.quicknote:id/lithoBottomToolbar",
+    "index": "2"
+   },
+   {
+    "index": "0"
+   },
+   {
+    "index": "3"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "text": "Add Heading…"
+   }
+  ],
+  "text": "Note2"
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "text": "Note1"
+   }
+  ]
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Lock Note"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.bijoysingh.quicknote:id/lithoBottomToolbar",
+    "index": "2"
+   },
+   {
+    "index": "0"
+   },
+   {
+    "index": "0"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Locked"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.bijoysingh.quicknote:id/lithoPreBottomToolbar",
+    "index": "1"
+   }
+  ]
+ }
+]

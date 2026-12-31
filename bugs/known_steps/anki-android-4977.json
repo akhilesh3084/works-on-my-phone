@@ -1,0 +1,38 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_shared_action"
+   }
+  ]
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Card browser"
+   }
+  ]
+ }
+]

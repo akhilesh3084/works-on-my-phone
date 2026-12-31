@@ -1,0 +1,30 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/search"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "resourceId": "com.amaze.filemanager:id/search_edit_text"
+   }
+  ],
+  "text": "data"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.FrameLayout",
+    "resourceId": "com.google.android.inputmethod.latin:id/key_pos_ime_action"
+   }
+  ]
+ }
+]

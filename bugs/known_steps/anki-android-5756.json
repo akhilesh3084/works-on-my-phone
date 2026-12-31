@@ -1,0 +1,125 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_note_action"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.LinearLayout",
+    "resourceId": "com.ichi2.anki:id/CardEditorEditFieldsLayout"
+   },
+   {
+    "className": "android.widget.RelativeLayout",
+    "index": "1"
+   },
+   {
+    "resourceId": "com.ichi2.anki:id/id_note_editText"
+   }
+  ],
+  "text": "aaa"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/action_save"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Create filtered deck"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "CREATE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "cards selected by"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Random"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "cards selected by"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Oldest seen first"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "",
+    "resourceId": "",
+    "className": "android.widget.ImageButton"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Filtered Deck 1"
+   }
+  ]
+ }
+]

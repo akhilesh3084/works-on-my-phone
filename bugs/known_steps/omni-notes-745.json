@@ -1,0 +1,82 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "it.feio.android.omninotes:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "it.feio.android.omninotes:id/fab_note"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Content"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "it.feio.android.omninotes:id/menu_attachment"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Camera"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.android.camera2:id/shutter_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.android.camera2:id/done_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "it.feio.android.omninotes:id/root"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "it.feio.android.omninotes:id/gridview_item_picture"
+   }
+  ]
+ }
+]

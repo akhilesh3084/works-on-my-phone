@@ -1,0 +1,26 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Cool"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "GRATICULE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Globalhash!"
+   }
+  ]
+ }
+]

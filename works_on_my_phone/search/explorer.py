@@ -71,6 +71,7 @@ class Explorer:
         self.order = itertools.count()
         self.tried: set[tuple] = set()
         self.varied: set[Path] = set()
+        self.asked = 0  # how often we asked the chooser
         self.judged: list[tuple[Crash, bool]] = []  # crashes we saw, and whether each is the one the user means
         for number in range(len(ideas)):
             self._keep(Place(number), None, 0.6 - 0.2 * number)
@@ -101,6 +102,7 @@ class Explorer:
         if not options:
             return None, None, None
         self.budget.choices -= 1
+        self.asked += 1
         choice = self.chooser.choose(
             Situation(
                 complaint=self.complaint,

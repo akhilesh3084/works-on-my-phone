@@ -1,0 +1,18 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Plant list"
+   }
+  ]
+ }
+]

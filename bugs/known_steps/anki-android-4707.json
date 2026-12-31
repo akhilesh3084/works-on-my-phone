@@ -1,0 +1,50 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_note_action"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.LinearLayout",
+    "resourceId": "com.ichi2.anki:id/CardEditorEditFieldsLayout"
+   },
+   {
+    "className": "android.widget.RelativeLayout",
+    "index": "1"
+   },
+   {
+    "resourceId": "com.ichi2.anki:id/id_media_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Add image"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "CAMERA"
+   }
+  ]
+ }
+]

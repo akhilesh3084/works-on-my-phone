@@ -1,0 +1,63 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/fab_main"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_note_action"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"com.android.systemui:id/ends_group\"]/android.widget.RelativeLayout[2]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/CardEditorTagText"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/tags_dialog_action_add"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "android:id/input"
+   }
+  ],
+  "text": "test"
+ },
+ {
+  "do": "press",
+  "text": "home"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/md_buttonDefaultPositive"
+   }
+  ]
+ }
+]

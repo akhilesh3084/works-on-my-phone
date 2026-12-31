@@ -1,0 +1,85 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "description": "Open navigation"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.CheckedTextView",
+    "text": "Settings"
+   }
+  ]
+ },
+ {
+  "do": "swipe",
+  "where": [
+   {
+    "className": "android.support.v7.widget.RecyclerView",
+    "resourceId": "de.rampro.activitydiary.debug:id/recycler_view"
+   }
+  ],
+  "text": "up"
+ },
+ {
+  "do": "swipe",
+  "where": [
+   {
+    "className": "android.support.v7.widget.RecyclerView",
+    "resourceId": "de.rampro.activitydiary.debug:id/recycler_view"
+   }
+  ],
+  "text": "up"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "Location Service"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.CheckedTextView",
+    "text": "Network"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "Update period"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText"
+   }
+  ],
+  "text": ""
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.Button",
+    "text": "OK"
+   }
+  ]
+ }
+]

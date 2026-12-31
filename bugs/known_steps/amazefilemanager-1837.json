@@ -1,0 +1,56 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "Android"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "data"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager.debug:id/search"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "resourceId": "com.amaze.filemanager.debug:id/search_edit_text"
+   }
+  ],
+  "text": "com"
+ },
+ {
+  "do": "turn",
+  "text": "l"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.Button",
+    "text": "SEARCH"
+   }
+  ]
+ },
+ {
+  "do": "turn",
+  "text": "n"
+ }
+]

@@ -1,0 +1,165 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Settings"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Gestures"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/checkbox"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Reviewing"
+   }
+  ]
+ },
+ {
+  "do": "swipe",
+  "where": [
+   {
+    "className": "android.widget.ListView"
+   }
+  ],
+  "text": "up"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Fullscreen mode"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Hide the system bars and answer buttons"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_note_action"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.LinearLayout",
+    "resourceId": "com.ichi2.anki:id/CardEditorEditFieldsLayout"
+   },
+   {
+    "className": "android.widget.RelativeLayout",
+    "index": "1"
+   },
+   {
+    "resourceId": "com.ichi2.anki:id/id_note_editText"
+   }
+  ],
+  "text": "test"
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.LinearLayout",
+    "resourceId": "com.ichi2.anki:id/CardEditorEditFieldsLayout"
+   },
+   {
+    "className": "android.widget.RelativeLayout",
+    "index": "3"
+   },
+   {
+    "resourceId": "com.ichi2.anki:id/id_note_editText"
+   }
+  ],
+  "text": "you"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/action_save"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Default"
+   }
+  ]
+ }
+]

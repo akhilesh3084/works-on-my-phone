@@ -1,0 +1,81 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/MANAGE_TEMPLATES_COMMAND"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/CREATE_COMMAND"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/Title"
+   }
+  ],
+  "text": "test"
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/AmountEditText"
+   }
+  ],
+  "text": "555"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"org.totschnig.myexpenses.debug:id/PlanRow\"]/android.view.ViewGroup[1]"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/text1",
+    "text": "Daily"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/CREATE_COMMAND"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "org.totschnig.myexpenses.debug:id/PLANNER_COMMAND"
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"org.totschnig.myexpenses.debug:id/recycler_view\"]/android.widget.FrameLayout[1]/android.view.ViewGroup[1]"
+   }
+  ]
+ },
+ {
+  "do": "press",
+  "text": "recent"
+ }
+]

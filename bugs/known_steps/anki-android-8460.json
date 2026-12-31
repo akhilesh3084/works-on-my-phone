@@ -1,0 +1,47 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/design_menu_item_text",
+    "text": "Card browser"
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/card_sfld"
+   }
+  ]
+ },
+ {
+  "do": "swipe",
+  "text": "up"
+ },
+ {
+  "do": "swipe",
+  "text": "up"
+ },
+ {
+  "do": "swipe",
+  "text": "up"
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/card_sfld"
+   }
+  ]
+ }
+]

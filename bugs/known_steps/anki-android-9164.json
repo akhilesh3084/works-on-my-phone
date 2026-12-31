@@ -1,0 +1,14 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//*[@resource-id=\"com.ichi2.anki:id/files\"]/android.widget.RelativeLayout[1]/android.widget.LinearLayout[1]"
+   }
+  ]
+ },
+ {
+  "do": "press",
+  "text": "volume_up"
+ }
+]

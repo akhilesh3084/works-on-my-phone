@@ -1,0 +1,84 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "Alarms"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "resourceId": "com.amaze.filemanager:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.ImageButton",
+    "resourceId": "com.amaze.filemanager:id/menu_new_folder"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "resourceId": "com.amaze.filemanager:id/singleedittext_input"
+   }
+  ],
+  "text": "test"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "CREATE"
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "test"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/cut"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "text": "test"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "className": "android.widget.TextView",
+    "resourceId": "com.amaze.filemanager:id/paste"
+   }
+  ]
+ }
+]

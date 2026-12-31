@@ -1,0 +1,100 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/fab_expand_menu_button"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_note_action"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.LinearLayout",
+    "resourceId": "com.ichi2.anki:id/CardEditorEditFieldsLayout"
+   },
+   {
+    "className": "android.widget.RelativeLayout",
+    "index": "1"
+   },
+   {
+    "resourceId": "com.ichi2.anki:id/id_note_editText"
+   }
+  ],
+  "text": "test"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/action_save"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Navigate up"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Default"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Edit note"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.LinearLayout",
+    "resourceId": "com.ichi2.anki:id/CardEditorEditFieldsLayout"
+   },
+   {
+    "className": "android.widget.RelativeLayout",
+    "index": "3"
+   },
+   {
+    "resourceId": "com.ichi2.anki:id/id_note_editText"
+   }
+  ],
+  "text": "you"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/action_save"
+   }
+  ]
+ }
+]

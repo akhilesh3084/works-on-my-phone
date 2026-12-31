@@ -1,0 +1,367 @@
+[
+ {
+  "id": "amazefilemanager-1837",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/1837",
+  "set": "practice",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.4.2-#1837.apk",
+  "app_sha256": "8290ff5ec8fdacd3c564967a0654a375d4aebc86607776e12117249f9898f95a",
+  "themis_crash": "IndexOutOfBoundsException in RecyclerPreloadModelProvider.getPreloadItems"
+ },
+ {
+  "id": "amazefilemanager-1796",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/1796",
+  "set": "practice",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.3.2-#1796.apk",
+  "app_sha256": "1b5b98e93abab56d43f90d2d81cc933bfdc1f400057295654600460690295782",
+  "themis_crash": "IndexOutOfBoundsException in DeleteTask.onPostExecute"
+ },
+ {
+  "id": "amazefilemanager-1558",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/1558",
+  "set": "final",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.3.2-#1558.apk",
+  "app_sha256": "1b5b98e93abab56d43f90d2d81cc933bfdc1f400057295654600460690295782",
+  "themis_crash": "FileNotFoundException in FileUtil.isWritable"
+ },
+ {
+  "id": "amazefilemanager-1232",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/1232",
+  "set": "final",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.2.1-#1232.apk",
+  "app_sha256": "78051077bc5a22d8c95e26942b03382891639e503234b567725f9826d2ee0f3a",
+  "themis_crash": "NullPointerException in MainActivity.onActivityResult"
+ },
+ {
+  "id": "activitydiary-285",
+  "app": "ActivityDiary",
+  "report": "https://github.com/ramack/ActivityDiary/issues/285",
+  "set": "practice",
+  "app_file": "ActivityDiary/ActivityDiary-1.4.0-debug-#285.apk",
+  "app_sha256": "f7640d679fdbdee8bf76567e6e537f6ae9a2491290dedf95e11f42994487a272",
+  "themis_crash": "NumberFormatException in SettingsActivity.updateLocationAge"
+ },
+ {
+  "id": "activitydiary-118",
+  "app": "ActivityDiary",
+  "report": "https://github.com/ramack/ActivityDiary/issues/118",
+  "set": "final",
+  "app_file": "ActivityDiary/ActivityDiary-1.1.8-debug-#118.apk",
+  "app_sha256": "ca5c6bb0999ffef40a2c17eacb62a4ad50fdb3d4fcc6cdfbb31abbf51de30506",
+  "themis_crash": "IllegalArgumentException in DetailRecyclerViewAdapter.getDiaryImageIdAt"
+ },
+ {
+  "id": "anki-android-4707",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/4707",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-debug-2.9alpha4-#4707.apk",
+  "app_sha256": "11bc990016e0027bc084befdb0f63d3a7a9da65d030f76fce710abd6a7d48d7c",
+  "themis_crash": "FileUriExposedException in AnkiActivity.startActivityForResult"
+ },
+ {
+  "id": "anki-android-5638",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/5638",
+  "set": "practice",
+  "app_file": "AnkiDroid/AnkiDroid-debug-2.9.1-#5638.apk",
+  "app_sha256": "f0e1d33f539909680179a94721be98097bb0b5b40a2a25eb4ac497ebd0e7eed9",
+  "themis_crash": "ArrayIndexOutOfBoundsException in Utils.entsToTxt"
+ },
+ {
+  "id": "anki-android-4200",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/4200",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-debug-2.6beta6-#4200.apk",
+  "app_sha256": "950858fc02b436cc4f513258f39c1a50cd6e4264d9a73bbca64b8eaf211346a1",
+  "themis_crash": "NullPointerException in DeckTask.doInBackgroundUpdateNote"
+ },
+ {
+  "id": "anki-android-4451",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/4451",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-debug-2.7beta1-#4451.apk",
+  "app_sha256": "f2996ea7d387fe6db3aee5ac2e36e7d30fe602e4bdd6af19acae4afcf1e0dfe4",
+  "themis_crash": "ClassCastException in AbstractFlashcardViewer.initLayout"
+ },
+ {
+  "id": "anki-android-6145",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/6145",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-debug-2.10beta3-#6145.apk",
+  "app_sha256": "666a2bc9d7017ec813bba1944afd3c08d5ea8456ce919fb367c967e74f3d9703",
+  "themis_crash": "NullPointerException in Note._fieldOrd"
+ },
+ {
+  "id": "anki-android-5756",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/5756",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-debug-2.9.4-#5756.apk",
+  "app_sha256": "ecc20cf406ea69cde8747bc2872ebe180abdea2edc46e0aeaa02d1b6e5dd47f2",
+  "themis_crash": "RuntimeException in AbstractFlashcardViewer.restoreCollectionPreferences"
+ },
+ {
+  "id": "anki-android-4977",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/4977",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-debug-2.9-#4977.apk",
+  "app_sha256": "3367efa25d69648f4d2f1d5859c7753c39da529056ee8664db2d0a7716f0ba0b",
+  "themis_crash": "NullPointerException in CardBrowser$20.onPostExecute"
+ },
+ {
+  "id": "aphotomanager-116",
+  "app": "APhotoManager",
+  "report": "https://github.com/k3b/APhotoManager/issues/116",
+  "set": "practice",
+  "app_file": "APhotoManager/APhotoManager-0.6.4.180314-debug-#116.apk",
+  "app_sha256": "59449bf71602baaafd6830d06ab10b83a648ebc6a4a2b83fe8c4684bfd6b5ec3",
+  "themis_crash": "InflateException in SettingsActivity.onCreate"
+ },
+ {
+  "id": "geohashdroid-73",
+  "app": "geohashdroid",
+  "report": "https://github.com/CaptainSpam/geohashdroid/issues/73",
+  "set": "practice",
+  "app_file": "geohashdroid/geohashdroid-0.9.4-#73.apk",
+  "app_sha256": "187c19093ac12d111fc9275631f463f463cf01c95b8df83dcf507eabd3962962",
+  "themis_crash": "NullPointerException in HashBuilder$StockRunner.runStock"
+ },
+ {
+  "id": "omni-notes-745",
+  "app": "Omni-Notes",
+  "report": "https://github.com/federicoiosue/Omni-Notes/issues/745",
+  "set": "final",
+  "app_file": "Omni-Notes/Omni-Notes-6.1.0-#745.apk",
+  "app_sha256": "4598f73c0fb82202d396e30cb1363e85df5b4864a5b17020e1a9b083fd6532cc",
+  "themis_crash": "NoSuchMethodError in GalleryPagerFragment.onCreateView"
+ },
+ {
+  "id": "openlauncher-67",
+  "app": "openlauncher",
+  "report": "https://github.com/OpenLauncherTeam/openlauncher/issues/67",
+  "set": "final",
+  "app_file": "openlauncher/openlauncher-0.3.1-#67.apk",
+  "app_sha256": "dd585b663ea2a0ef3c6b3dbb1682b01ee18d1ccca20342f42726b401b46db4e9",
+  "themis_crash": "SecurityException in LauncherAction.RunAction"
+ },
+ {
+  "id": "osmeditor4android-729",
+  "app": "osmeditor4android",
+  "report": "https://github.com/MarcusWolschon/osmeditor4android/issues/729",
+  "set": "final",
+  "app_file": "osmeditor4android/osmeditor4android-debug-#729.apk",
+  "app_sha256": "d8bb98555c0a87b74b195a9dcd429b8c46f42c1c029670b22c52015ca93e5120",
+  "themis_crash": "ViewRootImpl$CalledFromWrongThreadException in PresetFragment$3.doInBackground"
+ },
+ {
+  "id": "osmeditor4android-637",
+  "app": "osmeditor4android",
+  "report": "https://github.com/MarcusWolschon/osmeditor4android/issues/637",
+  "set": "final",
+  "app_file": "osmeditor4android/osmeditor4android-debug-#637.apk",
+  "app_sha256": "d6462ef4b9a72e177b9987cab1389190560b5b574c112e82162720dd2411d60e",
+  "themis_crash": "NullPointerException in BaseValidator.validateElement"
+ },
+ {
+  "id": "phonograph-112",
+  "app": "Phonograph",
+  "report": "https://github.com/kabouzeid/Phonograph/issues/112",
+  "set": "practice",
+  "app_file": "Phonograph/Phonograph-0.15.0-#112.apk",
+  "app_sha256": "36f7ce9b02c426a9be6effe900ec1b9c074c1703a7d28ba4bf9ace64b03845c1",
+  "themis_crash": "RuntimeException in AppShortcutLauncherActivity.startServiceWithSongs",
+  "files": {
+   "/sdcard/Music/music1.mp3": {
+    "from": "Phonograph/music1.mp3",
+    "sha256": "8156dc26ab773dd1f42b41868a2dce3c574dd6b25fc0e05cfaf80e50e0e92a50"
+   },
+   "/sdcard/Music/music2.mp3": {
+    "from": "Phonograph/music2.mp3",
+    "sha256": "aef7e93fd4ceef3b193a97acb0fbebf566d90ee58eca27d85302093900b57f3d"
+   }
+  },
+  "on_our_phone": {
+   "crashed": 0,
+   "of": 3
+  }
+ },
+ {
+  "id": "scarlet-notes-114",
+  "app": "Scarlet-Notes",
+  "report": "https://github.com/BijoySingh/Scarlet-Notes/issues/114",
+  "set": "final",
+  "app_file": "Scarlet-Notes/Scarlet-Notes-6.9.5-#114.apk",
+  "app_sha256": "f8713aece8dc4ecc2678ed639d01defca3ca8c566b2c783b4efac88c11cac704",
+  "themis_crash": "Exception in SearchConfigKt.getNotesForMode"
+ },
+ {
+  "id": "sunflower-239",
+  "app": "sunflower",
+  "report": "https://github.com/android/sunflower/issues/239",
+  "set": "final",
+  "app_file": "sunflower/sunflower-0.1.6-#239.apk",
+  "app_sha256": "0108e79ec1867a45ba448529632f73da7ac0b7c56fbf55bcce98358086a0233c",
+  "themis_crash": "IllegalArgumentException in PlantAdapter$createOnClickListener$1.onClick"
+ },
+ {
+  "id": "amazefilemanager-3207",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/3207",
+  "set": "final",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.6.7-#3207.apk",
+  "app_sha256": "ac25eed953aa2d1fdce3d92e8abe4ded6e89741ec5e43dc3eab102c0c7a1cbe9",
+  "themis_crash": "NullPointerException in RecyclerAdapter.onBindViewHolder"
+ },
+ {
+  "id": "amazefilemanager-3304",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/3304",
+  "set": "final",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.3.2-#3304.apk",
+  "app_sha256": "b9ad05cb510378dcb124c6c117c503616ad22b8b799a575b2792de5c13782f4a",
+  "themis_crash": "IllegalArgumentException in CertInstallerMain.startInstallActivity"
+ },
+ {
+  "id": "amazefilemanager-2736",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/2736",
+  "set": "final",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.6.1-#2736.apk",
+  "app_sha256": "165bfcbf495634aa4f645382123f6feb6599b04c8baf72efc570cc1f11e26ee5",
+  "themis_crash": "NullPointerException in PreferencesActivity.onOptionsItemSelected"
+ },
+ {
+  "id": "amazefilemanager-2647",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/2647",
+  "set": "final",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.6.1-#2647.apk",
+  "app_sha256": "6cf3a79bdf9f304bfb750462f4885f2d7f084a4b67acc66ef68990fd8c416a04",
+  "themis_crash": "NoSuchMethodException in AbstractCompressedTarArchiveExtractor.<init>"
+ },
+ {
+  "id": "amazefilemanager-3333",
+  "app": "AmazeFileManager",
+  "report": "https://github.com/TeamAmaze/AmazeFileManager/issues/3333",
+  "set": "final",
+  "app_file": "AmazeFileManager/AmazeFileManager-3.7.0-#3333.apk",
+  "app_sha256": "aa94412b01bd9f73314e004369e54242a030cbd125a0afb0e75a0cd86b1068c4",
+  "themis_crash": "NullPointerException in MainActivity.setPagingEnabled"
+ },
+ {
+  "id": "anki-android-10545",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/10545",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.15.6-#10545.apk",
+  "app_sha256": "8ad7939d1b3eb32d0bd85ad13bb7f750f1960e35c693de81fd05d7ef7111a27c",
+  "themis_crash": "IllegalFormatFlagsException in AnkiStatsTaskHandler$DeckPreviewStatistics.doInBackground"
+ },
+ {
+  "id": "anki-android-8973",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/8973",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.15.1-#8973.apk",
+  "app_sha256": "47eba2c65a3ce36e7703b90b4485eedd96c808aa093a9f47221dbb0c9699145c",
+  "themis_crash": "IllegalStateException in TagsDialog.addTag"
+ },
+ {
+  "id": "anki-android-8460",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/8460",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.15alpha39-#8460.apk",
+  "app_sha256": "986465878c0673817f0aee754587ca28e9e3e4f17cf40a883da5b8a08ceb64f4",
+  "themis_crash": "NullPointerException in CardBrowser.lambda$onCollectionLoaded$2$CardBrowser"
+ },
+ {
+  "id": "anki-android-9914",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/9914",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.16alpha33-#9914.apk",
+  "app_sha256": "ce0240be2ca550e5c3714638e4a2fb987a9bc9d9ae986bd9977871936bb62448",
+  "themis_crash": "NullPointerException in DeckSelectionDialog$DecksArrayAdapter.onBindViewHolder"
+ },
+ {
+  "id": "anki-android-10687",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/10687",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.16alpha54-#10687.apk",
+  "app_sha256": "f6079f6609f3b8ef84defa5da27e715e3f4b52af78fd4300ba4566f6b20609f3",
+  "themis_crash": "NullPointerException in SeekBarPreference.onSetInitialValue"
+ },
+ {
+  "id": "anki-android-11586",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/11586",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.16alpha67-debug-#11586.apk",
+  "app_sha256": "1fd9735d7178061c87d2cdf214d4122054bb5bc19af03f65c79269468a182e07",
+  "themis_crash": "UnsupportedOperationException in ActionProviderCompat.onCreateActionView"
+ },
+ {
+  "id": "anki-android-9164",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/9164",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.16alpha2-#9164.apk",
+  "app_sha256": "034189a400a6e3eb1f11e3e2d94703f5bc58db0ebe375fe990e7004b8a8a33c7",
+  "themis_crash": "NullPointerException in AbstractFlashcardViewer.executeCommand"
+ },
+ {
+  "id": "anki-android-8972",
+  "app": "Anki-Android",
+  "report": "https://github.com/ankidroid/Anki-Android/issues/8972",
+  "set": "final",
+  "app_file": "AnkiDroid/AnkiDroid-2.15.1-#8972.apk",
+  "app_sha256": "47eba2c65a3ce36e7703b90b4485eedd96c808aa093a9f47221dbb0c9699145c",
+  "themis_crash": "IllegalStateException in DeckSelectionDialog.requireAnkiActivity"
+ },
+ {
+  "id": "markor-264",
+  "app": "Markor",
+  "report": "https://github.com/gsantner/markor/issues/264",
+  "set": "practice",
+  "app_file": "Markor/markor-0.3.9-#264.apk",
+  "app_sha256": "443b8f275b6fd3572c03afed9d53ad8fd8d4e72b63256ff293d7976e4ddb0f95",
+  "themis_crash": "NullPointerException in xdd.a"
+ },
+ {
+  "id": "markor-1698",
+  "app": "Markor",
+  "report": "https://github.com/gsantner/markor/issues/1698",
+  "set": "practice",
+  "app_file": "Markor/markor-2.8.5-#1698.apk",
+  "app_sha256": "aa830a3826002fe378234a72ac870d118b8c31c0d6cec5e77a15ef03d4ea8ed5",
+  "themis_crash": "IllegalArgumentException in FileSearchDialog.lambda$buildDialog$1"
+ },
+ {
+  "id": "myexpenses-744",
+  "app": "MyExpenses",
+  "report": "https://github.com/mtotschnig/MyExpenses/issues/744",
+  "set": "final",
+  "app_file": "MyExpenses/myExpenses-r454-debug-#744.apk",
+  "app_sha256": "16f3cfa0b0fd4a22d5487b41594c6c935258e1573fee3ff39a3c8e3da38bcc0f",
+  "themis_crash": "NotSerializableException in ObjectOutputStream.writeObject0"
+ },
+ {
+  "id": "myexpenses-825",
+  "app": "MyExpenses",
+  "report": "https://github.com/mtotschnig/MyExpenses/issues/825",
+  "set": "final",
+  "app_file": "MyExpenses/myExpenses-r454-debug-#825.apk",
+  "app_sha256": "16f3cfa0b0fd4a22d5487b41594c6c935258e1573fee3ff39a3c8e3da38bcc0f",
+  "themis_crash": "IllegalStateException in Category.move"
+ }
+]

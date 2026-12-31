@@ -1,0 +1,27 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/firstline",
+    "text": "Download"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.amaze.filemanager:id/properties"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "//android.widget.ListView/android.widget.LinearLayout[9]"
+   }
+  ]
+ }
+]

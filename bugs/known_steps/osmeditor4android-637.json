@@ -1,0 +1,145 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "OKAY"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "de.blau.android:id/location_current"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "LOAD"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "de.blau.android:id/menu_config"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Validator preferences"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "name"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "DELETE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "opening_hours"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "DELETE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "wheelchair"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "DELETE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "de.blau.android:id/listViewResurvey"
+   },
+   {
+    "index": "0"
+   },
+   {
+    "index": "0"
+   },
+   {
+    "text": "shop"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "de.blau.android:id/resurvey_value"
+   }
+  ],
+  "text": "*"
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "de.blau.android:id/display"
+   }
+  ],
+  "text": "0"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "SAVE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "DONE"
+   }
+  ]
+ },
+ {
+  "do": "press",
+  "text": "back"
+ }
+]

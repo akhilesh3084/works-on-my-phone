@@ -1,0 +1,74 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "net.gsantner.markor:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "net.gsantner.markor:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "net.gsantner.markor:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "net.gsantner.markor:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "net.gsantner.markor:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "DONE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "net.gsantner.markor:id/action_search"
+   }
+  ]
+ },
+ {
+  "do": "turn",
+  "text": "l"
+ },
+ {
+  "do": "turn",
+  "text": "n"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "android:id/button1"
+   }
+  ]
+ }
+]
