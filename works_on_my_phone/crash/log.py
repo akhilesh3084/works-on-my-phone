@@ -23,7 +23,8 @@ _NOT_APP_CODE = re.compile(
 
 # One line of the phone's log: date, time, process number, thread number, level, tag, message.
 _LOG_LINE = re.compile(r"[\d-]+ [\d:.]+ +(\d+) +\d+ ([VDIWEF]) (.*?) *: (.*)")
-_STARTED = re.compile(r"Start proc (\d+):([\w.]+)")
+_STARTED = re.compile(r"Start proc (\d+):(([\w.]+)[^/\s]*)")  # an app can have more processes: com.example.notes:sync
+_STOPPED = re.compile(r"Killing (\d+):")
 _DIED = re.compile(r"Process ([\w.]+)\S* \(pid (\d+)\) has died")
 
 
@@ -89,30 +90,44 @@ def read_crashes(log: str, package: str) -> list[Crash]:
     """Every crash of this app in the phone's log.
 
     Normally Android writes FATAL EXCEPTION. Some apps catch their own crashes to show a nicer page,
-    and then Android writes nothing. For those we look for a process that printed an error and then died.
+    and then Android writes nothing. For those we look for a process that printed an error and then died,
+    or that was replaced by a new one although nobody stopped it. Then the new one shows the nicer page.
     """
     crashes: list[Crash] = []
     ours: set[str] = set()  # process numbers that belong to the app
+    running: dict[str, str] = {}  # process name -> its number
+    replaced: set[str] = set()  # new processes that took the place of one that died silently
     errors: dict[str, list[tuple[str, str]]] = {}  # process number -> error lines as (tag, message)
     for line in log.splitlines():
         match = _LOG_LINE.match(line)
         if not match:
             continue
         pid, level, tag, message = match.groups()
-        if tag == "ActivityManager" and (started := _STARTED.match(message)) and started[2] == package:
-            ours.add(started[1])
+        if tag == "ActivityManager" and (started := _STARTED.match(message)) and started[3] == package:
+            pid, name = started[1], started[2]
+            if name in running:
+                crashes += (known := _reason(errors.pop(running[name], [])))
+                replaced |= set() if known else {pid}
+            ours.add(pid)
+            running[name] = pid
+        elif tag == "ActivityManager" and (stopped := _STOPPED.match(message)):
+            running = {name: number for name, number in running.items() if number != stopped[1]}
         elif tag == "ActivityManager" and (died := _DIED.match(message)) and died[1] == package:
             crashes += _reason(errors.pop(died[2], []))
+            running = {name: number for name, number in running.items() if number != died[2]}
         elif level in "EF" and pid in ours:
             errors.setdefault(pid, []).append((tag, message))
-    for lines in errors.values():  # still alive, because Android is showing "the app has stopped"
-        if any(tag == "AndroidRuntime" and message.startswith("FATAL EXCEPTION") for tag, message in lines):
+    for pid, lines in errors.items():
+        if pid in replaced:
+            crashes += _reason(lines, first=True)
+        # A process can still be alive after a crash, because Android is showing "the app has stopped".
+        elif any(tag == "AndroidRuntime" and message.startswith("FATAL EXCEPTION") for tag, message in lines):
             crashes += _reason(lines)
     return crashes
 
 
-def _reason(lines: list[tuple[str, str]]) -> list[Crash]:
-    """The last error a process printed before it died."""
+def _reason(lines: list[tuple[str, str]], first: bool = False) -> list[Crash]:
+    """The last error a process printed before it died, or the first one it printed."""
     fatal = [i for i, (_, message) in enumerate(lines) if message.startswith("FATAL EXCEPTION")]
     if fatal:
         lines = [line for line in lines[fatal[0] :] if line[0] == "AndroidRuntime"]
@@ -122,7 +137,7 @@ def _reason(lines: list[tuple[str, str]]) -> list[Crash]:
         for i, (tag, message) in enumerate(lines)
         if _ERROR.search(message) and not message.startswith("Caused by") and (i == 0 or not _PLACE.search(message))
     ]
-    for start in reversed(starts):
+    for start in starts if first else reversed(starts):
         tag = lines[start][0]
         crash = read_trace("\n".join(message for other, message in lines[start:] if other == tag))
         if crash and crash.places:

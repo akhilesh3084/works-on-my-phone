@@ -12,7 +12,8 @@
   "do": "tap",
   "where": [
    {
-    "resourceId": "com.amaze.filemanager:id/properties"
+    "resourceId": "com.amaze.filemanager:id/firstline",
+    "text": "archive.tar.gz"
    }
   ]
  },
@@ -20,7 +21,7 @@
   "do": "tap",
   "where": [
    {
-    "xpath": "//android.widget.ListView/android.widget.LinearLayout[9]"
+    "text": "EXTRACT"
    }
   ]
  }

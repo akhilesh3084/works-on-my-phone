@@ -16,6 +16,7 @@ import uiautomator2
 from bugs.fetch import all_bugs, app_file, bug, start_files
 from works_on_my_phone.crash.log import Crash
 from works_on_my_phone.crash.match import same_crash
+from works_on_my_phone.phone.actions import Action
 from works_on_my_phone.phone.adb import PhoneError
 from works_on_my_phone.phone.device import Phone
 
@@ -43,6 +44,8 @@ def _perform(phone: Phone, step: dict) -> None:
         ui.set_orientation(text)
     elif do == "press":
         ui.press(text)
+    elif do in ("open", "restart"):
+        phone.do(Action(do))
     elif do == "swipe" and "where" not in step:
         ui.swipe(*step["from"], *step["to"], 0.3)
     elif do == "scroll to":
@@ -52,7 +55,7 @@ def _perform(phone: Phone, step: dict) -> None:
         if not element.wait(timeout=5) and not _scroll_to(ui, step["where"]):
             there = [element.label or element.name for element in phone.look().elements]
             raise PhoneError(f"not on the screen: {step['where']}, only {there}")
-        _use(element, do, text)
+        _use(ui, element, do, text)
 
 
 def _scroll_to(ui, where: list[dict]) -> bool:
@@ -64,11 +67,11 @@ def _scroll_to(ui, where: list[dict]) -> bool:
         return False
 
 
-def _use(element, do: str, text: str | None) -> None:
+def _use(ui, element, do: str, text: str | None) -> None:
     if do == "tap":
         element.click()
     elif do == "double tap":
-        element.ui.double_click(*element.center(), duration=0.1)
+        ui.double_click(*element.center(), duration=0.1)
     elif do == "hold":
         element.long_click(duration=1.0)  # shorter ones count as a tap on a slow phone
     elif do == "type":

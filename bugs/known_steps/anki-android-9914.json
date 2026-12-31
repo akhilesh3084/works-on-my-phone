@@ -3,6 +3,48 @@
   "do": "tap",
   "where": [
    {
+    "resourceId": "com.ichi2.anki:id/fab_main"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/add_note_action"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "description": "Front"
+   }
+  ],
+  "text": "card 1"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "com.ichi2.anki:id/action_save"
+   }
+  ]
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "press",
+  "text": "back"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
     "description": "Navigate up"
    }
   ]

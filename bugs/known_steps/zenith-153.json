@@ -3,8 +3,19 @@
   "do": "tap",
   "where": [
    {
-    "text": "Continue"
+    "xpath": "Close for now"
    }
   ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Schedules"
+   }
+  ]
+ },
+ {
+  "do": "restart"
  }
 ]

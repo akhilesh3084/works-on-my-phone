@@ -44,7 +44,8 @@
   "do": "type",
   "where": [
    {
-    "resourceId": "x:id/store_name_edit"
+    "className": "android.widget.EditText",
+    "instance": "0"
    }
   ],
   "text": "DemoStore"

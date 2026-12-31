@@ -53,6 +53,9 @@
   "text": "home"
  },
  {
+  "do": "open"
+ },
+ {
   "do": "tap",
   "where": [
    {

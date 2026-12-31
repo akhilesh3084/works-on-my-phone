@@ -42,11 +42,12 @@ START_FILES = {
     "amazefilemanager-2647": {"/sdcard/Download/archive.tar.gz": "bugs/files/archive.tar.gz"},
 }
 
-# Some scripts expect that somebody already went through the app's welcome pages.
-NEXT = {"do": "tap", "where": [{"resourceId": "net.gsantner.markor:id/next"}]}
-DONE = {"do": "tap", "where": [{"text": "DONE"}]}
-OK = {"do": "tap", "where": [{"text": "OK"}]}
-FIRST_STEPS = {"markor-1698": [NEXT] * 5 + [DONE], "markor-264": [OK]}
+# Some scripts expect a bigger screen, flashcards that already exist, or that somebody already went through the
+# app's welcome pages. I corrected the steps of these bugs by hand, so importing again leaves them alone.
+CORRECTED = [
+    "markor-1698",
+    "markor-264",
+]
 
 TARGET_ACTIONS = {"click": "tap", "long_click": "hold", "set_text": "type", "send_keys": "type", "swipe": "swipe"}
 PHONE_ACTIONS = {"press": "press", "set_orientation": "turn"}
@@ -90,6 +91,9 @@ def steps_from_script(code: str) -> tuple[list[dict], list[str]]:
         if not isinstance(call, ast.Call):
             continue
         source = ast.unparse(call)
+        if source.startswith("d.app_start") and steps:
+            steps.append({"do": "open"})
+            continue
         if source.endswith(".center()"):  # x, y = d(...).center() and then d.double_click(x, y)
             centre = _where(call.func.value)
             continue
@@ -153,8 +157,8 @@ def main() -> None:
         record = next(path for path in mine if path.endswith(".txt"))
         crash = read_trace(download(record).decode("utf-8", errors="ignore"))
         steps, unknown = steps_from_script(download(script).decode("utf-8", errors="ignore")) if script else ([], [])
-        steps = FIRST_STEPS.get(bug["id"], []) + steps
-        (STEPS / f"{bug['id']}.json").write_text(json.dumps(steps, indent=1, ensure_ascii=False) + "\n", "utf-8")
+        if bug["id"] not in CORRECTED:
+            (STEPS / f"{bug['id']}.json").write_text(json.dumps(steps, indent=1, ensure_ascii=False) + "\n", "utf-8")
         bug["report_sha256"] = report_sha256(download_report(bug["report"]))
         bug["set"] = "practice" if bug["id"] in PRACTICE else "final"
         bug |= {"app_file": app_file, "app_sha256": sha256(download(app_file)), "themis_crash": crash.short}

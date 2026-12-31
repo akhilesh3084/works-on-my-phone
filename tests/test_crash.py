@@ -62,6 +62,19 @@ def test_an_app_that_catches_its_own_crash_is_noticed_when_it_dies():
     assert len(read_crashes(log + DIED, "com.example.notes")) == 1
 
 
+def test_an_app_that_shows_its_crash_in_a_new_process_is_noticed():
+    new = STARTED.replace("4279", "5310")
+    page = phone_log("5310", "ErrorPage", TRACE)
+    assert len(read_crashes(STARTED + new + page, "com.example.notes")) == 1
+    stopped = STARTED.replace("Start proc 4279:", "Killing 4279:")
+    assert read_crashes(STARTED + stopped + new + page, "com.example.notes") == []  # we closed it
+
+
+def test_a_second_process_of_the_same_app_is_not_a_crash():
+    second = STARTED.replace("4279:com.example.notes", "5310:com.example.notes:sync")
+    assert read_crashes(STARTED + second + phone_log("5310", "Sync", TRACE), "com.example.notes") == []
+
+
 def test_crashes_of_other_apps_do_not_count():
     log = STARTED.replace("com.example.notes", "com.other.app") + phone_log(
         "4279", "AndroidRuntime", "FATAL EXCEPTION: main\n" + TRACE

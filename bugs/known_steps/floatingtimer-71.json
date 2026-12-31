@@ -3,8 +3,11 @@
   "do": "tap",
   "where": [
    {
-    "text": "Save"
+    "xpath": "add to saved"
    }
   ]
+ },
+ {
+  "do": "restart"
  }
 ]

@@ -19,7 +19,31 @@
   "do": "tap",
   "where": [
    {
-    "text": "Move"
+    "xpath": "Cut"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "New tab"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Download"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Paste"
    }
   ]
  }

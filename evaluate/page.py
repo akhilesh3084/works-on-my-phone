@@ -1,6 +1,6 @@
 """Collects everything the results page shows, from the same files that hold the results.
 
-    python -m evaluate.page runs        writes site/public/data.json and the photos next to it
+python -m evaluate.page runs        writes site/public/data.json and the photos next to it
 """
 
 import json
@@ -30,7 +30,7 @@ def main(folder: str) -> None:
 
 def _bug(bug: dict, tries: dict, folder: Path) -> dict:
     title, _ = report_text(bug)
-    shown = {"id": bug["id"], "app": bug["app"], "set": bug["set"], "report": bug["report"], "title": title.strip()[:140]}
+    shown = {name: bug[name] for name in ("id", "app", "set", "report")} | {"title": title.strip()[:140]}
     shown["tries"] = {way: [one["right"] for one in tries[way]] for way in WAYS}
     shown["found"] = {way: sum(shown["tries"][way]) >= ENOUGH for way in WAYS}
     good = next((one for one in tries["full"] if one["right"]), None)
