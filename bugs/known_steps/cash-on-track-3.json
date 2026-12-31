@@ -22,7 +22,7 @@
   "where": [
    {
     "className": "android.widget.EditText",
-    "instance": "0"
+    "instance": "1"
    }
   ],
   "text": "abc"

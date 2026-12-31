@@ -38,8 +38,18 @@ class Phone:
         self._home = home.splitlines()[-1].split("/")[0]
         for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
             self.adb.shell(f"settings put global {scale} 0")
-        self.adb.shell("svc power stayon true; svc wifi disable; svc data disable")
+        self.adb.shell("svc power stayon true")
+        self._go_offline()
         self.ui.screen_on()
+
+    def _go_offline(self) -> None:
+        """Every try must run under the same conditions, so no internet. Older phones only allow this as root (su)."""
+        self.adb.shell("svc data disable; svc wifi disable || su 0 svc wifi disable")
+        for _ in range(20):
+            if "Active default network: none" in self.adb.shell("dumpsys connectivity"):
+                return
+            time.sleep(0.5)
+        raise PhoneError("Could not switch off the internet of the phone.")
 
     def install(self, app_file: Path) -> str:
         """Install the app and return its package name, the app's unique ID on the phone."""

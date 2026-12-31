@@ -43,6 +43,14 @@
   "do": "tap",
   "where": [
    {
+    "text": "OK"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
     "xpath": "QuickNote"
    }
   ]
