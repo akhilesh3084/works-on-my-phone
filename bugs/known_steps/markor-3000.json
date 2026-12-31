@@ -1,0 +1,98 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "x:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "x:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "x:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "x:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "resourceId": "x:id/next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "DONE"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Close"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": ".."
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": ".."
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "text": "Android"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Delete"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "OK"
+   }
+  ]
+ }
+]

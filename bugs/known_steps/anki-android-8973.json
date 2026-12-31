@@ -16,12 +16,8 @@
   ]
  },
  {
-  "do": "tap",
-  "where": [
-   {
-    "xpath": "//*[@resource-id=\"com.android.systemui:id/ends_group\"]/android.widget.RelativeLayout[2]"
-   }
-  ]
+  "do": "press",
+  "text": "back"
  },
  {
   "do": "tap",

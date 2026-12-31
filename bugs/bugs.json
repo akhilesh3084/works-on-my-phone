@@ -487,5 +487,61 @@
   "report_sha256": "7fa51b7b63ae4cec52b69c496da39523c64a915f9b97ea7c033d6fcde0a94026",
   "app_file": "https://github.com/bpellin/keepassdroid/releases/download/v2.8.1/app-general-release.apk",
   "app_sha256": "e4593f269450ab91fb1dcc293c6b9a392446d261d761cd903cc85961c7fce840"
+ },
+ {
+  "id": "markor-2999",
+  "app": "markor",
+  "report": "https://github.com/gsantner/markor/issues/2999",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "1b78acca30c6966920dd9dead96183dcad665406eebf88aa1acde8d7ed334e5f",
+  "app_file": "https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk",
+  "app_sha256": "c105bf5cc9530f7486b984323a185c17086b459a56ec936a5990ceb8da3d8440"
+ },
+ {
+  "id": "markor-3000",
+  "app": "markor",
+  "report": "https://github.com/gsantner/markor/issues/3000",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "9eb52678f1c6f982f3323edb84aecb70f75ae4634462931bbf05b7e75657daaf",
+  "app_file": "https://github.com/gsantner/markor/releases/download/v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk",
+  "app_sha256": "c105bf5cc9530f7486b984323a185c17086b459a56ec936a5990ceb8da3d8440"
+ },
+ {
+  "id": "cash-on-track-3",
+  "app": "cash-on-track",
+  "report": "https://github.com/Ethanscharlie/Cash-On-Track/issues/3",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "8e0aad094e2af4126154b368707dc97ec7c77ae88f6b39ea19a3191b3d36475d",
+  "app_file": "https://github.com/Ethanscharlie/Cash-On-Track/releases/download/v1.0.1/cash-on-track.apk",
+  "app_sha256": "54535ec0328e2b9571fbf472ff7e9042cd2564a76baa565dc9eb8487b57512b1"
+ },
+ {
+  "id": "episteme-664",
+  "app": "episteme",
+  "report": "https://github.com/Aryan-Raj3112/episteme/issues/664",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "5720180a2e0e772d36078461c59020e70c926914cb3b3f17df4715db8f822e2d",
+  "app_file": "https://github.com/Aryan-Raj3112/episteme/releases/download/v1.0.62-oss/Episteme-oss-v1.0.62-oss-release.apk",
+  "app_sha256": "b1d89ae4e179b007e5149b2cf0e5b304c22c312de9a6ef768cdeab125d198c63",
+  "files": {
+   "/sdcard/Download/notes.md": {
+    "from": "bugs/files/notes.md",
+    "sha256": "a5195ab1cf92f37a16e3f78435255aa04e56412144d94ca93cbaccdf2bf6766c"
+   }
+  }
+ },
+ {
+  "id": "fossify-documents-163",
+  "app": "fossify-documents",
+  "report": "https://github.com/FossifyOrg/Documents/issues/163",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "765069be2fa76e3d5581d67977dda2759b39a79c752fd1841ab6dddcbf8dc25a",
+  "app_file": "https://github.com/FossifyOrg/Documents/releases/download/1.2.2/documents-30-foss-release.apk",
+  "app_sha256": "448b5a6fb5a7b5814519174844b1c054d48ce200e9c3e4ae2dc3294ab0eabe5c"
  }
 ]

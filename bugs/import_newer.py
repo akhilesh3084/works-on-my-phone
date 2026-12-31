@@ -19,7 +19,13 @@ NEWER = [
     ("zenith-153", "1372Slash/Zenith", "v1.6.7/Zenith-full-1.6.7.apk"),
     ("sms-ie-400", "tmo1/sms-ie", "v2.13.0/com.github.tmo1.sms_ie-v2.13.0-standard-release.apk"),
     ("keepassdroid-562", "bpellin/keepassdroid", "v2.8.1/app-general-release.apk"),
+    ("markor-2999", "gsantner/markor", "v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk"),
+    ("markor-3000", "gsantner/markor", "v2026.10.0/net.gsantner.markor-v164-2026.10.0-flavorDefault-release.apk"),
+    ("cash-on-track-3", "Ethanscharlie/Cash-On-Track", "v1.0.1/cash-on-track.apk"),
+    ("episteme-664", "Aryan-Raj3112/episteme", "v1.0.62-oss/Episteme-oss-v1.0.62-oss-release.apk"),
+    ("fossify-documents-163", "FossifyOrg/Documents", "1.2.2/documents-30-foss-release.apk"),
 ]
+START_FILES = {"episteme-664": {"/sdcard/Download/notes.md": "bugs/files/notes.md"}}
 
 
 def main() -> None:
@@ -30,6 +36,11 @@ def main() -> None:
         bug = {"id": bug_id, "app": bug_id.rpartition("-")[0], "report": report, "set": "newer", "android": 33}
         bug["report_sha256"] = report_sha256(download_report(report))
         bug |= {"app_file": address, "app_sha256": hashlib.sha256(download(address)).hexdigest()}
+        if files := START_FILES.get(bug_id):
+            bug["files"] = {
+                place: {"from": path, "sha256": hashlib.sha256(download(path)).hexdigest()}
+                for place, path in files.items()
+            }
         bugs.append(bug)
     save(bugs)
 
