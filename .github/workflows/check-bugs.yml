@@ -54,4 +54,6 @@ jobs:
         if: always()
         with:
           name: check-${{ matrix.bug }}
-          path: bugs/known_crashes.json
+          path: |
+            bugs/known_crashes.json
+            runs/logs

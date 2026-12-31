@@ -19,11 +19,24 @@
   "do": "tap",
   "where": [
    {
-    "xpath": "Schedules"
+    "xpath": "Dismiss"
    }
   ]
  },
  {
-  "do": "restart"
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Focus"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Schedules"
+   }
+  ]
  }
 ]

@@ -190,8 +190,11 @@ class Phone:
 
     def crash(self) -> Crash | None:
         """The first crash of our app since the last clean start, if there is one."""
-        log = self.adb.shell("logcat -b main -b system -b crash -d -v threadtime ActivityManager:I '*:E'")
-        return next(iter(read_crashes(log, self.package)), None)
+        return next(iter(read_crashes(self.log(), self.package)), None)
+
+    def log(self) -> str:
+        """What Android and the apps wrote down since the last clean start: all errors, and which apps started."""
+        return self.adb.shell("logcat -b main -b system -b crash -d -v threadtime ActivityManager:I '*:E'")
 
     def photo(self, file: Path) -> None:
         self.ui.screenshot().convert("RGB").save(file, quality=70)

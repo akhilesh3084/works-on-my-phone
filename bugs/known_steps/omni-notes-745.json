@@ -51,7 +51,7 @@
   "do": "tap",
   "where": [
    {
-    "resourceId": "com.android.camera2:id/done_button"
+    "resourceId": "com.android.camera2:id/btn_done"
    }
   ]
  },

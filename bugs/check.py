@@ -22,6 +22,7 @@ from works_on_my_phone.phone.device import Phone
 
 STEPS = Path(__file__).parent / "known_steps"
 KNOWN = Path(__file__).parent / "known_crashes.json"
+LOGS = Path(__file__).parents[1] / "runs" / "logs"  # the phone's log, saved when the steps did not cause a crash
 PAUSE = 1.5  # seconds between two steps, for slow screens
 
 
@@ -53,9 +54,12 @@ def _perform(phone: Phone, step: dict) -> None:
     else:
         element = _find(ui, step["where"])
         if not element.wait(timeout=5) and not _scroll_to(ui, step["where"]):
-            there = [f"{one.kind} {one.label or one.name}" for one in phone.look().elements]
-            raise PhoneError(f"not on the screen: {step['where']}, only {there}")
+            raise PhoneError(f"not on the screen: {step['where']}, only {_on_the_screen(phone)}")
         _use(ui, element, do, text)
+
+
+def _on_the_screen(phone: Phone) -> list[str]:
+    return [f"{one.kind} {one.label or one.name}" for one in phone.look().elements]
 
 
 def _scroll_to(ui, where: list[dict]) -> bool:
@@ -107,10 +111,14 @@ def check(phone: Phone, bug: dict, tries: int = 3) -> dict:
     except PhoneError as error:
         return {"crashed": 0, "of": tries, "problems": [f"cannot be installed: {str(error)[-200:]}"]}
     try:
-        for _ in range(tries if steps else 0):
+        for number in range(tries if steps else 0):
             try:
                 if crash := run_known_steps(phone, steps):
                     crashes.append(crash)
+                else:
+                    LOGS.mkdir(parents=True, exist_ok=True)
+                    (LOGS / f"{bug['id']}-{number + 1}.txt").write_text(phone.log(), "utf-8")
+                    problems.append(f"no crash, on the screen: {_on_the_screen(phone)}")
             except (PhoneError, uiautomator2.exceptions.BaseException) as error:
                 problems.append(str(error)[:700])
     finally:
