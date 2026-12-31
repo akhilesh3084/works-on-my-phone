@@ -15,6 +15,7 @@ from works_on_my_phone.brain.choosers import Chooser, Situation
 from works_on_my_phone.crash.log import Crash
 from works_on_my_phone.crash.match import same_crash
 from works_on_my_phone.phone.actions import Action, possible_actions
+from works_on_my_phone.phone.adb import PhoneError
 from works_on_my_phone.phone.device import NotOnScreen, Phone
 from works_on_my_phone.phone.screen import Screen
 from works_on_my_phone.search.idea import Idea
@@ -80,13 +81,21 @@ class Explorer:
             self._keep(Place(number), None, 0.6 - 0.2 * number)
 
         place, screen = None, None
+        hiccups = 0
         while not self.budget.is_empty():
-            if place is None:
-                place, screen, crash = self._next_from_list()
+            try:
                 if place is None:
-                    return None  # nothing left to try
-            else:
-                place, screen, crash = self._one_step(place, screen)
+                    place, screen, crash = self._next_from_list()
+                    if place is None:
+                        return None  # nothing left to try
+                else:
+                    place, screen, crash = self._one_step(place, screen)
+            except PhoneError as problem:  # phones freeze sometimes, and a clean start helps
+                self.log(f"  phone problem: {problem}")
+                hiccups += 1
+                if hiccups == 5:
+                    raise
+                place, crash = None, None
             if crash:
                 if self._is_the_one(crash):
                     return self.crash_path, crash

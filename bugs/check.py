@@ -11,6 +11,8 @@ import sys
 import time
 from pathlib import Path
 
+import uiautomator2
+
 from bugs.fetch import all_bugs, app_file, bug, start_files
 from works_on_my_phone.crash.log import Crash
 from works_on_my_phone.crash.match import same_crash
@@ -55,7 +57,10 @@ def _perform(phone: Phone, step: dict) -> None:
 def _scroll_to(ui, where: list[dict]) -> bool:
     """The scripts were made on a bigger screen, so here some things are further down."""
     lists = ui(scrollable=True)
-    return "xpath" not in where[0] and lists.exists and lists.scroll.to(**_look(where[0]))
+    try:
+        return "xpath" not in where[0] and lists.exists and lists.scroll.to(**_look(where[0]))
+    except uiautomator2.exceptions.UiObjectNotFoundError:
+        return False
 
 
 def _use(element, do: str, text: str | None) -> None:
@@ -102,8 +107,8 @@ def check(phone: Phone, bug: dict, tries: int = 3) -> dict:
             try:
                 if crash := run_known_steps(phone, steps):
                     crashes.append(crash)
-            except PhoneError as error:
-                problems.append(str(error))
+            except (PhoneError, uiautomator2.exceptions.BaseException) as error:
+                problems.append(str(error)[:300])
     finally:
         phone.remove()
     same = [crash for crash in crashes if same_crash(crash, crashes[0])]

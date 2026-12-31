@@ -3,7 +3,8 @@
 from works_on_my_phone.crash.log import Crash
 from works_on_my_phone.crash.match import same_crash
 from works_on_my_phone.phone.actions import Action
-from works_on_my_phone.phone.device import NotOnScreen, Phone
+from works_on_my_phone.phone.adb import PhoneError
+from works_on_my_phone.phone.device import Phone
 
 Path = tuple[Action, ...]
 
@@ -22,7 +23,7 @@ def crashes_again(phone: Phone, path: Path, crash: Crash) -> bool:
     """Does this path cause this crash?"""
     try:
         again = replay(phone, path)
-    except NotOnScreen:
+    except PhoneError:
         return False
     return again is not None and same_crash(again, crash)
 

@@ -41,7 +41,8 @@ class Phone:
         """Install the app and return its package name, the app's unique ID on the phone."""
         # Every install gets a new folder, so the changed line is our app, even if an older copy was there.
         before = set(self.adb.shell("pm list packages -3 -f").splitlines())
-        self.adb.run("install", "-r", "-g", str(app_file), timeout=180)
+        # -g gives all permissions, -t allows test builds, and old phones often hang without --no-streaming.
+        self.adb.run("install", "-r", "-g", "-t", "--no-streaming", str(app_file), timeout=180)
         new = set(self.adb.shell("pm list packages -3 -f").splitlines()) - before
         if len(new) != 1:
             raise PhoneError("Could not tell which app was installed.")
@@ -96,14 +97,34 @@ class Phone:
             now = self.ui.app_current()
             if now["package"] == self._home:
                 return Screen(HOME, "", (), (), (0, 0))
-            screen = read_screen(self.ui.dump_hierarchy(), now["activity"])
+            screen = read_screen(self._describe(), now["activity"])
             if last and last.id == screen.id or time.monotonic() > deadline:
                 return screen
             last = screen
             time.sleep(0.2)
 
+    def _describe(self) -> str:
+        """Android's description of the screen. It can fail while the screen is changing, so try three times."""
+        for wait in (0.5, 2, None):
+            try:
+                return self.ui.dump_hierarchy()
+            except uiautomator2.exceptions.BaseException as error:
+                if wait is None:
+                    raise PhoneError(f"Cannot read the screen: {error}") from error
+                time.sleep(wait)
+        raise AssertionError("not reachable")
+
     def do(self, action: Action, screen: Screen | None = None) -> None:
         """Perform one action. Raises NotOnScreen if its element is missing."""
+        try:
+            self._do(action, screen)
+        except uiautomator2.exceptions.UiObjectNotFoundError as error:
+            raise NotOnScreen(f"It disappeared: {action.words()}") from error
+        except uiautomator2.exceptions.BaseException as error:
+            raise PhoneError(f"The phone did not react: {action.words()}: {error}") from error
+        time.sleep(0.3)
+
+    def _do(self, action: Action, screen: Screen | None) -> None:
         if action.do in BUTTONS:
             self.ui.press(BUTTONS[action.do])
         elif action.do == "turn":
@@ -119,7 +140,6 @@ class Phone:
             self.open_app()
         else:
             self._use_element(action, screen or self.look())
-        time.sleep(0.3)
 
     def _use_element(self, action: Action, screen: Screen) -> None:
         element, deadline = find(screen, action), time.monotonic() + 2
