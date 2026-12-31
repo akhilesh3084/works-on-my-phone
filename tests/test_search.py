@@ -6,7 +6,8 @@ from tests.fake_phone import EMPTY, EXPORT, LICENCES, TURNED, FakePhone, WordCho
 from works_on_my_phone.crash.match import same_crash
 from works_on_my_phone.crash.shorten import shorten
 from works_on_my_phone.phone.actions import Action
-from works_on_my_phone.search.explorer import Budget, Explorer, Idea
+from works_on_my_phone.search.explorer import Budget, Explorer
+from works_on_my_phone.search.idea import Idea
 from works_on_my_phone.search.random_taps import tap_randomly
 from works_on_my_phone.search.replay import count_repeats, crashes_again
 from works_on_my_phone.search.variations import variations

@@ -17,6 +17,7 @@ from works_on_my_phone.crash.match import same_crash
 from works_on_my_phone.phone.actions import Action, possible_actions
 from works_on_my_phone.phone.device import NotOnScreen, Phone
 from works_on_my_phone.phone.screen import Screen
+from works_on_my_phone.search.idea import Idea
 from works_on_my_phone.search.replay import Path
 from works_on_my_phone.search.variations import try_path, variations
 
@@ -25,14 +26,6 @@ WANDERING = 0.05  # each action since the last finished step makes it less valua
 GOING_BACK = 0.3  # starting again costs time, so the other option must be this much better
 WORTH_KEEPING = 0.03  # options below this probability are forgotten
 EXTRA_STEP = "All steps are done, but it has not crashed yet. Try nearby things until it crashes as the user says."
-
-
-@dataclass(frozen=True)
-class Idea:
-    """One guess about how the crash happens."""
-
-    steps: tuple[str, ...]
-    texts: tuple[str, ...] = ("test",)  # what to type into text boxes
 
 
 @dataclass
