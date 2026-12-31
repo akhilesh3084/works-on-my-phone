@@ -6,6 +6,7 @@ A bug can only be used when its known steps crash our own virtual phone in at le
 | Bug | Reason |
 |---|---|
 | amazefilemanager-1232, amazefilemanager-1558 | Need a real SD card. Our phone has none |
+| amazefilemanager-2736 | Needs split screen, and has no known steps |
 | amazefilemanager-3304 | The crash is in Android's certificate installer, not in the app |
 | amazefilemanager-3333 | Needs a file of more than 500 MB |
 | anki-android-4200 | Needs the developer setting "Don't keep activities" |
@@ -20,3 +21,4 @@ A bug can only be used when its known steps crash our own virtual phone in at le
 | Bug | Reason |
 |---|---|
 | episteme-664 | The app file only runs on ARM phones |
+| fossify-documents-163, keepassdroid-562, sms-ie-400 | The report says that the app closes. Here Android's file picker opens, as it should |

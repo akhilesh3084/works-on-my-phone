@@ -43,7 +43,12 @@ The tool goes back when something in the heap is worth at least 0.3 more than th
 
 ### What could make the numbers look better or worse than they are
 - I corrected the *known steps* of several test bugs before the freeze, because the original scripts expected a bigger screen or existing data. For this I had to look at those bugs. The tool itself never sees the known steps.
-- Two things were added to the tool before the freeze after I saw a problem outside the practice bugs: "close and reopen" as an action, and reading the crash of an app that shows its own error page. Both work the same for every app and for all three ways.
+- Checking the known steps showed faults in the tool that no practice bug had shown. I fixed these before the freeze. They work the same for every app and for all three ways:
+  - "Close and reopen the app" became an action.
+  - The crash reader now notices apps that show their own error page, and crashes caught by the library ACRA.
+  - "Press enter" now does what the text box asks for, such as starting a search.
+  - Apps that ask for the "all files" permission get it, like every other permission.
+- No prompt, search rule or number was changed because of a final bug.
 - A few apps have most of the bugs. The results page shows every bug with its app.
 
 ## Limits
