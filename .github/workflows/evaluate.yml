@@ -36,6 +36,7 @@ jobs:
           WANTED: ${{ inputs.bugs }}
           PHONES: ${{ inputs.phones }}
         run: |
+          pip install --quiet .
           python -m evaluate.choose "$WANTED" >> "$GITHUB_OUTPUT"
           python -c "import os; print('share=' + str(round(1 / int(os.environ['PHONES']), 3)))" >> "$GITHUB_OUTPUT"
 
@@ -47,7 +48,7 @@ jobs:
       fail-fast: false
       max-parallel: ${{ fromJson(inputs.phones) }}
       matrix:
-        bug: ${{ fromJson(needs.list.outputs.bugs) }}
+        include: ${{ fromJson(needs.list.outputs.bugs) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -67,6 +68,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONUTF8: "1"
         with:
+          android: ${{ matrix.android }}
           run: python -m evaluate.run emulator-5554 ${{ matrix.bug }} ${{ inputs.ways }} ${{ inputs.tries }} ${{ needs.list.outputs.share }}
       - uses: actions/upload-artifact@v5
         if: always()

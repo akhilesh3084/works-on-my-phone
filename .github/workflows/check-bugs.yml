@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       bugs:
-        description: Bug IDs with spaces between them, or nothing for all
-        default: ""
+        description: practice, final, newer, or bug IDs, with spaces between them
+        default: practice final
 
 permissions:
   contents: read
@@ -18,15 +18,15 @@ jobs:
       bugs: ${{ steps.list.outputs.bugs }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
       - id: list
         env:
           WANTED: ${{ inputs.bugs }}
         run: |
-          python - >> "$GITHUB_OUTPUT" <<'END'
-          import json, os
-          wanted = os.environ["WANTED"].split() or [b["id"] for b in json.load(open("bugs/bugs.json"))]
-          print("bugs=" + json.dumps(wanted))
-          END
+          pip install --quiet .
+          python -m evaluate.choose check "$WANTED" >> "$GITHUB_OUTPUT"
 
   check:
     needs: list
@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       max-parallel: 15
       matrix:
-        bug: ${{ fromJson(needs.list.outputs.bugs) }}
+        include: ${{ fromJson(needs.list.outputs.bugs) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -48,6 +48,7 @@ jobs:
       - run: rm -f bugs/known_crashes.json
       - uses: ./.github/actions/start
         with:
+          android: ${{ matrix.android }}
           run: python -m bugs.check emulator-5554 ${{ matrix.bug }}
       - uses: actions/upload-artifact@v5
         if: always()

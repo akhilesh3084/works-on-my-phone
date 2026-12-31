@@ -25,6 +25,9 @@ def bug(bug_id: str) -> dict:
 
 
 def save(bugs: list[dict]) -> None:
+    """Add these bugs to the list. Ones with the same ID are replaced."""
+    new = {bug["id"] for bug in bugs}
+    bugs = [bug for bug in all_bugs() if bug["id"] not in new] + bugs
     LIST.write_text(json.dumps(bugs, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n")
 
 

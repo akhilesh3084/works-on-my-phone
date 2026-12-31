@@ -125,7 +125,7 @@ def _label(node, kind: str, parents: dict) -> tuple[str, str]:
         return "", ""
     if kind == "text box":
         # Its own text is what was typed, so it is named after the words next to it.
-        name = node.get("content-desc") or _words_beside(node, parents) or _spell_out(node)
+        name = node.get("content-desc") or node.get("hint") or _words_beside(node, parents) or _spell_out(node)
         return _short(name), _short(node.get("text", ""))
     if _own_words(node):
         return _short(_own_words(node)), ""

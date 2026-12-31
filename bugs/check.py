@@ -50,7 +50,8 @@ def _perform(phone: Phone, step: dict) -> None:
     else:
         element = _find(ui, step["where"])
         if not element.wait(timeout=5) and not _scroll_to(ui, step["where"]):
-            raise PhoneError(f"not on the screen: {step['where']}")
+            there = [element.label or element.name for element in phone.look().elements]
+            raise PhoneError(f"not on the screen: {step['where']}, only {there}")
         _use(element, do, text)
 
 
@@ -108,7 +109,7 @@ def check(phone: Phone, bug: dict, tries: int = 3) -> dict:
                 if crash := run_known_steps(phone, steps):
                     crashes.append(crash)
             except (PhoneError, uiautomator2.exceptions.BaseException) as error:
-                problems.append(str(error)[:300])
+                problems.append(str(error)[:700])
     finally:
         phone.remove()
     same = [crash for crash in crashes if same_crash(crash, crashes[0])]

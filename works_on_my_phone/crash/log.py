@@ -54,7 +54,13 @@ class Crash:
 
 
 def read_trace(text: str) -> Crash | None:
-    """The first crash printed in a piece of text, whatever a log tool put in front of each line."""
+    """The first crash printed in a piece of text."""
+    return next(iter(read_traces(text)), None)
+
+
+def read_traces(text: str) -> list[Crash]:
+    """Every crash printed in a piece of text, whatever a log tool put in front of each line."""
+    found: list[Crash] = []
     causes: list[tuple[str, str, list[str]]] = []  # each error with its message and places
     kept: list[str] = []
     for line in text.splitlines():
@@ -63,13 +69,16 @@ def read_trace(text: str) -> Crash | None:
                 causes[-1][2].append(place[1])
                 kept.append(f"    {place[0]}")
         elif error := _ERROR.search(line):
+            if causes and causes[-1][2] and not error[1]:  # the next crash starts here
+                found.append(_put_together(causes, kept))
+                causes, kept = [], []
             if not causes or error[1]:
                 causes.append((error[2], error[3] or "", []))
                 kept.append(error[0])
-            elif causes[-1][2]:
-                break  # the next crash starts here
-    if not causes:
-        return None
+    return [*found, _put_together(causes, kept)] if causes else found
+
+
+def _put_together(causes: list[tuple[str, str, list[str]]], kept: list[str]) -> Crash:
     error_name, message, places = causes[-1]
     # Some reasons hold only Android's own code, so add the places of the outer errors after them.
     places += [place for _, _, outer in reversed(causes[:-1]) for place in outer]

@@ -1,0 +1,38 @@
+"""Adds bugs that people reported after 18 December 2026.
+
+The AI may have read about older bugs while it was trained. It cannot have read about these.
+
+    python -m bugs.import_newer
+"""
+
+import hashlib
+
+from bugs.fetch import download, download_report, report_sha256, save
+
+GITHUB = "https://github.com/"
+NEWER = [
+    ("catima-3484", "CatimaLoyalty/Android", "v2.46.1/app-foss-release.apk"),
+    ("leanfiles-11", "LeanBitLab/LeanFiles", "v0.1.4/app-universal-release.apk"),
+    ("floatingtimer-71", "tberghuis/FloatingCountdownTimer", "v1.52.0/app-release.apk"),
+    ("exif-eraser-152", "Tommy-Geenexus/exif-eraser", "v6.5.1/app-release.apk"),
+    ("wadbs-72", "Smooth-E/wireless-adb-switch", "v1.3/wadbs-v1.3.apk"),
+    ("zenith-153", "1372Slash/Zenith", "v1.6.7/Zenith-full-1.6.7.apk"),
+    ("sms-ie-400", "tmo1/sms-ie", "v2.13.0/com.github.tmo1.sms_ie-v2.13.0-standard-release.apk"),
+    ("keepassdroid-562", "bpellin/keepassdroid", "v2.8.1/app-general-release.apk"),
+]
+
+
+def main() -> None:
+    bugs = []
+    for bug_id, project, file in NEWER:
+        report = f"{GITHUB}{project}/issues/{bug_id.split('-')[-1]}"
+        address = f"{GITHUB}{project}/releases/download/{file}"
+        bug = {"id": bug_id, "app": bug_id.rpartition("-")[0], "report": report, "set": "newer", "android": 33}
+        bug["report_sha256"] = report_sha256(download_report(report))
+        bug |= {"app_file": address, "app_sha256": hashlib.sha256(download(address)).hexdigest()}
+        bugs.append(bug)
+    save(bugs)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Continue"
+   }
+  ]
+ }
+]

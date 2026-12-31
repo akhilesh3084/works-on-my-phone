@@ -407,5 +407,85 @@
   "app_file": "MyExpenses/myExpenses-r454-debug-#825.apk",
   "app_sha256": "16f3cfa0b0fd4a22d5487b41594c6c935258e1573fee3ff39a3c8e3da38bcc0f",
   "themis_crash": "IllegalStateException in Category.move"
+ },
+ {
+  "id": "catima-3484",
+  "app": "catima",
+  "report": "https://github.com/CatimaLoyalty/Android/issues/3484",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "ec4b3ac99e91d3a6bf1f7582ed95f6637ebff0b232dd8b9f73c2410f113c6d99",
+  "app_file": "https://github.com/CatimaLoyalty/Android/releases/download/v2.46.1/app-foss-release.apk",
+  "app_sha256": "51fc905c91fcd9ffa17ded84925355e9f2e79cf077f95890cb5055d5539ab3f5"
+ },
+ {
+  "id": "leanfiles-11",
+  "app": "leanfiles",
+  "report": "https://github.com/LeanBitLab/LeanFiles/issues/11",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "7896db7e6f420a5c9fe4aa856bda5ae0a010b4d8008db811da54296972f41696",
+  "app_file": "https://github.com/LeanBitLab/LeanFiles/releases/download/v0.1.4/app-universal-release.apk",
+  "app_sha256": "20487e7889969594eb0d62518737397eafad3eb31f9f88145b7db80fc779307b"
+ },
+ {
+  "id": "floatingtimer-71",
+  "app": "floatingtimer",
+  "report": "https://github.com/tberghuis/FloatingCountdownTimer/issues/71",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "2ff12c19489d10b6a8becbfcf0c800d59d1ddd2900b5385856b31a884278278a",
+  "app_file": "https://github.com/tberghuis/FloatingCountdownTimer/releases/download/v1.52.0/app-release.apk",
+  "app_sha256": "33b02d2a1a0800ad5bff06754bf60d76487a75958e84c0c0a5a2fcbbdb876ad4"
+ },
+ {
+  "id": "exif-eraser-152",
+  "app": "exif-eraser",
+  "report": "https://github.com/Tommy-Geenexus/exif-eraser/issues/152",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "a1379afaba0f4febb7efc47dc71944746fefc518cceba92ba0c6e54c6697e327",
+  "app_file": "https://github.com/Tommy-Geenexus/exif-eraser/releases/download/v6.5.1/app-release.apk",
+  "app_sha256": "a25c626d13ff0dd312f3e2e01d9e1641370ffbce0c4841dc62fc3bf8745f9d2f"
+ },
+ {
+  "id": "wadbs-72",
+  "app": "wadbs",
+  "report": "https://github.com/Smooth-E/wireless-adb-switch/issues/72",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "8982f1280cfafda5d5ed2cea2dacbd16a2e99f2472018253b3783b283bf60f9c",
+  "app_file": "https://github.com/Smooth-E/wireless-adb-switch/releases/download/v1.3/wadbs-v1.3.apk",
+  "app_sha256": "10994d4ca167d32ae3d9aa150e7ff86669d46dae8ce055f7b1cb6ea7796d1b24"
+ },
+ {
+  "id": "zenith-153",
+  "app": "zenith",
+  "report": "https://github.com/1372Slash/Zenith/issues/153",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "6b91246ebfc7c006f3f5d019910dc950b7c8e4cbcd56af13f53f3e6bd19db88b",
+  "app_file": "https://github.com/1372Slash/Zenith/releases/download/v1.6.7/Zenith-full-1.6.7.apk",
+  "app_sha256": "693372b2c7df82386a680588e88e9b8003512ad1dc3118404046b95f2ee4b651"
+ },
+ {
+  "id": "sms-ie-400",
+  "app": "sms-ie",
+  "report": "https://github.com/tmo1/sms-ie/issues/400",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "1c5475d7d97eff7055805594d33629f08f18cd2a0f9b8067ee66d1e51c563bc9",
+  "app_file": "https://github.com/tmo1/sms-ie/releases/download/v2.13.0/com.github.tmo1.sms_ie-v2.13.0-standard-release.apk",
+  "app_sha256": "b8c884db781b03c1dcdcf497ee5af7151a5ad27d041c519aa31db58058a5e6e6"
+ },
+ {
+  "id": "keepassdroid-562",
+  "app": "keepassdroid",
+  "report": "https://github.com/bpellin/keepassdroid/issues/562",
+  "set": "newer",
+  "android": 33,
+  "report_sha256": "7fa51b7b63ae4cec52b69c496da39523c64a915f9b97ea7c033d6fcde0a94026",
+  "app_file": "https://github.com/bpellin/keepassdroid/releases/download/v2.8.1/app-general-release.apk",
+  "app_sha256": "e4593f269450ab91fb1dcc293c6b9a392446d261d761cd903cc85961c7fce840"
  }
 ]

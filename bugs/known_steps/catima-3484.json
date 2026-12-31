@@ -1,0 +1,77 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Add"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "More options"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Add a card with no barcode"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText"
+   }
+  ],
+  "text": "12345"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "OK"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "resourceId": "x:id/store_name_edit"
+   }
+  ],
+  "text": "DemoStore"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Save"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "description": "Search"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText"
+   }
+  ],
+  "text": "-1"
+ }
+]

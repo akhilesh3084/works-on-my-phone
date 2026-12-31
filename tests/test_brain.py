@@ -130,7 +130,8 @@ def test_a_plan_has_steps_and_texts(tmp_path):
 def test_a_report_with_a_crash_record_needs_no_ai_to_judge(tmp_path):
     client = FakeClient()
     record = "java.lang.NullPointerException: x\n  at com.example.Notes.save(Notes.java:1)"
-    judge = Judge(gemini(tmp_path, client), "It crashes\n" + record)
+    judge = Judge(gemini(tmp_path, client), "java.io.IOException: only a warning\n  at com.a.B.c(B.java:1)\n" + record)
     assert judge.fits(Crash("java.lang.NullPointerException", "", ("com.example.Notes.save",), ""))
-    assert not judge.fits(Crash("java.lang.NullPointerException", "", ("com.example.Other.run",), ""))
     assert client.requests == []
+    judge.fits(Crash("java.lang.NullPointerException", "", ("com.example.Other.run",), ""))
+    assert len(client.requests) == 1  # another crash, so the AI decides

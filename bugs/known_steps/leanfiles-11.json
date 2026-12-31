@@ -1,0 +1,26 @@
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "PRIMARY STORAGE"
+   }
+  ]
+ },
+ {
+  "do": "hold",
+  "where": [
+   {
+    "text": "Alarms"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "text": "Move"
+   }
+  ]
+ }
+]
