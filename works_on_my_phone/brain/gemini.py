@@ -17,6 +17,7 @@ from works_on_my_phone.brain.saved import SavedAnswers
 DECIDER = "gemini-decision-2"
 WRITER = "gemini-3.5-flash-lite"
 WAITS = (5, 15, 30, 60, 60)  # seconds before each new attempt when Google is busy
+ANSWER_TIME = 30  # seconds we wait for one answer. Without a limit, a lost connection would hang forever
 BUSY = (408, 429, 500, 502, 503, 504)  # the codes that mean "try again later"
 
 
@@ -32,7 +33,8 @@ class Gemini:
     def __init__(self, saved: SavedAnswers, share: float = 1.0, client: genai.Client | None = None):
         """share: which part of the free limit we may use, when several phones work at the same time."""
         self.saved = saved
-        self.client = client or genai.Client(api_key=read_key(), http_options={"api_version": "v1beta"})
+        options = {"api_version": "v1beta", "timeout": int(ANSWER_TIME * 1000)}
+        self.client = client or genai.Client(api_key=read_key(), http_options=options)
         self.limits = {
             DECIDER: MinuteLimit(int(180 * share), int(45_000 * share)),  # Google allows 200 and 50,000
             WRITER: MinuteLimit(max(1, int(10 * share)), int(200_000 * share)),
@@ -81,7 +83,8 @@ class Gemini:
                     raise Blocked(str(error)) from error
                 if code == 429 and (wait is None or "perday" in text or "per day" in text):
                     raise OutOfFreeCalls(str(error)) from error
-                no_answer = code is None and "connect" in type(error).__name__.lower()
+                name = type(error).__name__.lower()
+                no_answer = code is None and ("connect" in name or "timeout" in name)
                 if wait is None or not (code in BUSY or no_answer):
                     raise
                 limit.pause(wait)

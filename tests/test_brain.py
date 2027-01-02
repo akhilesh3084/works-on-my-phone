@@ -1,10 +1,12 @@
 """The AI part, with a pretend Gemini. No key and no internet needed."""
 
 import json
+import socket
 from types import SimpleNamespace
 
 import pytest
 
+from works_on_my_phone.brain import gemini as gemini_file
 from works_on_my_phone.brain.choosers import AIChooser, Situation
 from works_on_my_phone.brain.gemini import Blocked, Gemini, OutOfFreeCalls
 from works_on_my_phone.brain.judge import Judge
@@ -73,6 +75,18 @@ def test_waits_and_tries_again_when_google_is_busy(tmp_path):
     ai = gemini(tmp_path, FakeClient(Problem(503), Problem(429)))
     assert ai.decide("x", QUESTION) == {"done": 0.9}
     assert ai.waited == 20
+
+
+def test_asks_again_when_google_never_answers(tmp_path, monkeypatch):
+    """The real client, and a server that takes the call and stays silent. Without a limit this waits forever."""
+    with socket.create_server(("127.0.0.1", 0)) as silent:
+        monkeypatch.setenv("GOOGLE_GEMINI_BASE_URL", f"http://127.0.0.1:{silent.getsockname()[1]}")
+        monkeypatch.setenv("GEMINI_API_KEY", "not a real key")
+        monkeypatch.setattr(gemini_file, "ANSWER_TIME", 0.2)
+        ai = gemini(tmp_path, client=None)
+        with pytest.raises(Exception, match="timed out"):
+            ai.decide("x", QUESTION)
+    assert ai.waited == sum(gemini_file.WAITS)
 
 
 def test_stops_when_the_free_calls_of_the_day_are_used_up(tmp_path):
