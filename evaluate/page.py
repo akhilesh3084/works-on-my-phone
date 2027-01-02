@@ -31,7 +31,8 @@ def main(folder: str) -> None:
 
 def _bug(bug: dict, tries: dict, folder: Path) -> dict:
     title, _ = report_text(bug)
-    shown = {name: bug[name] for name in ("id", "app", "set", "report")} | {"title": title.replace("`", "").strip()[:140]}
+    shown = {name: bug[name] for name in ("id", "app", "set", "report")}
+    shown["title"] = title.replace("`", "").strip()[:140]
     shown["tries"] = {way: [one["right"] for one in tries[way]] for way in WAYS}
     shown["found"] = {way: sum(shown["tries"][way]) >= ENOUGH for way in WAYS}
     good = next((one for one in tries["full"] if one["right"]), None)
