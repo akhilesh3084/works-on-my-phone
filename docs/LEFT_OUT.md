@@ -24,3 +24,8 @@ A bug can only be used when its known steps crash our own virtual phone in at le
 |---|---|
 | episteme-664 | The app file only runs on ARM phones |
 | fossify-documents-163, keepassdroid-562, sms-ie-400 | The report says that the app closes. Here Android's file picker opens, as it should |
+| leanfiles-11, floatingtimer-71, cash-on-track-3 | I followed the report, and the app did not crash on this phone |
+| zenith-153 | I could not get through its first pages and create a schedule with repeatable steps |
+| suntimes-1005 | Its welcome pages start again after changing the theme, so the steps are not repeatable here |
+| astracrypt-97 | The app often stops responding on this phone ("Close app or wait") |
+| audiobookshelf-2184 | Its settings are a website inside the app, and I could not find the right text box from outside |

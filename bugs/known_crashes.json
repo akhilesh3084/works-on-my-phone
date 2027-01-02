@@ -361,19 +361,29 @@
  },
  "astracrypt-97": {
   "crashed": 0,
-  "of": 3
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'xpath': 'Files'}], only ['button Close app', 'button Wait']",
+   "not on the screen: [{'xpath': 'Files'}], only ['button Close app', 'button Wait']",
+   "not on the screen: [{'xpath': 'Files'}], only ['button Close app', 'button Wait']"
+  ]
  },
  "audiobookshelf-2184": {
   "crashed": 0,
-  "of": 3
+  "of": 3,
+  "problems": [
+   "no crash, on the screen: ['scroll area ', 'button Back', 'button Toggle side drawer', 'button ', 'button ', 'button ', 'button ', 'button info', 'button Medium', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button Always', 'button ']",
+   "no crash, on the screen: ['scroll area ', 'button Back', 'button Toggle side drawer', 'button ', 'button ', 'button ', 'button ', 'button info', 'button Medium', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button Always', 'button ']",
+   "no crash, on the screen: ['scroll area ', 'button Back', 'button Toggle side drawer', 'button ', 'button ', 'button ', 'button ', 'button info', 'button Medium', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button ', 'button ', 'button info', 'button Always', 'button Always', 'button ']"
+  ]
  },
  "cash-on-track-3": {
   "crashed": 0,
   "of": 3,
   "problems": [
-   "not on the screen: [{'className': 'android.widget.EditText', 'instance': '1'}], only ['text box Cash', 'button Enter', 'button Localized description']",
-   "not on the screen: [{'className': 'android.widget.EditText', 'instance': '1'}], only ['text box Cash', 'button Enter', 'button Localized description']",
-   "not on the screen: [{'className': 'android.widget.EditText', 'instance': '1'}], only ['text box Cash', 'button Enter', 'button Localized description']"
+   "no crash, on the screen: ['text box Cash', 'button Enter', 'button Localized description']",
+   "no crash, on the screen: ['text box Cash', 'button Enter', 'button Localized description']",
+   "no crash, on the screen: ['text box Cash', 'button Enter', 'button Localized description']"
   ]
  },
  "catima-3484": {
@@ -501,13 +511,17 @@
   "of": 3
  },
  "markor-2999": {
-  "crashed": 0,
-  "of": 3,
-  "problems": [
-   "not on the screen: [{'xpath': 'Table'}], only ['button QuickNote', 'button View Mode', 'button Search', 'button More options', 'pages main__view_pager_container', 'scroll area ', 'button document  fragment  edit  editor holder', 'text box document fragment edit highlighting editor', 'pages document__fragment__edit__text_actions_bar__scrolling_parent', 'button Rotate', 'button Ordered list', 'button Unordered list', 'button Special Key', 'button Date and time', 'button Bold', 'button Inline code', 'button Heading 3', 'button Horizontal line', 'button Files', 'button To-Do', 'button More']",
-   "not on the screen: [{'xpath': 'Table'}], only ['button QuickNote', 'button View Mode', 'button Search', 'button More options', 'pages main__view_pager_container', 'scroll area ', 'button document  fragment  edit  editor holder', 'text box document fragment edit highlighting editor', 'pages document__fragment__edit__text_actions_bar__scrolling_parent', 'button Rotate', 'button Ordered list', 'button Unordered list', 'button Special Key', 'button Date and time', 'button Bold', 'button Inline code', 'button Heading 3', 'button Horizontal line', 'button Files', 'button To-Do', 'button More']",
-   "not on the screen: [{'xpath': 'Table'}], only ['button QuickNote', 'button View Mode', 'button Search', 'button More options', 'pages main__view_pager_container', 'scroll area ', 'button document  fragment  edit  editor holder', 'text box document fragment edit highlighting editor', 'pages document__fragment__edit__text_actions_bar__scrolling_parent', 'button Rotate', 'button Ordered list', 'button Unordered list', 'button Special Key', 'button Date and time', 'button Bold', 'button Inline code', 'button Heading 3', 'button Horizontal line', 'button Files', 'button To-Do', 'button More']"
-  ]
+  "crash": {
+   "error": "java.lang.NumberFormatException",
+   "message": "For input string: \"99999999999\"",
+   "places": [
+    "net.gsantner.markor.frontend.MarkorDialogFactory$$ExternalSyntheticLambda8.callback",
+    "net.gsantner.opoc.frontend.GsSearchOrCustomTextDialog$$ExternalSyntheticLambda14.onClick"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
  },
  "markor-3000": {
   "crash": {
