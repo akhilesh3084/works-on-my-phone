@@ -65,7 +65,7 @@ blockquote { margin: 0 0 1.5rem; font-size: 1.25rem; color: var(--quiet); }
 .bugs small { color: var(--quiet); white-space: nowrap; }
 .bugs .answer, .bugs .nothing { margin: 1rem 0.25rem; }
 .bugs .source { display: inline-block; margin: 0 0.25rem 1.5rem; color: var(--quiet); }
-.tries { display: flex; gap: 0.35rem; }
+.tries { display: flex; align-items: center; gap: 0.35rem; }
 .tries i { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 2px solid var(--grey); }
 .tries .yes { background: var(--ink); border-color: var(--ink); }
 

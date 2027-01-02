@@ -57,8 +57,8 @@ export function App() {
         <Bars summary={data.summary} />
         <p className="note">
           It found {luck.only_we_found} bugs that random tapping missed, and missed {luck.only_they_found} that random
-          tapping found. The chance that this is only luck is {percent(luck.chance_of_luck)}. Random tapping was told which
-          crash to look for. The tool was not.
+          tapping found. If both were equally good, a gap like this would appear in {percent(luck.chance_of_luck)} of such
+          tests. Random tapping was told which crash to look for. The tool was not.
         </p>
       </section>
 
