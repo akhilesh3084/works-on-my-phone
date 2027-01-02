@@ -8,7 +8,7 @@ worth clearly more than what is in front of us, we start clean and replay the pa
 import heapq
 import itertools
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 
 from works_on_my_phone.brain.choosers import Chooser, Situation
@@ -69,17 +69,13 @@ class Explorer:
     vary: bool = True  # and never tries variations
     log: Callable[[str], None] = lambda line: None
 
-    def find(self, complaint: str, ideas: list[Idea]) -> tuple[Path, Crash] | None:
-        """The path to the crash, or None when the budget runs out."""
+    def find(self, complaint: str, ideas: list[Idea]) -> Iterator[tuple[Path, Crash]]:
+        """Paths to the crash, until the budget runs out. Ask for the next one if a path does not repeat."""
         self.complaint, self.ideas = complaint, ideas
-        self.later: list = []  # "try later": (-value, tie breaker, place, action)
         self.order = itertools.count()
-        self.tried: set[tuple] = set()
-        self.varied: set[Path] = set()
         self.asked = 0  # how often we asked the chooser
         self.judged: list[tuple[Crash, bool]] = []  # crashes we saw, and whether each is the one the user means
-        for number in range(len(ideas)):
-            self._keep(Place(number), None, 0.6 - 0.2 * number)
+        self._start_over()
 
         place, screen = None, None
         hiccups = 0
@@ -88,7 +84,7 @@ class Explorer:
                 if place is None:
                     place, screen, crash = self._next_from_list()
                     if place is None:
-                        return None  # nothing left to try
+                        return  # nothing left to try
                 else:
                     place, screen, crash = self._one_step(place, screen)
             except PhoneError as problem:  # phones freeze sometimes, and a clean start helps
@@ -99,9 +95,16 @@ class Explorer:
                 place, crash = None, None
             if crash:
                 if self._is_the_one(crash):
-                    return self.crash_path, crash
+                    yield self.crash_path, crash
+                    self._start_over()  # we are asked to go on, so something unusual was in that path
                 place = None
-        return None
+
+    def _start_over(self) -> None:
+        self.later: list = []  # "try later": (-value, tie breaker, place, action)
+        self.tried: set[tuple] = set()
+        self.varied: set[Path] = set()
+        for number in range(len(self.ideas)):
+            self._keep(Place(number), None, 0.6 - 0.2 * number)
 
     def _one_step(self, place: Place, screen: Screen) -> tuple[Place | None, Screen | None, Crash | None]:
         """Ask the chooser, then do the best action. Returns the new place, or None if we should go back."""

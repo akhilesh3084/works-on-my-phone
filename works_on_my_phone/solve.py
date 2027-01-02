@@ -33,14 +33,14 @@ def solve(
     before = gemini.waited
     budget = Budget(waited=lambda: gemini.waited - before)
     explorer = Explorer(phone, AIChooser(gemini), Judge(gemini, complaint).fits, budget, full, full, note)
-    found = explorer.find(complaint, list(plan.ideas if full else plan.ideas[:1]))
+    for path, crash in explorer.find(complaint, list(plan.ideas if full else plan.ideas[:1])):
+        result.path, result.crash = path, crash
+        result.repeats = count_repeats(phone, path, crash, result.tries)
+        if result.found:
+            result.path = shorten(phone, path, crash)
+            break
+        note(f"  it came back in only {result.repeats} of {result.tries} clean tries")
     result.choices = explorer.asked
     result.other_crashes = [crash.short for crash, is_it in explorer.judged if not is_it]
-    if found:
-        path, crash = found
-        result.repeats = count_repeats(phone, path, crash, result.tries)
-        if result.repeats >= 2:
-            path = shorten(phone, path, crash)
-        result.path, result.crash = path, crash
     result.seconds = round(time.monotonic() - began - gemini.waited)
     return result

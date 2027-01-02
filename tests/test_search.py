@@ -18,7 +18,7 @@ from works_on_my_phone.search.variations import variations
 def find(wanted, *ideas, choices=60, **settings):
     phone, chooser = FakePhone(), WordChooser()
     explorer = Explorer(phone, chooser, lambda crash: same_crash(crash, wanted), Budget(choices=choices), **settings)
-    found = explorer.find("It crashes", [Idea(steps) for steps in ideas])
+    found = next(explorer.find("It crashes", [Idea(steps) for steps in ideas]), None)
     return found, phone, chooser
 
 
@@ -99,6 +99,12 @@ def test_a_second_idea_may_repeat_the_first_steps_of_another_idea():
     right = ("Tap Search", "Turn the phone sideways", "Tap Find")
     (path, _), _, _ = find(TURNED, wrong, right, vary=False)
     assert path == (tap("Search"), Action("turn"), tap("Find"))
+
+
+def test_the_search_starts_over_when_a_crash_does_not_repeat():
+    explorer = Explorer(FakePhone(), WordChooser(), lambda crash: crash == EXPORT, Budget(choices=6))
+    paths = [path for path, _ in explorer.find("It crashes", [Idea(("Tap Settings", "Tap Export notes"))])]
+    assert paths == [(tap("Settings"), tap("Export notes"))] * 3  # two choices each, and 6 choices in all
 
 
 def test_shortening_keeps_only_what_the_crash_needs():

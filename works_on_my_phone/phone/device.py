@@ -20,6 +20,7 @@ FOLDERS += " Android Android/data Android/data/com.android.browser Android/data/
 WIPE = "cd /sdcard || exit 1; rm -rf Android/*/*; "
 WIPE += 'for f in * .[!.]*; do [ "$f" = Android ] || rm -rf "$f" || exit 1; done'
 BUTTONS = {"back": "back", "enter": "enter", "menu": "menu", "volume up": "volume_up", "volume down": "volume_down"}
+WAIT = "aerr_wait"  # Android's "the app isn't responding: close it or wait". Slow phones show it, it is not the app
 
 
 class NotOnScreen(PhoneError):
@@ -120,7 +121,11 @@ class Phone:
             if now["package"] == self._home:
                 return Screen(HOME, "", (), (), (0, 0))
             screen = read_screen(self._describe(), now["activity"])
-            if last and last.id == screen.id and screen.elements or time.monotonic() > deadline:
+            if time.monotonic() > deadline:
+                return screen
+            if wait := next((element for element in screen.elements if element.name == WAIT), None):
+                self.ui.click(*wait.middle)
+            elif last and last.id == screen.id and screen.elements:
                 return screen
             last = screen
             time.sleep(0.2)
