@@ -1,6 +1,7 @@
 """Reads a bug report once and turns it into ideas that the search can follow."""
 
 import json
+import re
 from dataclasses import dataclass
 from typing import Literal
 
@@ -55,9 +56,16 @@ def make_plan(gemini: Gemini, title: str, body: str) -> Plan:
     report = json.dumps({"title": title, "report": body[:6000]}, ensure_ascii=False)
     answer = gemini.write(PROMPT + report, _Plan.model_json_schema())
     plan = _Plan.model_validate_json(answer["text"])
+    exact = _exact_texts(body)
     ideas = tuple(
-        Idea(tuple(idea.steps[:8]), tuple(dict.fromkeys(t for t in idea.texts[:3] if t)) or ("test",))
+        Idea(tuple(idea.steps[:8]), tuple(dict.fromkeys(t for t in (*idea.texts[:3], *exact) if t)) or ("test",))
         for idea in plan.ideas[:3]
         if idea.steps
     )
     return Plan(ideas, plan.needs, plan.question)
+
+
+def _exact_texts(body: str) -> list[str]:
+    """Short texts with special characters in `code marks`. The AI often translates them, so &amp; becomes &."""
+    quoted = [text for _, text in re.findall(r"(`+)([^`\n]+)\1", body)]  # `one` or ``two`` marks
+    return [text for text in quoted if len(text) <= 20 and re.search(r"[^\w\s]", text)][:2]

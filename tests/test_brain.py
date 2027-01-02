@@ -141,6 +141,13 @@ def test_a_plan_has_steps_and_texts(tmp_path):
     assert plan.ideas[1].texts == ("test",)
 
 
+def test_exact_texts_are_copied_by_code_because_the_ai_translates_them(tmp_path):
+    answer = {"needs": "nothing", "question": "", "ideas": [{"steps": ["Type a backslash"], "texts": ["\\"]}]}
+    report = "``A very long crash name`` after I tap `New card`, tap `Front` and type `&bsol;` there"
+    plan = make_plan(gemini(tmp_path, FakeClient(plan=answer)), "Crash", report)
+    assert plan.ideas[0].texts == ("\\", "&bsol;")
+
+
 def test_a_report_with_a_crash_record_needs_no_ai_to_judge(tmp_path):
     client = FakeClient()
     record = "java.lang.NullPointerException: x\n  at com.example.Notes.save(Notes.java:1)"
