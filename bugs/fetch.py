@@ -7,6 +7,7 @@ from the same place every time and checked: if one is not exactly what we tested
 import hashlib
 import json
 import os
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -64,8 +65,7 @@ def download_report(link: str) -> dict:
     request = urllib.request.Request(f"https://api.github.com/repos/{owner}/{project}/issues/{number}")
     if token := os.environ.get("GITHUB_TOKEN"):  # GitHub allows more downloads with it
         request.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(request, timeout=60) as answer:
-        issue = json.load(answer)
+    issue = json.loads(_open(request))
     return {"title": issue["title"], "body": (issue["body"] or "").replace("\r\n", "\n")}
 
 
@@ -83,8 +83,20 @@ def download(address: str) -> bytes:
     if address.startswith("bugs/files/"):
         return (Path(__file__).parents[1] / address).read_bytes()
     url = address if address.startswith("https:") else THEMIS + urllib.parse.quote(address)
-    with urllib.request.urlopen(url, timeout=100) as answer:
-        return answer.read()
+    return _open(url)
+
+
+def _open(address: str | urllib.request.Request) -> bytes:
+    """Websites are down for a moment now and then. That must not end a test of several hours."""
+    for wait in (5, 20, 60, None):
+        try:
+            with urllib.request.urlopen(address, timeout=100) as answer:
+                return answer.read()
+        except OSError as error:
+            if wait is None or getattr(error, "code", 503) < 500:  # "not found" will not get better
+                raise
+            time.sleep(wait)
+    raise AssertionError("not reachable")
 
 
 def _sha256(file: Path) -> str:

@@ -119,6 +119,36 @@
    "not on the screen: [{'resourceId': 'com.amaze.filemanager:id/design_menu_item_text', 'text': 'Download'}], only ['button Quick access', 'switch Quick access', 'button Recent files', 'switch Recent files', 'button Images', 'switch Images', 'button Videos', 'switch Videos', 'button Navigate up', 'button Search', 'button Home', 'button More options', 'pages pager', 'scroll area listView', 'button Alarms', 'button generic icon', 'button properties', 'button Android', 'button generic icon', 'button properties', 'button DCIM', 'button generic icon', 'button properties', 'button Download', 'button generic icon', 'button properties', 'button Movies', 'button generic icon', 'button properties', 'butt"
   ]
  },
+ "androbd-381": {
+  "crash": {
+   "error": "java.lang.ClassCastException",
+   "message": "java.lang.Integer cannot be cast to java.lang.String",
+   "places": [
+    "com.fr3ts0n.ecu.gui.androbd.ObdItemAdapter.getMatchingItems",
+    "com.fr3ts0n.ecu.gui.androbd.ObdItemAdapter.getPreferredItems",
+    "com.fr3ts0n.ecu.gui.androbd.ObdItemAdapter.setPvList",
+    "com.fr3ts0n.ecu.gui.androbd.ObdItemAdapter.<init>",
+    "com.fr3ts0n.ecu.gui.androbd.MainActivity.onCreate"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "android-luks-6": {
+  "crash": {
+   "error": "java.lang.IllegalStateException",
+   "message": "At least one biometric must be enrolled to create keys requiring user authentication for every use",
+   "places": [
+    "eu.fulldisclosure.android.luks.CryptoHelpers.getMyKey",
+    "eu.fulldisclosure.android.luks.CryptoHelpers.getEncryptCipher",
+    "eu.fulldisclosure.android.luks.MainActivity.onActionClicked"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
  "anki-android-10545": {
   "crashed": 0,
   "of": 3
@@ -329,6 +359,14 @@
   "crashed": 3,
   "of": 3
  },
+ "astracrypt-97": {
+  "crashed": 0,
+  "of": 3
+ },
+ "audiobookshelf-2184": {
+  "crashed": 0,
+  "of": 3
+ },
  "cash-on-track-3": {
   "crashed": 0,
   "of": 3,
@@ -400,6 +438,22 @@
    "no crash, on the screen: ['button Google Map', 'button Google Map', \"button You're not connected to the internet.\", 'button Close', 'button Lat', 'button Close', 'button Find Closest', 'switch Globalhash!', 'button USE THIS', 'button DATE', 'button More options']",
    "no crash, on the screen: ['button Google Map', 'button Google Map', \"button You're not connected to the internet.\", 'button Close', 'button Lat', 'button Close', 'button Find Closest', 'switch Globalhash!', 'button USE THIS', 'button DATE', 'button More options']"
   ]
+ },
+ "justgoup-113": {
+  "crash": {
+   "error": "org.koin.core.error.KoinApplicationAlreadyStartedException",
+   "message": "A Koin Application has already been started",
+   "places": [
+    "org.koin.core.context.GlobalContext.register",
+    "org.koin.core.context.GlobalContext.startKoin",
+    "org.koin.core.context.DefaultContextExtKt.startKoin",
+    "org.clc.justgoup.di.KoinInitKt.initKoin",
+    "org.clc.justgoup.MainActivity.onCreate"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
  },
  "keepassdroid-562": {
   "crashed": 0,
@@ -570,6 +624,43 @@
    "no crash, on the screen: ['button Navigate up', 'button Filter by grow zone', 'scroll area plant_list', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant']",
    "no crash, on the screen: ['button Navigate up', 'button Filter by grow zone', 'scroll area plant_list', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant', 'button Picture of plant']"
   ]
+ },
+ "suntimes-1005": {
+  "crashed": 0,
+  "of": 3,
+  "problems": [
+   "not on the screen: [{'description': 'Open navigation'}], only ['pages container', 'scroll area text_layout', 'button ABOUT', 'button BACK', 'button FINISH']",
+   "not on the screen: [{'description': 'Open navigation'}], only ['pages container', 'scroll area text_layout', 'button ABOUT', 'button BACK', 'button FINISH']",
+   "not on the screen: [{'description': 'Open navigation'}], only ['pages container', 'scroll area text_layout', 'button ABOUT', 'button BACK', 'button FINISH']"
+  ]
+ },
+ "suntimes-1007": {
+  "crash": {
+   "error": "java.lang.IllegalArgumentException",
+   "message": "Object height must be finite and positive: Infinity",
+   "places": [
+    "net.time4j.calendar.astro.SunPosition.getShadowLength",
+    "com.forrestguice.suntimeswidget.calculator.time4a.Time4ASuntimesCalculator.getShadowLength",
+    "com.forrestguice.suntimeswidget.graph.LightMapDialog.updateSunPositionViews",
+    "com.forrestguice.suntimeswidget.graph.LightMapDialog.updateViews",
+    "com.forrestguice.suntimeswidget.graph.LightMapDialog.updateViews"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
+ },
+ "sweetlime-60": {
+  "crash": {
+   "error": "java.lang.StringIndexOutOfBoundsException",
+   "message": "begin 0, end 1, length 0",
+   "places": [
+    "j1.k$c$a.onClick"
+   ],
+   "text": ""
+  },
+  "crashed": 3,
+  "of": 3
  },
  "wadbs-72": {
   "crash": {
