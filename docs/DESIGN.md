@@ -27,6 +27,7 @@ The tool goes back when something in the heap is worth at least 0.3 more than th
 | Decision | Why |
 |---|---|
 | The AI only picks from a list | It cannot invent a button. A hidden command in a report has nothing to control |
+| Our code copies exact texts from the report | The AI sometimes "translates" them: `&bsol;` became a plain backslash, which does not crash. A clearer prompt did not help in a test with 8 plans each |
 | Our code keeps the checklist | AI agents often fail because they lose track of their step |
 | Clean start and replay instead of "back" | Back does not undo. A deleted note stays deleted |
 | Variations use no AI | The report does not contain these details, so an AI cannot know them |
