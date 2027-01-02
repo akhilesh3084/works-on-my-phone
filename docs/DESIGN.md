@@ -38,6 +38,7 @@ The tool goes back when something in the heap is worth at least 0.3 more than th
 - **Bugs.** Real bugs from [Themis](https://github.com/the-themis-benchmarks/home) that need no internet and no login. Seven were used while building. The tool ran on the others only after the code was frozen.
 - **Which bugs count.** A bug is used only if its known steps crash our own virtual phone in at least 2 of 3 tries. [LEFT_OUT.md](LEFT_OUT.md) lists every other bug with its reason.
 - **Three ways, same time.** Random tapping; the same AI without going back and without variations; the full tool. Three tries of 10 minutes each. The AI ways may also use at most 100 choices per try. Waiting for the free AI limit does not count as time.
+- **Same answers.** In one try, the simple AI gets the saved answer when it asks the same question as the full tool. So a lucky answer cannot make the difference between them. The full tool runs first, so the seconds saved this way help the simple AI and never ours.
 - **Found** means that at least 2 of 3 tries end with the right crash. For the tool, the crash must also come back in at least 2 of 3 clean replays. Random tapping is told which crash to look for, and one lucky crash is enough.
 - **The freeze.** The Git tag `final-list` holds the list of bugs, and `frozen` holds the code that was tested. If something in the test had to be repaired afterwards, it is written here.
 - **Newer bugs.** An AI may have read about old bugs during its training. So there is a second, small set of bugs that were reported after 18 December 2026.

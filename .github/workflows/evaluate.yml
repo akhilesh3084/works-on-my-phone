@@ -8,8 +8,8 @@ on:
         description: practice, final, newer, or bug IDs with spaces between them
         default: practice
       ways:
-        description: random, simple, full, with commas between them
-        default: simple,full
+        description: random, simple, full, with commas between them. Full goes before simple, see docs/DESIGN.md
+        default: full,simple
       tries:
         description: Which tries to run
         default: "1,2,3"
