@@ -4,6 +4,8 @@ A user writes "the app crashes when I search". The developer tries it, and it wo
 
 This tool reads the report, uses the app on a virtual Android phone, and comes back with the exact steps that make it crash.
 
+**[See it answer a report](https://github.com/akhilesh3084/works-on-my-phone/issues/1)** that says only "I tap search, type a word and press OK, and sometimes the app closes". The tool found out that the phone has to be turned.
+
 [![tests](https://github.com/akhilesh3084/works-on-my-phone/actions/workflows/tests.yml/badge.svg)](https://github.com/akhilesh3084/works-on-my-phone/actions/workflows/tests.yml)
 
 **[See every bug it was tested on](https://akhilesh3084.github.io/works-on-my-phone/)**, found or not, with steps and photos.

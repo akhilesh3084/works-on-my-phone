@@ -14,7 +14,7 @@ An AI can read the report. It cannot know a detail that nobody wrote down, such 
 6. **Remember.** The options that were not taken go into a heap, best first.
 7. **Go back** when an option in the heap is clearly better than the best one here: start clean, repeat the path to that place, continue. This needs no AI calls.
 8. **Vary.** All steps done and still no crash? Try the same path again with small changes: turn the phone, leave and return, close and reopen, type odd texts, tap twice.
-9. **Check.** Is it the crash from the report? Does it come back three times from a clean start?
+9. **Check.** Is it the crash from the report? Does it come back at least two times out of three from a clean start? If not, something unusual was in the path, and the search starts over.
 10. **Shorten** the path, take a photo of every step, and write the answer.
 
 ## The one rule of the search
