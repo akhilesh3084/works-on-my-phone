@@ -19,7 +19,10 @@ class Plan:
 
 class _Idea(BaseModel):
     steps: list[str] = Field(description="1 to 8 short steps, each one visible goal on the phone")
-    texts: list[str] = Field(description="Up to 3 texts to type. Copy texts from the report exactly.")
+    texts: list[str] = Field(
+        description="Up to 3 texts to type. Copy them from the report letter by letter, also codes such as &amp; or "
+        "%20. If the report does not say what to search for, use the letter a, because almost every app has it."
+    )
 
 
 class _Plan(BaseModel):
@@ -37,8 +40,10 @@ Write checklists for a tester who holds a phone. The app was just installed and 
 
 Rules:
 - One step is one small goal, such as "Open the settings page" or "Type a word in the search box".
-- Follow the report. Start on the first page of the app, unless the report says where it happened.
+- Follow the report and keep its details, such as "in an empty folder". Start on the first page of the app, unless
+  the report says where it happened.
 - Add a step of your own only if the crash is impossible without it, such as making the folder that gets deleted.
+- Typing something and confirming it (search, save, OK) are two steps.
 - The last step is the action that causes the crash.
 - Leave out installing, waiting, and "the app crashes".
 - If the report is unclear, give different ideas of what the user really did.
