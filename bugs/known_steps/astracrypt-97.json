@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Files"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "(//*[@clickable='true'])[last()]"
+   }
+  ]
+ }
+]

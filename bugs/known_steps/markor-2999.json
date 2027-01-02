@@ -56,6 +56,24 @@
   ]
  },
  {
+  "do": "swipe",
+  "where": [
+   {
+    "resourceId": "x:id/document__fragment__edit__text_actions_bar__scrolling_parent"
+   }
+  ],
+  "text": "left"
+ },
+ {
+  "do": "swipe",
+  "where": [
+   {
+    "resourceId": "x:id/document__fragment__edit__text_actions_bar__scrolling_parent"
+   }
+  ],
+  "text": "left"
+ },
+ {
   "do": "tap",
   "where": [
    {

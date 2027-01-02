@@ -75,6 +75,14 @@
   "do": "tap",
   "where": [
    {
+    "resourceId": "com.forrestguice.suntimeswidget:id/button_next"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
     "description": "Open navigation"
    }
   ]
