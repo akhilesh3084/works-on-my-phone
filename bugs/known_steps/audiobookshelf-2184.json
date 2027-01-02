@@ -1,6 +1,40 @@
 [
  {
-  "do": "turn",
-  "text": "n"
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Toggle side drawer"
+   }
+  ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Settings"
+   }
+  ]
+ },
+ {
+  "do": "swipe",
+  "from": [
+   0.5,
+   0.8
+  ],
+  "to": [
+   0.5,
+   0.2
+  ]
+ },
+ {
+  "do": "swipe",
+  "from": [
+   0.5,
+   0.8
+  ],
+  "to": [
+   0.5,
+   0.2
+  ]
  }
 ]

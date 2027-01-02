@@ -6,5 +6,41 @@
     "xpath": "Add"
    }
   ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "instance": "0"
+   }
+  ],
+  "text": "Rent"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Enter"
+   }
+  ]
+ },
+ {
+  "do": "type",
+  "where": [
+   {
+    "className": "android.widget.EditText",
+    "instance": "0"
+   }
+  ],
+  "text": "abc"
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Enter"
+   }
+  ]
  }
 ]

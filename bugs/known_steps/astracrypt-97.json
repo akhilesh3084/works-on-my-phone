@@ -14,5 +14,13 @@
     "xpath": "(//*[@clickable='true'])[last()]"
    }
   ]
+ },
+ {
+  "do": "tap",
+  "where": [
+   {
+    "xpath": "Folder"
+   }
+  ]
  }
 ]
