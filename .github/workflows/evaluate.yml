@@ -14,8 +14,8 @@ on:
         description: Which tries to run
         default: "1,2,3"
       phones:
-        description: How many phones at the same time. The AI ways share one free limit, so use 3 or fewer there.
-        default: "3"
+        description: How many phones at the same time. The AI ways share one free limit, so use 5 or fewer there.
+        default: "5"
 
 permissions:
   contents: read
