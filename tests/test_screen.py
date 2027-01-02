@@ -102,3 +102,13 @@ def test_an_action_survives_saving():
 def test_a_drop_down_list_is_tapped_not_scrolled():
     choice = node(inside=node("System default", clickable="false"), scrollable="true").replace("TextView", "Spinner", 1)
     assert words(screen(choice))[0] == 'Tap "System default" (top centre)'
+
+
+def test_a_small_window_on_a_turned_phone_is_a_different_screen():
+    """The window itself stays upright, so its shape does not say how the phone is held."""
+    window = node(box="[300,100][700,600]", clickable="false", inside=node("Search", "[300,500][700,600]"))
+    upright = read_screen(f'<hierarchy rotation="0">{window}</hierarchy>')
+    turned = read_screen(f'<hierarchy rotation="1">{window}</hierarchy>')
+    assert upright.id != turned.id
+    assert "Turn the phone sideways" in words(upright)
+    assert "Turn the phone back upright" in words(turned)

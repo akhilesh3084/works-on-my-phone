@@ -110,7 +110,7 @@ class Explorer:
         options = [
             (action, words)
             for action, words in possible_actions(screen, idea.texts)
-            if (screen.id, place.step, action) not in self.tried
+            if (place.idea, place.step, screen.id, action) not in self.tried
         ]
         if not options:
             return None, None, None
@@ -147,7 +147,7 @@ class Explorer:
         return self._act(place, screen, best)
 
     def _act(self, place: Place, screen: Screen, action: Action) -> tuple[Place, Screen | None, Crash | None]:
-        self.tried.add((screen.id, place.step, action))
+        self.tried.add((place.idea, place.step, screen.id, action))
         self.log(f"  {action.words()}")
         try:
             self.phone.do(action, screen)
@@ -173,7 +173,7 @@ class Explorer:
             screen = self.phone.look()
             if action is None:
                 return place, screen, None
-            if (screen.id, place.step, action) not in self.tried:
+            if (place.idea, place.step, screen.id, action) not in self.tried:
                 return self._act(place, screen, action)
         return None, None, None
 

@@ -43,6 +43,7 @@ class Screen:
     elements: tuple[Element, ...]
     words: tuple[str, ...]  # every piece of text a person can read
     size: tuple[int, int]
+    is_sideways: bool = False
 
     @property
     def id(self) -> str:
@@ -50,8 +51,7 @@ class Screen:
 
         Numbers are blanked out because clocks and counters change. What was typed is left out too.
         """
-        width, height = self.size
-        parts = [self.package, self.activity, "sideways" if width > height else "upright"]
+        parts = [self.package, self.activity, "sideways" if self.is_sideways else "upright"]
         parts += [f"{e.kind}|{_steady(e.label)}|{e.name}|{e.is_on}" for e in self.elements]
         parts += [_steady(word) for word in self.words]
         return hashlib.sha256("\n".join(dict.fromkeys(parts)).encode()).hexdigest()[:12]
@@ -91,7 +91,9 @@ def read_screen(xml: str, activity: str = "") -> Screen:
             )
         )
     size = max(_box(n)[2] for n in nodes), max(_box(n)[3] for n in nodes)
-    return Screen(nodes[0].get("package", ""), activity, tuple(elements), tuple(dict.fromkeys(words)), size)
+    is_sideways = tree.get("rotation") in ("1", "3")  # a small window can be upright on a phone that is sideways
+    words = tuple(dict.fromkeys(words))
+    return Screen(nodes[0].get("package", ""), activity, tuple(elements), words, size, is_sideways)
 
 
 def _kind(node) -> str:

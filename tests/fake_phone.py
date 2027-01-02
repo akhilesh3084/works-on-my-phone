@@ -45,7 +45,7 @@ class FakePhone:
         buttons = BUTTONS[self.on]
         box = [Element("text box", TEXT_BOXES[self.on], "", "", 0, (0, 0, 9, 9))] if self.on in TEXT_BOXES else []
         elements = [Element("button", label, "", "", 0, (0, 0, 9, 9)) for label in buttons]
-        return Screen("com.example.notes", self.on, (*box, *elements), tuple(buttons), (720, 1280))
+        return Screen("com.example.notes", self.on, (*box, *elements), tuple(buttons), (720, 1280), self.turns % 2 == 1)
 
     def do(self, action: Action, screen: Screen | None = None) -> None:
         if action.on and action.on[1] not in [*BUTTONS[self.on], TEXT_BOXES.get(self.on)]:

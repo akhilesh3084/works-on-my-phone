@@ -37,7 +37,8 @@ Write checklists for a tester who holds a phone. The app was just installed and 
 
 Rules:
 - One step is one small goal, such as "Open the settings page" or "Type a word in the search box".
-- If the report needs something that a new app does not have, such as a note or a folder, make it first.
+- Follow the report. Start on the first page of the app, unless the report says where it happened.
+- Add a step of your own only if the crash is impossible without it, such as making the folder that gets deleted.
 - The last step is the action that causes the crash.
 - Leave out installing, waiting, and "the app crashes".
 - If the report is unclear, give different ideas of what the user really did.

@@ -10,7 +10,7 @@ from works_on_my_phone.phone.screen import HOME, Element, Screen
 # Actions that work on any screen, with the words shown to people and to the AI.
 ANYWHERE = {
     "back": "Press the phone's back button",
-    "turn": "Turn the phone sideways, or back upright if it is already sideways",
+    "turn": "Turn the phone sideways",
     "leave and return": "Leave the app with the home button, then come back to it",
     "restart": "Close the app completely, then open it again",
     "enter": "Press enter on the keyboard",
@@ -20,6 +20,7 @@ ANYWHERE = {
 }
 
 OPEN = "Open the app again"
+TURN_BACK = "Turn the phone back upright"
 
 # How the two kinds of moving areas can be moved.
 MOVES = {"scroll area": ("scroll down", "scroll up"), "pages": ("next page", "previous page")}
@@ -83,7 +84,8 @@ def possible_actions(screen: Screen, texts: tuple[str, ...] = ("test",)) -> list
             add("tap", element)
             if element.can_hold:
                 add("hold", element)
-    found += [(Action(name), words) for name, words in ANYWHERE.items()]
+    here = ANYWHERE | ({"turn": TURN_BACK} if screen.is_sideways else {})
+    found += [(Action(name), words) for name, words in here.items()]
     return found
 
 

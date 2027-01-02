@@ -94,6 +94,13 @@ def test_random_taps_go_on_when_the_phone_freezes_for_a_moment():
     assert phone.clean_starts > 2  # one when it was made, one for the search, and one after the freeze
 
 
+def test_a_second_idea_may_repeat_the_first_steps_of_another_idea():
+    wrong = ("Tap Search", "Tap Export notes")  # there is no Export in Search
+    right = ("Tap Search", "Turn the phone sideways", "Tap Find")
+    (path, _), _, _ = find(TURNED, wrong, right, vary=False)
+    assert path == (tap("Search"), Action("turn"), tap("Find"))
+
+
 def test_shortening_keeps_only_what_the_crash_needs():
     long_path = (tap("Add note"), Action("back"), tap("Search"), Action("back"), tap("Settings"), tap("Dark theme"))
     long_path += (Action("volume up"), tap("Export notes"))
