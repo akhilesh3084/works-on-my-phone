@@ -105,19 +105,22 @@ class Phone:
     def open_app(self) -> None:
         self.ui.app_start(self.package, self._first_screen)
         for _ in range(20):
-            if self.ui.app_current()["package"] == self.package or self.crash():
+            if self.crash():
+                return
+            if self.ui.app_current()["package"] == self.package:
+                self.look(patience=10)  # the first page can take a while to appear
                 return
             time.sleep(0.25)
 
     def look(self, patience: float = 3) -> Screen:
-        """Read the screen once it has stopped changing."""
+        """Read the screen once it has stopped changing and there is something to use on it."""
         last, deadline = None, time.monotonic() + patience
         while True:
             now = self.ui.app_current()
             if now["package"] == self._home:
                 return Screen(HOME, "", (), (), (0, 0))
             screen = read_screen(self._describe(), now["activity"])
-            if last and last.id == screen.id or time.monotonic() > deadline:
+            if last and last.id == screen.id and screen.elements or time.monotonic() > deadline:
                 return screen
             last = screen
             time.sleep(0.2)
