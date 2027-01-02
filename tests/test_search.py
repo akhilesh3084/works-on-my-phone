@@ -7,6 +7,7 @@ from works_on_my_phone.crash.match import same_crash
 from works_on_my_phone.crash.shorten import keep_last_disturbance, shorten
 from works_on_my_phone.phone.actions import Action
 from works_on_my_phone.phone.adb import PhoneError
+from works_on_my_phone.phone.device import NotOnScreen
 from works_on_my_phone.search.explorer import Budget, Explorer
 from works_on_my_phone.search.idea import Idea
 from works_on_my_phone.search.random_taps import tap_randomly
@@ -97,6 +98,27 @@ def test_shortening_keeps_only_what_the_crash_needs():
     long_path = (tap("Add note"), Action("back"), tap("Search"), Action("back"), tap("Settings"), tap("Dark theme"))
     long_path += (Action("volume up"), tap("Export notes"))
     assert shorten(FakePhone(), long_path, EXPORT) == (tap("Settings"), tap("Export notes"))
+
+
+def test_shortening_removes_two_steps_that_undo_each_other():
+    class PhoneWithMenu(FakePhone):
+        menu_is_open = False
+
+        def start_clean(self):
+            super().start_clean()
+            self.menu_is_open = False
+
+        def do(self, action, screen=None):
+            if action.do == "menu":
+                self.menu_is_open = not self.menu_is_open
+            elif self.menu_is_open:
+                raise NotOnScreen("The menu is in front of it")
+            else:
+                super().do(action, screen)
+
+    menu, turn = Action("menu"), Action("turn")
+    path = (tap("Search"), menu, menu, turn, tap("Find"))
+    assert shorten(PhoneWithMenu(), path, TURNED) == (tap("Search"), turn, tap("Find"))
 
 
 def test_shortening_keeps_the_detail_that_matters():

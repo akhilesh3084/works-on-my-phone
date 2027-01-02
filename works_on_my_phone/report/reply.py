@@ -30,7 +30,7 @@ def _found(result: Result) -> str:
 
 
 def _not_found(result: Result) -> str:
-    lines = [f"### I could not make it crash\n\nI tried {len(result.tried)} actions from this report."]
+    lines = [f"### I could not make it crash\n\nI chose {result.choices} actions from this report."]
     if result.needs != "nothing":
         lines.append(
             f"This crash may need {'an account' if result.needs == 'login' else 'the internet'}. I have neither."

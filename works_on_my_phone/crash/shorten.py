@@ -1,7 +1,8 @@
 """Removes the steps that a crash does not need.
 
 The search wanders, so its path can hold 20 actions when 4 are enough. We leave out a part, perform the rest
-from a clean start, and keep the shorter path only if the same crash comes back. Big parts first, then single steps.
+from a clean start, and keep the shorter path only if the same crash comes back. Big parts first, then pairs,
+then single steps. Pairs can undo each other, such as opening and closing a menu, so they have to go together.
 """
 
 from works_on_my_phone.crash.log import Crash
@@ -9,7 +10,7 @@ from works_on_my_phone.phone.device import Phone
 from works_on_my_phone.search.replay import Path, crashes_again
 
 
-def shorten(phone: Phone, path: Path, crash: Crash, tries: int = 25) -> Path:
+def shorten(phone: Phone, path: Path, crash: Crash, tries: int = 30) -> Path:
     # Variations disturb the app after every step, but usually only the last disturbance matters.
     calmer = keep_last_disturbance(path)
     if calmer != path and crashes_again(phone, calmer, crash):
@@ -26,10 +27,10 @@ def shorten(phone: Phone, path: Path, crash: Crash, tries: int = 25) -> Path:
             if crashes_again(phone, shorter, crash):
                 path = shorter
             else:
-                start = end
+                start += 1 if size == 2 else size
         if size == 1:
             return path
-        size //= 2
+        size = size // 2 if size > 3 else size - 1
 
 
 def keep_last_disturbance(path: Path) -> Path:

@@ -42,7 +42,8 @@ class Action:
         if number:
             thing += f" (number {number + 1})"
         if self.do == "type":
-            return f"Empty the text box {thing}" if self.text == "" else f'Type "{self.text}" in the text box {thing}'
+            box = f"the text box {thing}" if label or name else thing
+            return f"Empty {box}" if self.text == "" else f'Type "{self.text}" in {box}'
         if kind in MOVES:
             return {"next page": "Swipe to the next page", "previous page": "Swipe to the previous page"}.get(
                 self.do, self.do.capitalize()

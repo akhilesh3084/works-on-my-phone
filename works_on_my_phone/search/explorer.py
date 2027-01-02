@@ -137,6 +137,7 @@ class Explorer:
 
         ranked = sorted(zip(scores, (action for action, _ in options), strict=True), key=lambda pair: -pair[0])
         best_score, best = ranked[0]
+        self.log("  best: " + ", ".join(f"{action.words()} ({score:.0%})" for score, action in ranked[:3]))
         for score, action in ranked[1:]:
             if score >= WORTH_KEEPING:
                 self._keep(place, action, score)
