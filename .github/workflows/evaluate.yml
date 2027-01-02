@@ -57,19 +57,25 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: pip install -e .
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
         with:
           path: runs/answers
-          key: answers-${{ matrix.bug }}-${{ github.run_id }}
+          key: answers-${{ matrix.bug }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: answers-${{ matrix.bug }}-
       - uses: ./.github/actions/start
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONUTF8: "1"
+          PYTHONUNBUFFERED: "1" # show every line at once, so that a stuck job can be seen
         with:
           android: ${{ matrix.android }}
           run: python -m evaluate.run emulator-5554 ${{ matrix.bug }} ${{ inputs.ways }} ${{ inputs.tries }} ${{ needs.list.outputs.share }}
+      - uses: actions/cache/save@v5 # also after a failed try, because the free AI calls are limited
+        if: always() && hashFiles('runs/answers/*') != ''
+        with:
+          path: runs/answers
+          key: answers-${{ matrix.bug }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v5
         if: always()
         with:
